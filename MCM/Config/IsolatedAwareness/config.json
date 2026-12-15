@@ -1,0 +1,526 @@
+{
+  "modName": "IsolatedAwareness",
+  "displayName": "孤立警戒系统 v14.4",
+  "minMcmVersion": 1,
+  "pluginRequirements": [],
+  "pages": [
+    {
+      "pageDisplayName": "警戒系统 v14.4",
+      "content": [
+        {
+          "type": "switcher",
+          "id": "bEnabled:Settings",
+          "text": "启用孤立警戒",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "关闭后停止消息处理并恢复原版共享路径。"
+        },
+        {
+          "type": "switcher",
+          "id": "bSound:Settings",
+          "text": "播放示警音效",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "仅声音，不发射弹药。电子通信不播放。"
+        },
+        {
+          "type": "switcher",
+          "id": "bVerbose:Settings",
+          "text": "记录范围及阵营排除信息",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "测试时建议开启。日志 IsolatedAwareness-v14.log"
+        },
+        {
+          "type": "section",
+          "text": "尸体警戒诊断"
+        },
+        {
+          "type": "slider",
+          "id": "iBodyMode:Settings",
+          "text": "尸体模式",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 2,
+            "step": 1
+          },
+          "help": "0 正常，1 仅观察，2 仅自身警觉。普通目击和通信始终保持原设置。"
+        },
+        {
+          "type": "text",
+          "text": "0 正常　1 仅观察　2 仅自身警觉。切换后退出菜单等 3 秒，再读同一事前存档。"
+        },
+        {
+          "type": "switcher",
+          "id": "bBodyTrace:Settings",
+          "text": "记录尸体事件前后轨迹",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "平时建议关闭。开启后记录尸体事件轨迹与跟踪日志，不影响尸体模式。"
+        },
+        {
+          "type": "section",
+          "text": "等级判定"
+        },
+        {
+          "type": "switcher",
+          "id": "bDynamic:Settings",
+          "text": "使用原版动态等级表",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "关闭时使用固定等级。动态等级按玩家等级和对应阵营表计算。"
+        },
+        {
+          "type": "slider",
+          "id": "iMedium:Settings",
+          "text": "固定模式 · 中档起点",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 1,
+            "max": 200,
+            "step": 1
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "id": "iHigh:Settings",
+          "text": "固定模式 · 高档起点",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 2,
+            "max": 300,
+            "step": 1
+          },
+          "help": ""
+        },
+        {
+          "type": "text",
+          "text": "中档起点必须低于高档起点。动态表与倍率在 F4SE/Plugins/IsolatedAwareness.Rules.ini 中独立设置。"
+        },
+        {
+          "type": "text",
+          "text": "每两秒读取一次配置变化。配置错误时暂停处理并写入 ERROR，纠正配置后重新读取。"
+        }
+      ]
+    },
+    {
+      "pageDisplayName": "阵营基础参数",
+      "content": [
+        {
+          "type": "section",
+          "text": "居民"
+        },
+        {
+          "type": "slider",
+          "id": "fCivilDelaySeconds:Groups",
+          "text": "通知延迟（秒）",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 10,
+            "step": 0.25
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "id": "fCivilRadiusMeters:Groups",
+          "text": "传播半径（米）",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 30,
+            "step": 0.25
+          },
+          "help": ""
+        },
+        {
+          "type": "section",
+          "text": "掠夺者"
+        },
+        {
+          "type": "slider",
+          "id": "fRaiderDelaySeconds:Groups",
+          "text": "通知延迟（秒）",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 10,
+            "step": 0.25
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "id": "fRaiderRadiusMeters:Groups",
+          "text": "传播半径（米）",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 30,
+            "step": 0.25
+          },
+          "help": ""
+        },
+        {
+          "type": "section",
+          "text": "义勇军及地方守卫"
+        },
+        {
+          "type": "slider",
+          "id": "fMilitiaDelaySeconds:Groups",
+          "text": "通知延迟（秒）",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 10,
+            "step": 0.25
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "id": "fMilitiaRadiusMeters:Groups",
+          "text": "传播半径（米）",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 30,
+            "step": 0.25
+          },
+          "help": ""
+        },
+        {
+          "type": "section",
+          "text": "超级变种人"
+        },
+        {
+          "type": "slider",
+          "id": "fMutantDelaySeconds:Groups",
+          "text": "通知延迟（秒）",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 10,
+            "step": 0.25
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "id": "fMutantRadiusMeters:Groups",
+          "text": "传播半径（米）",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 30,
+            "step": 0.25
+          },
+          "help": ""
+        },
+        {
+          "type": "section",
+          "text": "枪手、铁路及第三方默认值"
+        },
+        {
+          "type": "slider",
+          "id": "fGunnerDelaySeconds:Groups",
+          "text": "通知延迟（秒）",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 10,
+            "step": 0.25
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "id": "fGunnerRadiusMeters:Groups",
+          "text": "传播半径（米）",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 30,
+            "step": 0.25
+          },
+          "help": ""
+        },
+        {
+          "type": "section",
+          "text": "兄弟会及学院"
+        },
+        {
+          "type": "slider",
+          "id": "fEliteDelaySeconds:Groups",
+          "text": "通知延迟（秒）",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 10,
+            "step": 0.25
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "id": "fEliteRadiusMeters:Groups",
+          "text": "传播半径（米）",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 30,
+            "step": 0.25
+          },
+          "help": ""
+        }
+      ]
+    },
+    {
+      "pageDisplayName": "独立阵营配置",
+      "content": [
+        {
+          "type": "text",
+          "text": "从 IsolatedAwareness.Factions.txt 复制插件名和本地编号，不含方括号。先填参数再启用。可在 Overrides.ini 中添加更多阵营。文件优先于菜单。"
+        },
+        {
+          "type": "section",
+          "text": "自定义阵营 1"
+        },
+        {
+          "type": "textinput",
+          "id": "sFaction:Slot1",
+          "text": "插件名|本地编号",
+          "valueOptions": {
+            "sourceType": "ModSettingString"
+          },
+          "help": "例如 AmericaRising2.esm|01EFAB"
+        },
+        {
+          "type": "slider",
+          "id": "fDelay:Slot1",
+          "text": "通知延迟（秒）",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 10,
+            "step": 0.25
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "id": "fRadius:Slot1",
+          "text": "传播半径（米）",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 30,
+            "step": 0.25
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "id": "bUse:Slot1",
+          "text": "启用本项",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "section",
+          "text": "自定义阵营 2"
+        },
+        {
+          "type": "textinput",
+          "id": "sFaction:Slot2",
+          "text": "插件名|本地编号",
+          "valueOptions": {
+            "sourceType": "ModSettingString"
+          },
+          "help": "例如 AmericaRising2.esm|01EFAB"
+        },
+        {
+          "type": "slider",
+          "id": "fDelay:Slot2",
+          "text": "通知延迟（秒）",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 10,
+            "step": 0.25
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "id": "fRadius:Slot2",
+          "text": "传播半径（米）",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 30,
+            "step": 0.25
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "id": "bUse:Slot2",
+          "text": "启用本项",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "section",
+          "text": "自定义阵营 3"
+        },
+        {
+          "type": "textinput",
+          "id": "sFaction:Slot3",
+          "text": "插件名|本地编号",
+          "valueOptions": {
+            "sourceType": "ModSettingString"
+          },
+          "help": "例如 AmericaRising2.esm|01EFAB"
+        },
+        {
+          "type": "slider",
+          "id": "fDelay:Slot3",
+          "text": "通知延迟（秒）",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 10,
+            "step": 0.25
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "id": "fRadius:Slot3",
+          "text": "传播半径（米）",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 30,
+            "step": 0.25
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "id": "bUse:Slot3",
+          "text": "启用本项",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "section",
+          "text": "自定义阵营 4"
+        },
+        {
+          "type": "textinput",
+          "id": "sFaction:Slot4",
+          "text": "插件名|本地编号",
+          "valueOptions": {
+            "sourceType": "ModSettingString"
+          },
+          "help": "例如 AmericaRising2.esm|01EFAB"
+        },
+        {
+          "type": "slider",
+          "id": "fDelay:Slot4",
+          "text": "通知延迟（秒）",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 10,
+            "step": 0.25
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "id": "fRadius:Slot4",
+          "text": "传播半径（米）",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 30,
+            "step": 0.25
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "id": "bUse:Slot4",
+          "text": "启用本项",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "section",
+          "text": "自定义阵营 5"
+        },
+        {
+          "type": "textinput",
+          "id": "sFaction:Slot5",
+          "text": "插件名|本地编号",
+          "valueOptions": {
+            "sourceType": "ModSettingString"
+          },
+          "help": "例如 AmericaRising2.esm|01EFAB"
+        },
+        {
+          "type": "slider",
+          "id": "fDelay:Slot5",
+          "text": "通知延迟（秒）",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 10,
+            "step": 0.25
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "id": "fRadius:Slot5",
+          "text": "传播半径（米）",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 30,
+            "step": 0.25
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "id": "bUse:Slot5",
+          "text": "启用本项",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        }
+      ]
+    }
+  ]
+}

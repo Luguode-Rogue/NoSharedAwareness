@@ -1,4 +1,8 @@
 // Fallout 4 1.10.163, F4SE. All game object access runs in engine callbacks.
+#include <F4SE/Impl/PCH.h>
+#include <F4SE/API.h>
+#include <F4SE/Interfaces.h>
+#include <F4SE/Version.h>
 #define NOMINMAX
 #define WIN32_LEAN_AND_MEAN
 #define _CRT_SECURE_NO_WARNINGS
@@ -24,8 +28,7 @@
 #include <stdexcept>
 using UInt8=unsigned char; using UInt16=unsigned short; using UInt32=unsigned int;
 using UInt64=unsigned long long;
-#include <PluginAPI.h>
-#include <GameThreads.h>
+
 #include <xbyak/xbyak.h>
 using namespace std;
 using P=uintptr_t; using Id=UInt32;
@@ -56,7 +59,7 @@ static const char* settings="Data\\MCM\\Settings\\IsolatedAwareness.ini";
 static const char* overrides="Data\\F4SE\\Plugins\\IsolatedAwareness.Overrides.ini";
 static const char* rules="Data\\F4SE\\Plugins\\IsolatedAwareness.Rules.ini";
 static atomic_bool ready{},playing{},queued{},enabled{};
-static F4SETaskInterface* tasks;
+static const F4SE::TaskInterface* tasks;
 static unsigned revision;
 static Id epoch;
 static P headNode,bodyNode;
@@ -205,7 +208,7 @@ static void readConfig(){
       cfg.dynamic?"dynamic":"fixed",cfg.mid,cfg.high,cfg.sound,cfg.verbose);
  configured=true;enabled=cfg.on&&playing.load();
 }
-struct Job final:ITaskDelegate {
+struct Job final:F4SE::ITaskDelegate {
  void Run() override {
   stage("config");tickStart=GetTickCount64();
   try{
@@ -254,22 +257,22 @@ static DWORD WINAPI loop(void*){
   flush();Sleep(200);
  }
 }
-static void message(F4SEMessagingInterface::Message* m){
- using M=F4SEMessagingInterface;
+static void message(F4SE::MessagingInterface::Message* m){
+ using M=F4SE::MessagingInterface;
  note("MESSAGE type=%u",m->type);
  switch(m->type){
- case M::kMessage_GameDataReady:
+ case M::kGameDataReady:
   indexed=false;
   if(!m->data){ready=false;enabled=false;playing=false;break;}
   if(!headNode)call<P>(0x1b41d40,&headNode,"Head");
   if(!bodyNode)call<P>(0x1b41d40,&bodyNode,"Spine2");
   reloadConfig=true;ready=true;break;
- case M::kMessage_PreLoadGame:playing=false;enabled=false;clearWorld();break;
- case M::kMessage_NewGame:clearWorld();playing=true;enabled=cfg.on&&configured.load();break;
- case M::kMessage_PostLoadGame:playing=m->data!=nullptr;enabled=playing&&configured&&cfg.on;break;
+ case M::kPreLoadGame:playing=false;enabled=false;clearWorld();break;
+ case M::kNewGame:clearWorld();playing=true;enabled=cfg.on&&configured.load();break;
+ case M::kPostLoadGame:playing=m->data!=nullptr;enabled=playing&&configured&&cfg.on;break;
  }
 }
-using Ser=F4SESerializationInterface;
+using Ser=F4SE::SerializationInterface;
 static void save(const Ser* s){
  for(auto& p:discovered){
   Id pairIds[]={p.first,p.second};
@@ -279,43 +282,39 @@ static void save(const Ser* s){
 }
 static void load(const Ser* s){
  Id type,ver,len;
- while(s->GetNextRecordInfo(&type,&ver,&len)){
-  Id pairIds[2],a,b;
+ while(s->GetNextRecordInfo(type,ver,len)){
+  Id pairIds[2];
   if(type!=0x59444f42||len!=8||ver!=1){note("ERROR unexpected co-save record");continue;}
-  if(s->ReadRecordData(pairIds,8)!=8||!s->ResolveFormId(pairIds[0],&a)||!s->ResolveFormId(pairIds[1],&b)){
+  if(s->ReadRecordData(pairIds,8)!=8){note("ERROR incomplete corpse record");continue;}
+  auto a=s->ResolveFormID(pairIds[0]),b=s->ResolveFormID(pairIds[1]);
+  if(!a||!b){
    note("ERROR unresolved corpse record");continue;
   }
-  discovered.emplace(a,b);
+  discovered.emplace(*a,*b);
  }
  note("LOAD discovered=%zu",discovered.size());
 }
-extern "C" bool F4SEPlugin_Query(const F4SEInterface* f,PluginInfo* i){
- i->infoVersion=PluginInfo::kInfoVersion;i->name="IsolatedAwareness";i->version=18;
- return !f->isEditor&&f->runtimeVersion==0x010A0A30;
-}
-extern "C" bool F4SEPlugin_Load(const F4SEInterface* f){
+bool StartPlugin(){
  // Keep the append stream open, allowing live readers but no second writer.
  logFile=_fsopen("IsolatedAwareness-v14.log","a",_SH_DENYWR);
  if(!logFile){perror("IsolatedAwareness-v14.log");OutputDebugStringA("IsolatedAwareness: cannot open log");return false;}
- base=(P)GetModuleHandleW(nullptr);
- note("=== IsolatedAwareness v14.4 build=18 pid=%lu runtime=%08X log=shared-read ===",GetCurrentProcessId(),f->runtimeVersion);flush();
+ base=REX::FModule::GetExecutingModule().GetBaseAddress();
+ note("=== IsolatedAwareness v14.4 build=18 pid=%lu runtime=%08X log=shared-read ===",GetCurrentProcessId(),F4SE::GetRuntimeVersion().pack());flush();
  try{
-  auto h=f->GetPluginHandle();
-  auto m=(F4SEMessagingInterface*)f->QueryInterface(kInterface_Messaging);
-  tasks=(F4SETaskInterface*)f->QueryInterface(kInterface_Task);
-  auto s=(Ser*)f->QueryInterface(kInterface_Serialization);
+  const auto m=F4SE::GetMessagingInterface();
+  tasks=F4SE::GetTaskInterface();
+  const auto s=F4SE::GetSerializationInterface();
   if(!m||!tasks||!s)throw runtime_error("F4SE interfaces unavailable");
   engine.seed((Id)GetTickCount64());
   if(!install()){flush();return false;}
- if(!m->RegisterListener(h,"F4SE",message)){
+ if(!m->RegisterListener(message)){
    note("ERROR cannot register listener; hooks inactive");flush();return true;
   }
-  s->SetUniqueID(h,0x34314149);s->SetSaveCallback(h,save);s->SetLoadCallback(h,load);
-  s->SetRevertCallback(h,[](const Ser*){enabled=false;playing=false;clearWorld();});
+  s->SetUniqueID(0x34314149);s->SetSaveCallback(save);s->SetLoadCallback(load);
+  s->SetRevertCallback([](const Ser*){enabled=false;playing=false;clearWorld();});
   HANDLE worker=CreateThread(nullptr,0,loop,nullptr,0,nullptr);
   if(worker){CloseHandle(worker);note("LOADED build=18 listeners=ready worker=started");}
   else note("ERROR worker failed %lu",GetLastError());
   flush();return true;
  }catch(const exception& e){note("ERROR plugin load %s",e.what());flush();return false;}
 }
-

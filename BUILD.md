@@ -1,27 +1,15 @@
-# Isolated Awareness v14.4 · build 18 · PassingRogue
+CommonLibF4 · 14.4 · Fallout 4 1.10.163.0
 
-Source only. Do not install this archive as a game mod. Targets Fallout 4 Windows x64 1.10.163.0. Runtime addresses and layouts are version-specific.
 
-## Build
 
-Use an x64 Native Tools Command Prompt for Visual Studio with MSVC C++17 and Windows SDK. The original build used MSVC 14.51.36231 and SDK 10.0.26100.0. Provide Python 3 and the matching F4SE source tree including Xbyak separately. F4SE_ROOT must contain f4se/PluginAPI.h, f4se/GameThreads.h, f4se_common/ and xbyak/xbyak.h.
+使用带 C++23 支持的 MSVC x64、Windows SDK、xmake 3.x 和 PowerShell 7.4 或更新版。首次配置需要下载依赖。克隆 commonlibf4 分支后，在仓库根目录初始化固定版本的子模块。
 
-    set "F4SE_ROOT=D:\sdk\f4se"
-    set "IA_PYTHON=python"
-    Source\build_v14.bat
+    git submodule update --init --recursive
 
-Replace the example path. IA_PYTHON may be an absolute interpreter path. The distribution batch file uses the developer prompt and environment variables in place of machine-specific paths. It preserves the compiler flags. The menu generator writes default settings on each invocation. Use a clean output directory and keep personal settings elsewhere.
+设置环境变量 F4SE_SRC，指向 F4SE 0.6.23 源码的 src 目录（含 common 和 f4se 子目录）。本工程使用其中的 f4se/xbyak 头文件。添加 Python 3 到 PATH。
 
-The generated _v14_test directory contains F4SE and MCM. Package those two folders at archive root with README.txt. The script does not deploy to the game.
+运行以下命令。构建脚本只写入本工程，在 Packages 生成带配置和说明的 ZIP。
 
-## Source map
+    pwsh -File ./build.ps1
 
-- IsolatedAwareness_v14.cpp and IsolatedAwareness.def — entry points, config, tasks and serialization
-- IA14Catalog.h — factions, species, actor classification
-- IA14Events.h — perception, reports, corpse events, profiling and snapshots
-- IA14Hooks.h — version-specific runtime hooks
-- make_v14_menu.py — MCM and INI generation
-
-## 中文构建说明
-
-源码包无需安装到游戏。请准备 x64 MSVC 开发者命令提示符、Windows SDK、Python 3 和对应版本的 F4SE 源码与 Xbyak。按上例设置 F4SE_ROOT，在解压目录运行 Source\build_v14.bat。输出位于 _v14_test，每次构建都会重新生成默认配置，不会自动部署。发布用脚本移除了原开发机的固定路径。切勿将此版本的地址直接用于其他游戏版本。
+依赖许可及例外条款见 vendor/commonlibf4 及其 lib/commonlib-shared 目录中的 LICENSE、EXCEPTIONS。构建包附带这些文件。源码见 https://github.com/Luguode-Rogue/NoSharedAwareness/tree/commonlibf4 。

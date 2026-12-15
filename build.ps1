@@ -1,0 +1,25 @@
+# Run from PowerShell 7. Native failures must terminate packaging.
+$ErrorActionPreference = 'Stop'
+$PSNativeCommandUseErrorActionPreference = $true
+Push-Location $PSScriptRoot
+try {
+    if (!$env:F4SE_SRC) { throw 'Set F4SE_SRC to the SDK src directory.' }
+    xmake f -y -p windows -a x64 -m releasedbg --runtimes=MT
+    xmake -y -j 8 IsolatedAwareness
+    $stage = Join-Path $PSScriptRoot 'build/package'
+    $plugins = Join-Path $stage 'F4SE/Plugins'
+    $docs = Join-Path $stage 'Docs/NoSharedAwareness'
+    New-Item -ItemType Directory -Force -Path $plugins,$docs,'Packages' | Out-Null
+    Copy-Item 'dist/F4SE/Plugins/IsolatedAwareness.dll' $plugins
+    Copy-Item 'vendor/commonlibf4/LICENSE','vendor/commonlibf4/EXCEPTIONS' $docs
+    Copy-Item 'README.md' $docs
+    Copy-Item 'vendor/commonlibf4/lib/commonlib-shared/LICENSE' "$docs/CommonLib-Shared-LICENSE"
+    Copy-Item 'vendor/commonlibf4/lib/commonlib-shared/EXCEPTIONS' "$docs/CommonLib-Shared-EXCEPTIONS"
+    python -B Source/make_v14_menu.py
+    Copy-Item '_v14_test/F4SE/Plugins/*.ini' $plugins
+    Copy-Item '_v14_test/MCM' $stage -Recurse -Force
+    Copy-Item 'README.txt' $docs
+    $archive = Join-Path $PSScriptRoot 'Packages/NoSharedAwareness-14.4-CommonLibF4-1.10.163.zip'
+    Compress-Archive -Path "$stage/*" -DestinationPath $archive -Force
+    Get-FileHash $archive
+} finally { Pop-Location }

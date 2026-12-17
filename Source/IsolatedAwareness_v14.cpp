@@ -299,7 +299,7 @@ bool StartPlugin(){
  logFile=_fsopen("IsolatedAwareness-v14.log","a",_SH_DENYWR);
  if(!logFile){perror("IsolatedAwareness-v14.log");OutputDebugStringA("IsolatedAwareness: cannot open log");return false;}
  base=REX::FModule::GetExecutingModule().GetBaseAddress();
- note("=== IsolatedAwareness v14.4 build=18 pid=%lu runtime=%08X log=shared-read ===",GetCurrentProcessId(),F4SE::GetRuntimeVersion().pack());flush();
+ note("=== IsolatedAwareness v14.5 build=19 pid=%lu runtime=%08X log=shared-read ===",GetCurrentProcessId(),F4SE::GetRuntimeVersion().pack());flush();
  try{
   const auto m=F4SE::GetMessagingInterface();
   tasks=F4SE::GetTaskInterface();
@@ -313,7 +313,7 @@ bool StartPlugin(){
   s->SetUniqueID(0x34314149);s->SetSaveCallback(save);s->SetLoadCallback(load);
   s->SetRevertCallback([](const Ser*){enabled=false;playing=false;clearWorld();});
   HANDLE worker=CreateThread(nullptr,0,loop,nullptr,0,nullptr);
-  if(worker){CloseHandle(worker);note("LOADED build=18 listeners=ready worker=started");}
+  if(worker){CloseHandle(worker);note("LOADED build=19 listeners=ready worker=started");}
   else note("ERROR worker failed %lu",GetLastError());
   flush();return true;
  }catch(const exception& e){note("ERROR plugin load %s",e.what());flush();return false;}

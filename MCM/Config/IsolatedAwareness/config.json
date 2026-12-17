@@ -1,11 +1,11 @@
 {
   "modName": "IsolatedAwareness",
-  "displayName": "孤立警戒系统 v14.4",
+  "displayName": "孤立警戒系统 v14.5",
   "minMcmVersion": 1,
   "pluginRequirements": [],
   "pages": [
     {
-      "pageDisplayName": "警戒系统 v14.4",
+      "pageDisplayName": "警戒系统 v14.5",
       "content": [
         {
           "type": "switcher",

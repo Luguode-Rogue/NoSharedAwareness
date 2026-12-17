@@ -1,4 +1,5 @@
 # Run from PowerShell 7. Native failures must terminate packaging.
+param([switch]$Package)
 $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $true
 Push-Location $PSScriptRoot
@@ -19,7 +20,8 @@ try {
     Copy-Item '_v14_test/F4SE/Plugins/*.ini' $plugins
     Copy-Item '_v14_test/MCM' $stage -Recurse -Force
     Copy-Item 'README.txt' $docs
-    $archive = Join-Path $PSScriptRoot 'Packages/NoSharedAwareness-14.4-CommonLibF4-1.10.163.zip'
+    if (!$Package) { return }
+    $archive = Join-Path $PSScriptRoot 'Packages/NoSharedAwareness-14.5-CommonLibF4-1.10.163.zip'
     Compress-Archive -Path "$stage/*" -DestinationPath $archive -Force
     Get-FileHash $archive
 } finally { Pop-Location }

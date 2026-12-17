@@ -196,8 +196,11 @@ void tick(P pc,P processes){
  // Local pointers stay valid until the map is destroyed at tick exit.
  vector<Person*> hostile,bodies,machines;
  hostile.reserve(people.size());
- struct Facing{Vec location;float x,y;};
- vector<Facing> facing;
+ struct Finder {
+  Person* actor; Vec location; float x,y;
+  Id nearest=0; Vec point{}; float distance=0; unsigned count=0;
+ };
+ vector<Finder> finders;
  int enemies=0,visible=0,dead=0;
  for(auto& [k,a]:people){
   if(a.dead){dead++;if(scan)bodies.push_back(&a);continue;}
@@ -256,18 +259,20 @@ void tick(P pc,P processes){
  }
  auto bodyStart=scan?PerfClock::now():PerfClock::time_point{};
  if(!bodies.empty()){
-  perf.pairs+=bodies.size()*hostile.size();
-  facing.reserve(hostile.size());
+  finders.reserve(hostile.size());
   for(auto a:hostile){
+   if(priorState.at(a->who)!=0||a->seen)continue;
    float yaw=at<float>(a->ref,0xc8);
-   facing.push_back({pos(a->ref),sinf(yaw),cosf(yaw)});
+   finders.push_back({a,pos(a->ref),sinf(yaw),cosf(yaw)});
   }
+  perf.pairs+=bodies.size()*finders.size();
  }
- for(auto body:bodies){
+ if(!finders.empty())for(auto body:bodies){
   auto& b=*body;Id idDead=b.who;Vec v=pos(b.ref);bool loaded=false;
-  for(size_t i=0;i<hostile.size();++i){
-   auto& a=*hostile[i];Id k=a.who;
-   const auto& f=facing[i];Vec u=f.location;
+  for(auto& f:finders){
+   auto& a=*f.actor;Id k=a.who;Vec u=f.location;
+   const float meters=dist(u,v);
+   if(meters>10.f)continue;
    if((v.x-u.x)*f.x+(v.y-u.y)*f.y<0)continue;
    if(discovered.count({k,idDead})||watched.count({k,idDead}))continue;
    stage("body-relation",k,idDead);
@@ -279,14 +284,20 @@ void tick(P pc,P processes){
    if(!ray(a.ref,b.ref,true))continue;
    if(cfg.bodyMode==0)discovered.insert({k,idDead});
    else watched.insert({k,idDead});
-   UInt64 e=++serial;
-   note("BODY e=%llu finder=%08X corpse=%08X d=%.2f world=%u mode=%d state=%d alert=%d",e,k,idDead,dist(u,v),epoch,cfg.bodyMode,combat(a.ref),awake(a.ref));
-   observe(a,e,v,idDead);
-   if(cfg.bodyMode==1)continue;
-   stage("body-alert",k,idDead);
-   alert(a,e,"corpse");
-   if(cfg.bodyMode==0)schedule(a,1,v,idDead,e);
+   // Remember every visible body, but report only the closest one per observer.
+   if(!f.count||meters<f.distance){f.nearest=idDead;f.point=v;f.distance=meters;}
+   ++f.count;
   }
+ }
+ for(auto& f:finders)if(f.count){
+  auto& a=*f.actor;UInt64 e=++serial;
+  note("BODY e=%llu finder=%08X corpse=%08X d=%.2f world=%u mode=%d state=0 alert=%d count=%u",
+       e,a.who,f.nearest,f.distance,epoch,cfg.bodyMode,awake(a.ref),f.count);
+  observe(a,e,f.point,f.nearest);
+  if(cfg.bodyMode==1)continue;
+  stage("body-alert",a.who,f.nearest);
+  alert(a,e,"corpse");
+  if(cfg.bodyMode==0)schedule(a,1,f.point,f.nearest,e);
  }
  if(scan){++perf.scans;perf.body+=TickMetrics::us(bodyStart);}
  // A machine must have a direct observer in range this tick. A receiver
@@ -301,22 +312,28 @@ void tick(P pc,P processes){
    if(!dst.live)dst={pos(pc),3,e,true};
   }
  work.clear();work.swap(pending);
+ set<Id> sounded;
  for(auto& r:work){
   auto src=people.find(r.from);
   if(src==people.end()||!src->second.enemy||src->second.dead){
    note("CANCEL e=%llu from=%08X absent/dead/nonhostile",r.serial,r.from);continue;
   }
   auto& a=src->second;
+  if(r.corpse&&(a.seen||combat(a.ref)!=0)){
+   note("CANCEL e=%llu from=%08X corpse-source-engaged",r.serial,a.who);
+   continue;
+  }
   if(r.grade==2&&a.seen)r.point=pos(pc);
   if(clockMs<r.due){pending.push_back(std::move(r));continue;}
   Vec origin=pos(a.ref);
   if(r.grade==1&&!r.corpse)r.point=origin;
   note("SEND e=%llu from=%08X grade=%d location=%.0f,%.0f,%.0f",r.serial,a.who,r.grade,r.point.x,r.point.y,r.point.z);
-  cue(a,r.serial);
+  if(cfg.sound&&!a.electronic()&&sounded.insert(a.who).second)cue(a,r.serial);
   for(auto receiver:hostile){
    auto& b=*receiver;Id j=b.who;
    stage("message",a.who,j);
    if(r.reached->count(j)||!sameSpace(a.ref,b.ref))continue;
+   if(r.corpse&&(b.seen||priorState.at(j)!=0))continue;
    float d=dist(origin,pos(b.ref));
    if(d>a.rule.radius){
     if(cfg.verbose&&d<=a.rule.radius+10)note("RANGE e=%llu from=%08X to=%08X d=%.2f max=%.2f",r.serial,a.who,j,d,a.rule.radius);

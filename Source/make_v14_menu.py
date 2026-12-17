@@ -22,7 +22,7 @@ def option(key,title,val,limits=None,help=''):
  if limits:opts.update(dict(zip(('min','max','step'),limits)))
  controls.append(dict(type=t,id=key+':'+current,text=title,valueOptions=opts,help=help))
  settings.append(key+'='+str(val))
-page('警戒系统 v14.4')
+page('警戒系统 v14.5')
 group('Settings')
 option('bEnabled','启用孤立警戒',1,help='关闭后停止消息处理并恢复原版共享路径。')
 option('bSound','播放示警音效',1,help='仅声音，不发射弹药。电子通信不播放。')
@@ -53,7 +53,7 @@ for i in range(1,6):
  option('fRadius','传播半径（米）',7,(0,30,.25))
  option('bUse','启用本项',0)
 cfg=root/'MCM/Config/IsolatedAwareness'
-(cfg/'config.json').write_text(json.dumps(dict(modName='IsolatedAwareness',displayName='孤立警戒系统 v14.4',minMcmVersion=1,pluginRequirements=[],pages=pages),ensure_ascii=False,indent=2),encoding='utf8')
+(cfg/'config.json').write_text(json.dumps(dict(modName='IsolatedAwareness',displayName='孤立警戒系统 v14.5',minMcmVersion=1,pluginRequirements=[],pages=pages),ensure_ascii=False,indent=2),encoding='utf8')
 for file in (cfg/'settings.ini',root/'MCM/Settings/IsolatedAwareness.ini'):
  file.write_text('\n'.join(settings)+'\n',encoding='ascii')
 plugins=root/'F4SE/Plugins'

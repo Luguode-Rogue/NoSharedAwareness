@@ -1,10 +1,10 @@
-# NoSharedAwareness 14.4 · CommonLibF4
+# NoSharedAwareness 14.5 · CommonLibF4
 
 孤立警戒系统，根据阵营、物种与等级限制敌人共享目击信息与玩家位置。
 
-[下载 MO2 安装包](https://github.com/Luguode-Rogue/NoSharedAwareness/raw/refs/heads/commonlibf4/Packages/NoSharedAwareness-14.4-CommonLibF4-1.10.163.zip) · [原版源码](https://github.com/Luguode-Rogue/NoSharedAwareness/tree/main)
+[上一版 14.4 安装包](https://github.com/Luguode-Rogue/NoSharedAwareness/raw/refs/heads/commonlibf4/Packages/NoSharedAwareness-14.4-CommonLibF4-1.10.163.zip) · [原版源码](https://github.com/Luguode-Rogue/NoSharedAwareness/tree/main)
 
-仅支持 Windows x64《辐射 4》1.10.163.0 和 F4SE 0.6.23。请用 MO2 安装 Packages 下的 ZIP，避免同时启用旧版 DLL。未进行游戏内验收。
+仅支持 Windows x64《辐射 4》1.10.163.0 和 F4SE 0.6.23。14.5 本地构建请用 MO2 安装 build/package 目录内容，避免同时启用旧版 DLL。未进行游戏内验收。
 
 ## 迁移范围
 
@@ -20,7 +20,7 @@
 
 设置环境变量 F4SE_SRC，指向 F4SE 0.6.23 源码的 src 目录（含 common 和 f4se 子目录）。本工程使用其中的 f4se/xbyak 头文件。添加 Python 3 到 PATH。
 
-运行以下命令。构建脚本只写入本工程，在 Packages 生成带配置和说明的 ZIP。
+运行以下命令。默认生成 build/package 安装目录，追加 -Package 才会在 Packages 生成 ZIP。
 
     pwsh -File ./build.ps1
 

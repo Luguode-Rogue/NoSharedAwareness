@@ -11,7 +11,7 @@ static bool supported(const F4SE::QueryInterface* api)
 
 extern "C" __declspec(dllexport) bool F4SEPlugin_Query(const F4SE::QueryInterface* api, F4SE::PluginInfo* info)
 {
-    *info = { F4SE::PluginInfo::kVersion, "IsolatedAwareness", 18 };
+    *info = { F4SE::PluginInfo::kVersion, "IsolatedAwareness", 19 };
     return supported(api);
 }
 

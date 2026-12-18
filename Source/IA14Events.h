@@ -79,10 +79,10 @@ void clearWorld(){clearTransient();discovered.clear();++epoch;note("WORLD reset=
 bool ray(P a,P b,bool body=false){
  UInt8 valid=0;
  // HasDirectLOS forwards pointers to BSFixedString objects, not their entries.
- return call<bool>(0x135b6d0,a,&headNode,b,body?&bodyNode:&headNode,&valid)&&valid;
+ return call<bool>(IA::OG::directLOS,a,&headNode,b,body?&bodyNode:&headNode,&valid)&&valid;
 }
-bool awake(P a){return call<bool>(0xd73e10,a);}
-int combat(P a){return call<int>(0xdfe4e0,a);}
+bool awake(P a){return call<bool>(IA::OG::alerted,a);}
+int combat(P a){return call<int>(IA::OG::combatState,a);}
 // Observe original AI movement without retaining actors or issuing orders.
 static void track(const FollowUp& o,const Sample& x){
  note("TRACK world=%u mode=%d e=%llu actor=%08X body=%08X dt=%lld npc=%.1f,%.1f,%.1f player=%.1f,%.1f,%.1f bodyAtEvent=%.1f,%.1f,%.1f player_m=%.2f body_m=%.2f state=%d alert=%d detect=%d los=%d lastAge=%lld last=%.1f,%.1f,%.1f clueEvent=%llu grade=%d live=%d clue=%.1f,%.1f,%.1f",
@@ -133,7 +133,7 @@ static void followUp(const map<Id,Person>& people){
 }
 void alert(Person& to,UInt64 event,const char* source){
  int state=combat(to.ref);bool was=awake(to.ref);
- if(!state&&!was)call<void>(0xd73df0,to.ref,true);
+ if(!state&&!was)call<void>(IA::OG::setAlert,to.ref,true);
  note("ALERT e=%llu to=%08X via=%s state=%d before=%d after=%d",event,to.who,source,state,was,awake(to.ref));
 }
 void cue(Person& a,UInt64 e){
@@ -144,17 +144,17 @@ void cue(Person& a,UInt64 e){
  if(a.race==0x90c33)snd=0x134c97;
  if(a.race==0x7ed1d)snd=0xecaca;
  if(a.race==0xbb7d9)snd=0x21be03;
- P form=call<P>(0x152c90,snd);
+ P form=call<P>(IA::shared.lookupForm,snd);
  if(!form||at<UInt8>(form,0x1a)!=132||!virt<P>(a.ref,0x8c)){
   note("ERROR AUDIO e=%llu src=%08X descriptor=%08X missing descriptor or 3D",e,a.who,snd);return;
  }
  // Sound.Play's 3D path. Do not invoke the VM error reporter or Fire.
- P audio=call<P>(0x1ac9a70);
- float attenuation=call<float>(0x1accf10,audio,a.ref+0xd0);
+ P audio=call<P>(IA::OG::audioManager);
+ float attenuation=call<float>(IA::OG::attenuation,audio,a.ref+0xd0);
  alignas(8) UInt64 handle=0xffffffff;
- call<void>(0x1aca5d0,audio,&handle,form+0x20,attenuation,0x10,P(0));
- call<void>(0x1ac8720,&handle,virt<P>(a.ref,0x8c));
- bool ok=call<bool>(0x1ac8040,&handle);
+ call<void>(IA::shared.buildSound,audio,&handle,form+0x20,attenuation,0x10,P(0));
+ call<void>(IA::shared.attachSound,&handle,virt<P>(a.ref,0x8c));
+ bool ok=call<bool>(IA::shared.playSound,&handle);
  note("%sAUDIO e=%llu src=%08X snd=%08X ok=%d",ok?"":"ERROR ",e,a.who,snd,ok);
 }
 void schedule(Person& a,int grade,Vec where,Id body,UInt64 e,shared_ptr<set<Id>> chain={}){
@@ -168,12 +168,12 @@ struct Refs {
  vector<P> refs;
  ~Refs(){for(P p:refs)if(!(InterlockedDecrement(&at<LONG>(p,0x28))&0x3ff))virt<void>(p+0x20,1);}
  P get(Id h){
-  P p=0;call<bool>(0xab60,&h,&p);
+  P p=0;call<bool>(IA::shared.lookupHandle,&h,&p);
   if(p)refs.push_back(p);return p;
  }
 };
 void tick(P pc,P processes){
- int pl=call<UInt16>(0xd79e90,pc);
+ int pl=call<UInt16>(IA::shared.level,pc);
  Refs refs;map<Id,Person> people;
  auto& high=at<Array<Id>>(processes,0x40);
  auto& handles=recentHandles;
@@ -205,7 +205,7 @@ void tick(P pc,P processes){
  for(auto& [k,a]:people){
   if(a.dead){dead++;if(scan)bodies.push_back(&a);continue;}
   stage("perception",k);
-  a.enemy=call<bool>(0xd91080,a.ref,pc);
+  a.enemy=call<bool>(IA::shared.hostile,a.ref,pc);
   if(!a.enemy)continue;
   stage("classify",k);
   a.classify(pl);
@@ -224,8 +224,8 @@ void tick(P pc,P processes){
    if(st==0&&!seen[k].visible)seen[k].clue={};
    priorState[k]=st;
   }
-  int detect=call<int>(0xdaa580,a.ref,pc,3);
-  int los=detect>0?int(call<bool>(0xdaa460,a.ref,pc,3)):-1;
+  int detect=call<int>(IA::OG::detection,a.ref,pc,3);
+  int los=detect>0?int(call<bool>(IA::OG::visible,a.ref,pc,3)):-1;
   a.seen=los==1;
   auto& s=seen[k];s.clue.live=false;
   if(a.seen){

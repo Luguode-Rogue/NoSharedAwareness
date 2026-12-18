@@ -57,22 +57,22 @@ struct Bridge: Xbyak::CodeGenerator{
   if(entry==2){
    test(ax,ax);jle(skip,T_NEAR);
    invoke(2);jnz(skip);
-   push(rax);mov(rax,base+0x5ac7a08);movss(xmm0,ptr[rax]);pop(rax);
-   movss(ptr[rdi+0xac],xmm0);jump(base+0x1027aae);
-   L(skip);jump(base+0x1027b17);
+   push(rax);mov(rax,base+IA::shared.refreshValue);movss(xmm0,ptr[rax]);pop(rax);
+   movss(ptr[rdi+0xac],xmm0);jump(base+IA::OG::refreshResume);
+   L(skip);jump(base+IA::OG::refreshSkip);
    ready();return;
   }
   invoke(entry);
   if(entry){
    jz(vanilla);
    // Reuse game's single-observer path including both flags and actor handle.
-   mov(ecx,ptr[rbp-0x71]);jump(base+0x1027992);
+   mov(ecx,ptr[rbp-0x71]);jump(base+IA::OG::singleObserver);
    L(vanilla);
-   mov(edx,ptr[rsi+0x4c]);lea(rcx,ptr[rdi+0x10]);mov(rax,base+0xf5f440);call(rax);
-   test(al,al);jz(skip);jump(base+0x10278f5);L(skip);jump(base+0x102792c);
+   mov(edx,ptr[rsi+0x4c]);lea(rcx,ptr[rdi+0x10]);mov(rax,base+IA::OG::sharedCheck);call(rax);
+   test(al,al);jz(skip);jump(base+IA::OG::shareResume);L(skip);jump(base+IA::OG::shareSkip);
   }else{
-   or_(ebx,-1);test(byte[rdi+4],1);jz(skip);mov(rcx,ptr[r15+0xb0]);jump(base+0x100982f);
-   L(skip);jump(base+0x10099ac);
+   or_(ebx,-1);test(byte[rdi+4],1);jz(skip);mov(rcx,ptr[r15+0xb0]);jump(base+IA::OG::locationResume);
+   L(skip);jump(base+IA::OG::locationSkip);
   }
   ready();
  }
@@ -82,7 +82,7 @@ static bool install(){
  static const UInt8 c[]={0x83,0xcb,0xff,0xf6,0x47,4,1,0x0f,0x84,0x84,1,0,0,0x49,0x8b,0x8f,0xb0,0,0,0};
  struct Site{P addr;const UInt8* bytes;size_t len;};
  static const UInt8 gate[]={0x66,0x85,0xc0,0x7e,0x79,0xf3,0x0f,0x10,0x05,0x62,0xff,0xa9,0x04,0xf3,0x0f,0x11,0x87,0xac,0,0,0};
- Site sites[]={{base+0x10278e5,e,sizeof e},{base+0x100981b,c,sizeof c},{base+0x1027a99,gate,sizeof gate}};
+ Site sites[]={{base+IA::OG::share,e,sizeof e},{base+IA::OG::location,c,sizeof c},{base+IA::OG::refresh,gate,sizeof gate}};
  for(auto& s:sites)if(memcmp((void*)s.addr,s.bytes,s.len)){
   note("ERROR hook mismatch rva=%llx, incompatible binary or conflicting plugin",s.addr-base);return false;
  }

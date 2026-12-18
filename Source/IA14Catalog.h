@@ -9,7 +9,7 @@ static string keyOf(Id x){
  char b[16];sprintf_s(b,"|%06X",x-prefix(x));return it->second+b;
 }
 static void indexData(){
- P d=at<P>(base,IA::shared.dataHandler);
+ P d=at<P>(base,0x58cf080);
  if(!d)throw runtime_error("TESDataHandler not ready");
  owners.clear();species.clear();catalog.clear();
  for(int offset:{0xfc0,0xfd8})for(P m:at<Array<P>>(d,offset)){
@@ -89,7 +89,7 @@ struct Person{
  Person(P a):ref(a),who(id(a)),race(0),lv(0),band(0),rule{},dead(virt<bool>(a,0xc0,true)){}
  void readFactions(){
   P a=ref;
-  P ext=at<P>(a,0x100);P changes=ext?call<P>(IA::OG::factionChanges,ext):0;
+  P ext=at<P>(a,0x100);P changes=ext?call<P>(0x96db0,ext):0;
   auto& baseRanks=at<Array<Rank>>(at<P>(a,0xe0),0xb8);
   const Faction* best=nullptr;
   auto consider=[&](const Rank& v){
@@ -100,7 +100,7 @@ struct Person{
    if(!best||f.priority<best->priority)best=&f;
   };
   for(auto& v:baseRanks){
-   int rank;if(changes&&call<bool>(IA::OG::rankOverride,changes,v.faction,&rank))continue;
+   int rank;if(changes&&call<bool>(0xbd6e0,changes,v.faction,&rank))continue;
    consider(v);
   }
   if(changes)for(auto& v:at<Array<Rank>>(changes,0x20))consider(v);
@@ -111,7 +111,7 @@ struct Person{
  void classify(int pl){
   readFactions();
   race=id(at<P>(ref,0x418));
-  lv=call<UInt16>(IA::shared.level,ref);
+  lv=call<UInt16>(0xd79e90,ref);
   auto ri=species.find(race);if(ri!=species.end())kind=ri->second;
   band=tier(lv,pl,rule.curve);rule.radius*=cfg.range[band];
   rule.delay=electronic()?0:rule.delay*cfg.time[band];
@@ -126,6 +126,6 @@ bool sameSpace(P a,P b){
 }
 bool friends(const Person& a,const Person& b){
  for(Id x:a.memberships)if(find(b.memberships.begin(),b.memberships.end(),x)!=b.memberships.end())
-  return !call<bool>(IA::shared.hostile,a.ref,b.ref)&&!call<bool>(IA::shared.hostile,b.ref,a.ref);
+  return !call<bool>(0xd91080,a.ref,b.ref)&&!call<bool>(0xd91080,b.ref,a.ref);
  return false;
 }

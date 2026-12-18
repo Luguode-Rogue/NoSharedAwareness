@@ -3,25 +3,15 @@
 #include <F4SE/Interfaces.h>
 #include <F4SE/Version.h>
 
-#include "Source/IARuntime.h"
-
-F4SE_PLUGIN_VERSION = []() noexcept {
-    F4SE::PluginVersionData v{};
-    v.PluginName("IsolatedAwareness");
-    v.AuthorName("Luguode-Rogue");
-    v.PluginVersion({14, 5, 0, 0});
-    v.CompatibleVersions({IA::classic});
-    return v;
-}();
-
+// These gameplay layouts are specific to the classic executable.
 static bool supported(const F4SE::QueryInterface* api)
 {
-    return api && !api->IsEditor() && IA::supported(api->RuntimeVersion());
+    return api && !api->IsEditor() && api->RuntimeVersion() == F4SE::RUNTIME_1_10_163;
 }
 
 extern "C" __declspec(dllexport) bool F4SEPlugin_Query(const F4SE::QueryInterface* api, F4SE::PluginInfo* info)
 {
-    if (info) *info = { F4SE::PluginInfo::kVersion, "IsolatedAwareness", 19 };
+    *info = { F4SE::PluginInfo::kVersion, "IsolatedAwareness", 19 };
     return supported(api);
 }
 

@@ -3,7 +3,6 @@
 #include <F4SE/API.h>
 #include <F4SE/Interfaces.h>
 #include <F4SE/Version.h>
-#include "IAOffsets.h"
 #define NOMINMAX
 #define WIN32_LEAN_AND_MEAN
 #define _CRT_SECURE_NO_WARNINGS
@@ -40,7 +39,7 @@ template<class T,class... A> T virt(P p,int i,A... a){return reinterpret_cast<T(
 template<class T> struct Array{T* entries; P capacity; Id count,pad;
  T* begin()const{return entries;} T* end()const{return count?entries+count:entries;}};
 Id id(P p){return p?at<Id>(p,0x14):0;}
-P player(){return at<P>(base,IA::shared.player);}
+P player(){return at<P>(base,0x5aa4388);}
 struct Vec {float x,y,z;};
 Vec pos(P p){return at<Vec>(p,0xd0);}
 float dist(Vec a,Vec b){float x=a.x-b.x,y=a.y-b.y,z=a.z-b.z;return sqrtf(x*x+y*y+z*z)/70.f;}
@@ -215,9 +214,9 @@ struct Job final:F4SE::ITaskDelegate {
   try{
    if(ready&&reloadConfig.exchange(false))readConfig();
    UInt64 t=GetTickCount64(),dt=lastReal?t-lastReal:0;lastReal=t;
-   P pc=player(),procs=at<P>(base,IA::shared.processLists),ui=at<P>(base,IA::shared.ui);
+   P pc=player(),procs=at<P>(base,0x58cee98),ui=at<P>(base,0x58d0898);
    if(playing&&enabled&&pc&&procs&&ui&&!at<Id>(ui,0x1e0)&&at<P>(pc,0xb8)&&at<P>(pc,0x300)){
-    if(at<P>(procs)!=base+IA::OG::processVtable)throw runtime_error("unexpected ProcessLists vtable");
+    if(at<P>(procs)!=base+0x2d46830)throw runtime_error("unexpected ProcessLists vtable");
     bool stats=clockMs+dt>=nextStats;clockMs+=dt;
     auto start=PerfClock::now();
     tick(pc,procs);
@@ -265,8 +264,8 @@ static void message(F4SE::MessagingInterface::Message* m){
  case M::kGameDataReady:
   indexed=false;
   if(!m->data){ready=false;enabled=false;playing=false;break;}
-  if(!headNode)call<P>(IA::OG::internString,&headNode,"Head");
-  if(!bodyNode)call<P>(IA::OG::internString,&bodyNode,"Spine2");
+  if(!headNode)call<P>(0x1b41d40,&headNode,"Head");
+  if(!bodyNode)call<P>(0x1b41d40,&bodyNode,"Spine2");
   reloadConfig=true;ready=true;break;
  case M::kPreLoadGame:playing=false;enabled=false;clearWorld();break;
  case M::kNewGame:clearWorld();playing=true;enabled=cfg.on&&configured.load();break;
@@ -300,12 +299,6 @@ bool StartPlugin(){
  logFile=_fsopen("IsolatedAwareness-v14.log","a",_SH_DENYWR);
  if(!logFile){perror("IsolatedAwareness-v14.log");OutputDebugStringA("IsolatedAwareness: cannot open log");return false;}
  base=REX::FModule::GetExecutingModule().GetBaseAddress();
- const auto runtime=F4SE::GetRuntimeVersion();
- if(!base||!IA::supported(runtime)){
-  note("ERROR no verified hook profile for runtime=%08X base=%llx",runtime.pack(),base);
-  flush();return false;
- }
- IA::shared=IA::resolveShared(runtime);
  note("=== IsolatedAwareness v14.5 build=19 pid=%lu runtime=%08X log=shared-read ===",GetCurrentProcessId(),F4SE::GetRuntimeVersion().pack());flush();
  try{
   const auto m=F4SE::GetMessagingInterface();

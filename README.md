@@ -2,9 +2,9 @@
 
 孤立警戒系统，根据阵营、物种与等级限制敌人共享目击信息与玩家位置。
 
-[上一版 14.4 安装包](https://github.com/Luguode-Rogue/NoSharedAwareness/raw/refs/heads/commonlibf4/Packages/NoSharedAwareness-14.4-CommonLibF4-1.10.163.zip) · [原版源码](https://github.com/Luguode-Rogue/NoSharedAwareness/tree/main)
+[14.5 安装包](Packages/NoSharedAwareness-14.5-CommonLibF4-1.10.163.zip) · [原版源码](https://github.com/Luguode-Rogue/NoSharedAwareness/tree/main)
 
-仅支持 Windows x64《辐射 4》1.10.163.0 和 F4SE 0.6.23。14.5 本地构建请用 MO2 安装 build/package 目录内容，避免同时启用旧版 DLL。未进行游戏内验收。
+仅支持 Windows x64《辐射 4》1.10.163.0 和 F4SE 0.6.23。用 MO2 直接安装 ZIP，本地构建也可使用 build/package 目录内容，避免同时启用旧版 DLL。未进行游戏内验收。
 
 ## 迁移范围
 

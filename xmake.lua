@@ -9,6 +9,7 @@ local sdk = os.getenv("F4SE_SRC")
 
 target("IsolatedAwareness")
     set_kind("shared")
+    add_shflags("/PDBALTPATH:IsolatedAwareness.pdb", {force=true})
     add_deps("commonlibf4")
     add_files("Plugin.cpp", "Source/IsolatedAwareness_v14.cpp")
     set_targetdir("dist/F4SE/Plugins")

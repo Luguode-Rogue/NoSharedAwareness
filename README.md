@@ -8,7 +8,7 @@
 
 ## 迁移范围
 
-插件入口、版本识别与模块基址改用 [Dear-Modding-FO4/CommonLibF4](https://github.com/Dear-Modding-FO4/commonlibf4/tree/c6f81190cfba97e83751748bcef41dbaf831808a)。使用 CommonLibF4 处理消息、任务及存档序列化，保留原来的记录标识和字段。需要 MCM。升级前保留自定义 INI，详见 [规则说明](README.txt)。
+插件入口、版本识别与模块基址改用 [Dear-Modding-FO4/CommonLibF4](https://github.com/Dear-Modding-FO4/commonlibf4/tree/c6f81190cfba97e83751748bcef41dbaf831808a)。使用 CommonLibF4 处理消息、任务及存档序列化，保留原来的记录标识和字段。MCM 入口为「孤立警戒系统」。选择「设置」「Settings」「Настройки」可分别用简体中文、英文、俄文调整同一套参数。升级前保留自定义 INI，详见 [规则说明](README.txt)。
 
 自定义地址和内存布局仍限定在经典版。NG 和 AE 不受支持。CommonLibF4 静态链接，无需单独安装该库。
 

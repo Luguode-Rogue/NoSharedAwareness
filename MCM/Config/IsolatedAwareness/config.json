@@ -1,12 +1,16 @@
 {
   "modName": "IsolatedAwareness",
-  "displayName": "孤立警戒系统 v14.5",
+  "displayName": "孤立警戒系统",
   "minMcmVersion": 1,
   "pluginRequirements": [],
   "pages": [
     {
-      "pageDisplayName": "警戒系统 v14.5",
+      "pageDisplayName": "设置",
       "content": [
+        {
+          "type": "section",
+          "text": "孤立警戒系统"
+        },
         {
           "type": "switcher",
           "id": "bEnabled:Settings",
@@ -14,7 +18,7 @@
           "valueOptions": {
             "sourceType": "ModSettingBool"
           },
-          "help": "关闭后停止消息处理并恢复原版共享路径。"
+          "help": "关闭后恢复原版情报共享。退出菜单后约 2 秒生效。"
         },
         {
           "type": "switcher",
@@ -23,7 +27,7 @@
           "valueOptions": {
             "sourceType": "ModSettingBool"
           },
-          "help": "仅声音，不发射弹药。电子通信不播放。"
+          "help": "仅播放声音，不消耗弹药。电子通信无声。关闭音效不影响消息传播。"
         },
         {
           "type": "switcher",
@@ -32,11 +36,14 @@
           "valueOptions": {
             "sourceType": "ModSettingBool"
           },
-          "help": "测试时建议开启。日志 IsolatedAwareness-v14.log"
+          "help": "在 IsolatedAwareness-v14.log 中记录因距离或阵营被排除的对象。"
+        },
+        {
+          "type": "spacer"
         },
         {
           "type": "section",
-          "text": "尸体警戒诊断"
+          "text": "尸体警戒"
         },
         {
           "type": "slider",
@@ -48,11 +55,11 @@
             "max": 2,
             "step": 1
           },
-          "help": "0 正常，1 仅观察，2 仅自身警觉。普通目击和通信始终保持原设置。"
+          "help": "0 正常，1 仅观察，2 仅发现者警觉。只检查 10 米内的友方尸体。普通目击不受影响。"
         },
         {
           "type": "text",
-          "text": "0 正常　1 仅观察　2 仅自身警觉。切换后退出菜单等 3 秒，再读同一事前存档。"
+          "text": "0 正常　1 仅观察　2 仅发现者警觉"
         },
         {
           "type": "switcher",
@@ -61,7 +68,10 @@
           "valueOptions": {
             "sourceType": "ModSettingBool"
           },
-          "help": "平时建议关闭。开启后记录尸体事件轨迹与跟踪日志，不影响尸体模式。"
+          "help": "记录发现尸体前后的轨迹，仅供排查。对比模式时退出菜单等 3 秒，再读同一事前存档。"
+        },
+        {
+          "type": "spacer"
         },
         {
           "type": "section",
@@ -70,11 +80,11 @@
         {
           "type": "switcher",
           "id": "bDynamic:Settings",
-          "text": "使用原版动态等级表",
+          "text": "使用动态等级表",
           "valueOptions": {
             "sourceType": "ModSettingBool"
           },
-          "help": "关闭时使用固定等级。动态等级按玩家等级和对应阵营表计算。"
+          "help": "按玩家等级和阵营表划分档位。关闭时使用下方固定分界。倍率在 IsolatedAwareness.Rules.ini 中设置。"
         },
         {
           "type": "slider",
@@ -86,7 +96,7 @@
             "max": 200,
             "step": 1
           },
-          "help": ""
+          "help": "中档起点必须低于高档起点。配置错误会暂停处理，详见日志 ERROR。"
         },
         {
           "type": "slider",
@@ -98,21 +108,11 @@
             "max": 300,
             "step": 1
           },
-          "help": ""
+          "help": "中档起点必须低于高档起点。配置错误会暂停处理，详见日志 ERROR。"
         },
         {
-          "type": "text",
-          "text": "中档起点必须低于高档起点。动态表与倍率在 F4SE/Plugins/IsolatedAwareness.Rules.ini 中独立设置。"
+          "type": "spacer"
         },
-        {
-          "type": "text",
-          "text": "每两秒读取一次配置变化。配置错误时暂停处理并写入 ERROR，纠正配置后重新读取。"
-        }
-      ]
-    },
-    {
-      "pageDisplayName": "阵营基础参数",
-      "content": [
         {
           "type": "section",
           "text": "居民"
@@ -127,7 +127,7 @@
             "max": 10,
             "step": 0.25
           },
-          "help": ""
+          "help": "等级倍率生效前的基础延迟。电子通信即时发送。"
         },
         {
           "type": "slider",
@@ -139,7 +139,10 @@
             "max": 30,
             "step": 0.25
           },
-          "help": ""
+          "help": "等级倍率生效前的基础半径。非电子通信受遮挡时半径减半。"
+        },
+        {
+          "type": "spacer"
         },
         {
           "type": "section",
@@ -155,7 +158,7 @@
             "max": 10,
             "step": 0.25
           },
-          "help": ""
+          "help": "等级倍率生效前的基础延迟。电子通信即时发送。"
         },
         {
           "type": "slider",
@@ -167,7 +170,10 @@
             "max": 30,
             "step": 0.25
           },
-          "help": ""
+          "help": "等级倍率生效前的基础半径。非电子通信受遮挡时半径减半。"
+        },
+        {
+          "type": "spacer"
         },
         {
           "type": "section",
@@ -183,7 +189,7 @@
             "max": 10,
             "step": 0.25
           },
-          "help": ""
+          "help": "等级倍率生效前的基础延迟。电子通信即时发送。"
         },
         {
           "type": "slider",
@@ -195,7 +201,10 @@
             "max": 30,
             "step": 0.25
           },
-          "help": ""
+          "help": "等级倍率生效前的基础半径。非电子通信受遮挡时半径减半。"
+        },
+        {
+          "type": "spacer"
         },
         {
           "type": "section",
@@ -211,7 +220,7 @@
             "max": 10,
             "step": 0.25
           },
-          "help": ""
+          "help": "等级倍率生效前的基础延迟。电子通信即时发送。"
         },
         {
           "type": "slider",
@@ -223,7 +232,10 @@
             "max": 30,
             "step": 0.25
           },
-          "help": ""
+          "help": "等级倍率生效前的基础半径。非电子通信受遮挡时半径减半。"
+        },
+        {
+          "type": "spacer"
         },
         {
           "type": "section",
@@ -239,7 +251,7 @@
             "max": 10,
             "step": 0.25
           },
-          "help": ""
+          "help": "等级倍率生效前的基础延迟。电子通信即时发送。"
         },
         {
           "type": "slider",
@@ -251,7 +263,10 @@
             "max": 30,
             "step": 0.25
           },
-          "help": ""
+          "help": "等级倍率生效前的基础半径。非电子通信受遮挡时半径减半。"
+        },
+        {
+          "type": "spacer"
         },
         {
           "type": "section",
@@ -267,7 +282,7 @@
             "max": 10,
             "step": 0.25
           },
-          "help": ""
+          "help": "等级倍率生效前的基础延迟。电子通信即时发送。"
         },
         {
           "type": "slider",
@@ -279,16 +294,10 @@
             "max": 30,
             "step": 0.25
           },
-          "help": ""
-        }
-      ]
-    },
-    {
-      "pageDisplayName": "独立阵营配置",
-      "content": [
+          "help": "等级倍率生效前的基础半径。非电子通信受遮挡时半径减半。"
+        },
         {
-          "type": "text",
-          "text": "从 IsolatedAwareness.Factions.txt 复制插件名和本地编号，不含方括号。先填参数再启用。可在 Overrides.ini 中添加更多阵营。文件优先于菜单。"
+          "type": "spacer"
         },
         {
           "type": "section",
@@ -301,7 +310,7 @@
           "valueOptions": {
             "sourceType": "ModSettingString"
           },
-          "help": "例如 AmericaRising2.esm|01EFAB"
+          "help": "从 IsolatedAwareness.Factions.txt 复制标识，不含方括号。例如 AmericaRising2.esm|01EFAB"
         },
         {
           "type": "slider",
@@ -313,7 +322,7 @@
             "max": 10,
             "step": 0.25
           },
-          "help": ""
+          "help": "等级倍率生效前的基础延迟。电子通信即时发送。"
         },
         {
           "type": "slider",
@@ -325,7 +334,7 @@
             "max": 30,
             "step": 0.25
           },
-          "help": ""
+          "help": "等级倍率生效前的基础半径。非电子通信受遮挡时半径减半。"
         },
         {
           "type": "switcher",
@@ -334,7 +343,10 @@
           "valueOptions": {
             "sourceType": "ModSettingBool"
           },
-          "help": ""
+          "help": "先填阵营标识和参数，再启用。IsolatedAwareness.Overrides.ini 中的同名规则优先。"
+        },
+        {
+          "type": "spacer"
         },
         {
           "type": "section",
@@ -347,7 +359,7 @@
           "valueOptions": {
             "sourceType": "ModSettingString"
           },
-          "help": "例如 AmericaRising2.esm|01EFAB"
+          "help": "从 IsolatedAwareness.Factions.txt 复制标识，不含方括号。例如 AmericaRising2.esm|01EFAB"
         },
         {
           "type": "slider",
@@ -359,7 +371,7 @@
             "max": 10,
             "step": 0.25
           },
-          "help": ""
+          "help": "等级倍率生效前的基础延迟。电子通信即时发送。"
         },
         {
           "type": "slider",
@@ -371,7 +383,7 @@
             "max": 30,
             "step": 0.25
           },
-          "help": ""
+          "help": "等级倍率生效前的基础半径。非电子通信受遮挡时半径减半。"
         },
         {
           "type": "switcher",
@@ -380,7 +392,10 @@
           "valueOptions": {
             "sourceType": "ModSettingBool"
           },
-          "help": ""
+          "help": "先填阵营标识和参数，再启用。IsolatedAwareness.Overrides.ini 中的同名规则优先。"
+        },
+        {
+          "type": "spacer"
         },
         {
           "type": "section",
@@ -393,7 +408,7 @@
           "valueOptions": {
             "sourceType": "ModSettingString"
           },
-          "help": "例如 AmericaRising2.esm|01EFAB"
+          "help": "从 IsolatedAwareness.Factions.txt 复制标识，不含方括号。例如 AmericaRising2.esm|01EFAB"
         },
         {
           "type": "slider",
@@ -405,7 +420,7 @@
             "max": 10,
             "step": 0.25
           },
-          "help": ""
+          "help": "等级倍率生效前的基础延迟。电子通信即时发送。"
         },
         {
           "type": "slider",
@@ -417,7 +432,7 @@
             "max": 30,
             "step": 0.25
           },
-          "help": ""
+          "help": "等级倍率生效前的基础半径。非电子通信受遮挡时半径减半。"
         },
         {
           "type": "switcher",
@@ -426,7 +441,10 @@
           "valueOptions": {
             "sourceType": "ModSettingBool"
           },
-          "help": ""
+          "help": "先填阵营标识和参数，再启用。IsolatedAwareness.Overrides.ini 中的同名规则优先。"
+        },
+        {
+          "type": "spacer"
         },
         {
           "type": "section",
@@ -439,7 +457,7 @@
           "valueOptions": {
             "sourceType": "ModSettingString"
           },
-          "help": "例如 AmericaRising2.esm|01EFAB"
+          "help": "从 IsolatedAwareness.Factions.txt 复制标识，不含方括号。例如 AmericaRising2.esm|01EFAB"
         },
         {
           "type": "slider",
@@ -451,7 +469,7 @@
             "max": 10,
             "step": 0.25
           },
-          "help": ""
+          "help": "等级倍率生效前的基础延迟。电子通信即时发送。"
         },
         {
           "type": "slider",
@@ -463,7 +481,7 @@
             "max": 30,
             "step": 0.25
           },
-          "help": ""
+          "help": "等级倍率生效前的基础半径。非电子通信受遮挡时半径减半。"
         },
         {
           "type": "switcher",
@@ -472,7 +490,10 @@
           "valueOptions": {
             "sourceType": "ModSettingBool"
           },
-          "help": ""
+          "help": "先填阵营标识和参数，再启用。IsolatedAwareness.Overrides.ini 中的同名规则优先。"
+        },
+        {
+          "type": "spacer"
         },
         {
           "type": "section",
@@ -485,7 +506,7 @@
           "valueOptions": {
             "sourceType": "ModSettingString"
           },
-          "help": "例如 AmericaRising2.esm|01EFAB"
+          "help": "从 IsolatedAwareness.Factions.txt 复制标识，不含方括号。例如 AmericaRising2.esm|01EFAB"
         },
         {
           "type": "slider",
@@ -497,7 +518,7 @@
             "max": 10,
             "step": 0.25
           },
-          "help": ""
+          "help": "等级倍率生效前的基础延迟。电子通信即时发送。"
         },
         {
           "type": "slider",
@@ -509,7 +530,7 @@
             "max": 30,
             "step": 0.25
           },
-          "help": ""
+          "help": "等级倍率生效前的基础半径。非电子通信受遮挡时半径减半。"
         },
         {
           "type": "switcher",
@@ -518,7 +539,1085 @@
           "valueOptions": {
             "sourceType": "ModSettingBool"
           },
-          "help": ""
+          "help": "先填阵营标识和参数，再启用。IsolatedAwareness.Overrides.ini 中的同名规则优先。"
+        }
+      ]
+    },
+    {
+      "pageDisplayName": "Settings",
+      "content": [
+        {
+          "type": "section",
+          "text": "Isolated Awareness"
+        },
+        {
+          "type": "switcher",
+          "id": "bEnabled:Settings",
+          "text": "Enable isolated awareness",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "Disable to restore vanilla information sharing. Allow about 2 seconds after closing the menu."
+        },
+        {
+          "type": "switcher",
+          "id": "bSound:Settings",
+          "text": "Play warning sounds",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "Sounds use no ammo. Electronic alerts are silent. Muting sounds does not block reports."
+        },
+        {
+          "type": "switcher",
+          "id": "bVerbose:Settings",
+          "text": "Log range and faction checks",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "Log recipients excluded by range or faction in IsolatedAwareness-v14.log."
+        },
+        {
+          "type": "spacer"
+        },
+        {
+          "type": "section",
+          "text": "Body discovery"
+        },
+        {
+          "type": "slider",
+          "id": "iBodyMode:Settings",
+          "text": "Body alert mode",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 2,
+            "step": 1
+          },
+          "help": "0 Normal, 1 Observe only, 2 Alert the finder only. Applies to allied bodies within 10 m. Direct sightings are unaffected."
+        },
+        {
+          "type": "text",
+          "text": "0 Normal    1 Observe only    2 Finder only"
+        },
+        {
+          "type": "switcher",
+          "id": "bBodyTrace:Settings",
+          "text": "Log movement around discoveries",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "Log movement for diagnostics. To compare modes, close the menu, wait 3 seconds and reload the same save from before discovery."
+        },
+        {
+          "type": "spacer"
+        },
+        {
+          "type": "section",
+          "text": "Level tiers"
+        },
+        {
+          "type": "switcher",
+          "id": "bDynamic:Settings",
+          "text": "Dynamic level tiers",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "Use player level and faction tables. Turn off for fixed thresholds below. Multipliers are in IsolatedAwareness.Rules.ini."
+        },
+        {
+          "type": "slider",
+          "id": "iMedium:Settings",
+          "text": "Fixed · Medium tier starts at",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 1,
+            "max": 200,
+            "step": 1
+          },
+          "help": "Medium must be lower than high. Invalid settings pause processing. Check the log for ERROR."
+        },
+        {
+          "type": "slider",
+          "id": "iHigh:Settings",
+          "text": "Fixed · High tier starts at",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 2,
+            "max": 300,
+            "step": 1
+          },
+          "help": "Medium must be lower than high. Invalid settings pause processing. Check the log for ERROR."
+        },
+        {
+          "type": "spacer"
+        },
+        {
+          "type": "section",
+          "text": "Civilians"
+        },
+        {
+          "type": "slider",
+          "id": "fCivilDelaySeconds:Groups",
+          "text": "Report delay (s)",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 10,
+            "step": 0.25
+          },
+          "help": "Base delay before level modifiers. Electronic reports are instant."
+        },
+        {
+          "type": "slider",
+          "id": "fCivilRadiusMeters:Groups",
+          "text": "Alert radius (m)",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 30,
+            "step": 0.25
+          },
+          "help": "Base radius before level modifiers. Obstructions halve the range of non-electronic reports."
+        },
+        {
+          "type": "spacer"
+        },
+        {
+          "type": "section",
+          "text": "Raiders"
+        },
+        {
+          "type": "slider",
+          "id": "fRaiderDelaySeconds:Groups",
+          "text": "Report delay (s)",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 10,
+            "step": 0.25
+          },
+          "help": "Base delay before level modifiers. Electronic reports are instant."
+        },
+        {
+          "type": "slider",
+          "id": "fRaiderRadiusMeters:Groups",
+          "text": "Alert radius (m)",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 30,
+            "step": 0.25
+          },
+          "help": "Base radius before level modifiers. Obstructions halve the range of non-electronic reports."
+        },
+        {
+          "type": "spacer"
+        },
+        {
+          "type": "section",
+          "text": "Minutemen and guards"
+        },
+        {
+          "type": "slider",
+          "id": "fMilitiaDelaySeconds:Groups",
+          "text": "Report delay (s)",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 10,
+            "step": 0.25
+          },
+          "help": "Base delay before level modifiers. Electronic reports are instant."
+        },
+        {
+          "type": "slider",
+          "id": "fMilitiaRadiusMeters:Groups",
+          "text": "Alert radius (m)",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 30,
+            "step": 0.25
+          },
+          "help": "Base radius before level modifiers. Obstructions halve the range of non-electronic reports."
+        },
+        {
+          "type": "spacer"
+        },
+        {
+          "type": "section",
+          "text": "Super mutants"
+        },
+        {
+          "type": "slider",
+          "id": "fMutantDelaySeconds:Groups",
+          "text": "Report delay (s)",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 10,
+            "step": 0.25
+          },
+          "help": "Base delay before level modifiers. Electronic reports are instant."
+        },
+        {
+          "type": "slider",
+          "id": "fMutantRadiusMeters:Groups",
+          "text": "Alert radius (m)",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 30,
+            "step": 0.25
+          },
+          "help": "Base radius before level modifiers. Obstructions halve the range of non-electronic reports."
+        },
+        {
+          "type": "spacer"
+        },
+        {
+          "type": "section",
+          "text": "Gunners, Railroad and mod factions"
+        },
+        {
+          "type": "slider",
+          "id": "fGunnerDelaySeconds:Groups",
+          "text": "Report delay (s)",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 10,
+            "step": 0.25
+          },
+          "help": "Base delay before level modifiers. Electronic reports are instant."
+        },
+        {
+          "type": "slider",
+          "id": "fGunnerRadiusMeters:Groups",
+          "text": "Alert radius (m)",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 30,
+            "step": 0.25
+          },
+          "help": "Base radius before level modifiers. Obstructions halve the range of non-electronic reports."
+        },
+        {
+          "type": "spacer"
+        },
+        {
+          "type": "section",
+          "text": "Brotherhood of Steel and Institute"
+        },
+        {
+          "type": "slider",
+          "id": "fEliteDelaySeconds:Groups",
+          "text": "Report delay (s)",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 10,
+            "step": 0.25
+          },
+          "help": "Base delay before level modifiers. Electronic reports are instant."
+        },
+        {
+          "type": "slider",
+          "id": "fEliteRadiusMeters:Groups",
+          "text": "Alert radius (m)",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 30,
+            "step": 0.25
+          },
+          "help": "Base radius before level modifiers. Obstructions halve the range of non-electronic reports."
+        },
+        {
+          "type": "spacer"
+        },
+        {
+          "type": "section",
+          "text": "Custom faction 1"
+        },
+        {
+          "type": "textinput",
+          "id": "sFaction:Slot1",
+          "text": "Plugin|Local ID",
+          "valueOptions": {
+            "sourceType": "ModSettingString"
+          },
+          "help": "Copy the key from IsolatedAwareness.Factions.txt without brackets, e.g. AmericaRising2.esm|01EFAB"
+        },
+        {
+          "type": "slider",
+          "id": "fDelay:Slot1",
+          "text": "Report delay (s)",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 10,
+            "step": 0.25
+          },
+          "help": "Base delay before level modifiers. Electronic reports are instant."
+        },
+        {
+          "type": "slider",
+          "id": "fRadius:Slot1",
+          "text": "Alert radius (m)",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 30,
+            "step": 0.25
+          },
+          "help": "Base radius before level modifiers. Obstructions halve the range of non-electronic reports."
+        },
+        {
+          "type": "switcher",
+          "id": "bUse:Slot1",
+          "text": "Enable this slot",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "Set the faction and values before enabling. Matching rules in IsolatedAwareness.Overrides.ini take priority."
+        },
+        {
+          "type": "spacer"
+        },
+        {
+          "type": "section",
+          "text": "Custom faction 2"
+        },
+        {
+          "type": "textinput",
+          "id": "sFaction:Slot2",
+          "text": "Plugin|Local ID",
+          "valueOptions": {
+            "sourceType": "ModSettingString"
+          },
+          "help": "Copy the key from IsolatedAwareness.Factions.txt without brackets, e.g. AmericaRising2.esm|01EFAB"
+        },
+        {
+          "type": "slider",
+          "id": "fDelay:Slot2",
+          "text": "Report delay (s)",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 10,
+            "step": 0.25
+          },
+          "help": "Base delay before level modifiers. Electronic reports are instant."
+        },
+        {
+          "type": "slider",
+          "id": "fRadius:Slot2",
+          "text": "Alert radius (m)",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 30,
+            "step": 0.25
+          },
+          "help": "Base radius before level modifiers. Obstructions halve the range of non-electronic reports."
+        },
+        {
+          "type": "switcher",
+          "id": "bUse:Slot2",
+          "text": "Enable this slot",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "Set the faction and values before enabling. Matching rules in IsolatedAwareness.Overrides.ini take priority."
+        },
+        {
+          "type": "spacer"
+        },
+        {
+          "type": "section",
+          "text": "Custom faction 3"
+        },
+        {
+          "type": "textinput",
+          "id": "sFaction:Slot3",
+          "text": "Plugin|Local ID",
+          "valueOptions": {
+            "sourceType": "ModSettingString"
+          },
+          "help": "Copy the key from IsolatedAwareness.Factions.txt without brackets, e.g. AmericaRising2.esm|01EFAB"
+        },
+        {
+          "type": "slider",
+          "id": "fDelay:Slot3",
+          "text": "Report delay (s)",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 10,
+            "step": 0.25
+          },
+          "help": "Base delay before level modifiers. Electronic reports are instant."
+        },
+        {
+          "type": "slider",
+          "id": "fRadius:Slot3",
+          "text": "Alert radius (m)",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 30,
+            "step": 0.25
+          },
+          "help": "Base radius before level modifiers. Obstructions halve the range of non-electronic reports."
+        },
+        {
+          "type": "switcher",
+          "id": "bUse:Slot3",
+          "text": "Enable this slot",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "Set the faction and values before enabling. Matching rules in IsolatedAwareness.Overrides.ini take priority."
+        },
+        {
+          "type": "spacer"
+        },
+        {
+          "type": "section",
+          "text": "Custom faction 4"
+        },
+        {
+          "type": "textinput",
+          "id": "sFaction:Slot4",
+          "text": "Plugin|Local ID",
+          "valueOptions": {
+            "sourceType": "ModSettingString"
+          },
+          "help": "Copy the key from IsolatedAwareness.Factions.txt without brackets, e.g. AmericaRising2.esm|01EFAB"
+        },
+        {
+          "type": "slider",
+          "id": "fDelay:Slot4",
+          "text": "Report delay (s)",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 10,
+            "step": 0.25
+          },
+          "help": "Base delay before level modifiers. Electronic reports are instant."
+        },
+        {
+          "type": "slider",
+          "id": "fRadius:Slot4",
+          "text": "Alert radius (m)",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 30,
+            "step": 0.25
+          },
+          "help": "Base radius before level modifiers. Obstructions halve the range of non-electronic reports."
+        },
+        {
+          "type": "switcher",
+          "id": "bUse:Slot4",
+          "text": "Enable this slot",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "Set the faction and values before enabling. Matching rules in IsolatedAwareness.Overrides.ini take priority."
+        },
+        {
+          "type": "spacer"
+        },
+        {
+          "type": "section",
+          "text": "Custom faction 5"
+        },
+        {
+          "type": "textinput",
+          "id": "sFaction:Slot5",
+          "text": "Plugin|Local ID",
+          "valueOptions": {
+            "sourceType": "ModSettingString"
+          },
+          "help": "Copy the key from IsolatedAwareness.Factions.txt without brackets, e.g. AmericaRising2.esm|01EFAB"
+        },
+        {
+          "type": "slider",
+          "id": "fDelay:Slot5",
+          "text": "Report delay (s)",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 10,
+            "step": 0.25
+          },
+          "help": "Base delay before level modifiers. Electronic reports are instant."
+        },
+        {
+          "type": "slider",
+          "id": "fRadius:Slot5",
+          "text": "Alert radius (m)",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 30,
+            "step": 0.25
+          },
+          "help": "Base radius before level modifiers. Obstructions halve the range of non-electronic reports."
+        },
+        {
+          "type": "switcher",
+          "id": "bUse:Slot5",
+          "text": "Enable this slot",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "Set the faction and values before enabling. Matching rules in IsolatedAwareness.Overrides.ini take priority."
+        }
+      ]
+    },
+    {
+      "pageDisplayName": "Настройки",
+      "content": [
+        {
+          "type": "section",
+          "text": "Изолированная тревога"
+        },
+        {
+          "type": "switcher",
+          "id": "bEnabled:Settings",
+          "text": "Раздельное оповещение",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "Отключите, чтобы вернуть обычный обмен сведениями. Изменения вступают в силу примерно через 2 секунды после закрытия меню."
+        },
+        {
+          "type": "switcher",
+          "id": "bSound:Settings",
+          "text": "Звуки тревоги",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "Звук не расходует боеприпасы. Электронная связь бесшумна. Отключение звука не мешает передаче сообщений."
+        },
+        {
+          "type": "switcher",
+          "id": "bVerbose:Settings",
+          "text": "Журнал дальности и фракций",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "Записывать в IsolatedAwareness-v14.log, кто не получил сообщение из-за расстояния или фракции."
+        },
+        {
+          "type": "spacer"
+        },
+        {
+          "type": "section",
+          "text": "Обнаружение тел"
+        },
+        {
+          "type": "slider",
+          "id": "iBodyMode:Settings",
+          "text": "Режим тревоги",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 2,
+            "step": 1
+          },
+          "help": "0 — обычный режим, 1 — только наблюдение, 2 — тревога только у нашедшего тело. Для тел союзников в радиусе 10 м. Не влияет на прямое обнаружение игрока."
+        },
+        {
+          "type": "text",
+          "text": "0 Обычный    1 Наблюдение    2 Только нашедший"
+        },
+        {
+          "type": "switcher",
+          "id": "bBodyTrace:Settings",
+          "text": "Запись перемещений",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "Запись движения для диагностики. Для сравнения режимов закройте меню, подождите 3 секунды и загрузите то же сохранение до обнаружения тела."
+        },
+        {
+          "type": "spacer"
+        },
+        {
+          "type": "section",
+          "text": "Уровни противников"
+        },
+        {
+          "type": "switcher",
+          "id": "bDynamic:Settings",
+          "text": "Динамические пороги",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "Пороги зависят от уровня игрока и фракции. Отключите для фиксированных порогов ниже. Множители заданы в IsolatedAwareness.Rules.ini."
+        },
+        {
+          "type": "slider",
+          "id": "iMedium:Settings",
+          "text": "Средний порог (фикс.)",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 1,
+            "max": 200,
+            "step": 1
+          },
+          "help": "Средний порог должен быть ниже высокого. При ошибке обработка приостанавливается. Ищите ERROR в журнале."
+        },
+        {
+          "type": "slider",
+          "id": "iHigh:Settings",
+          "text": "Высокий порог (фикс.)",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 2,
+            "max": 300,
+            "step": 1
+          },
+          "help": "Средний порог должен быть ниже высокого. При ошибке обработка приостанавливается. Ищите ERROR в журнале."
+        },
+        {
+          "type": "spacer"
+        },
+        {
+          "type": "section",
+          "text": "Мирные жители"
+        },
+        {
+          "type": "slider",
+          "id": "fCivilDelaySeconds:Groups",
+          "text": "Задержка (с)",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 10,
+            "step": 0.25
+          },
+          "help": "Базовая задержка до применения множителей уровня. Электронные сообщения передаются мгновенно."
+        },
+        {
+          "type": "slider",
+          "id": "fCivilRadiusMeters:Groups",
+          "text": "Радиус (м)",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 30,
+            "step": 0.25
+          },
+          "help": "Базовый радиус до применения множителей уровня. Преграды вдвое снижают дальность неэлектронной связи."
+        },
+        {
+          "type": "spacer"
+        },
+        {
+          "type": "section",
+          "text": "Рейдеры"
+        },
+        {
+          "type": "slider",
+          "id": "fRaiderDelaySeconds:Groups",
+          "text": "Задержка (с)",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 10,
+            "step": 0.25
+          },
+          "help": "Базовая задержка до применения множителей уровня. Электронные сообщения передаются мгновенно."
+        },
+        {
+          "type": "slider",
+          "id": "fRaiderRadiusMeters:Groups",
+          "text": "Радиус (м)",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 30,
+            "step": 0.25
+          },
+          "help": "Базовый радиус до применения множителей уровня. Преграды вдвое снижают дальность неэлектронной связи."
+        },
+        {
+          "type": "spacer"
+        },
+        {
+          "type": "section",
+          "text": "Минитмены и охрана"
+        },
+        {
+          "type": "slider",
+          "id": "fMilitiaDelaySeconds:Groups",
+          "text": "Задержка (с)",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 10,
+            "step": 0.25
+          },
+          "help": "Базовая задержка до применения множителей уровня. Электронные сообщения передаются мгновенно."
+        },
+        {
+          "type": "slider",
+          "id": "fMilitiaRadiusMeters:Groups",
+          "text": "Радиус (м)",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 30,
+            "step": 0.25
+          },
+          "help": "Базовый радиус до применения множителей уровня. Преграды вдвое снижают дальность неэлектронной связи."
+        },
+        {
+          "type": "spacer"
+        },
+        {
+          "type": "section",
+          "text": "Супермутанты"
+        },
+        {
+          "type": "slider",
+          "id": "fMutantDelaySeconds:Groups",
+          "text": "Задержка (с)",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 10,
+            "step": 0.25
+          },
+          "help": "Базовая задержка до применения множителей уровня. Электронные сообщения передаются мгновенно."
+        },
+        {
+          "type": "slider",
+          "id": "fMutantRadiusMeters:Groups",
+          "text": "Радиус (м)",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 30,
+            "step": 0.25
+          },
+          "help": "Базовый радиус до применения множителей уровня. Преграды вдвое снижают дальность неэлектронной связи."
+        },
+        {
+          "type": "spacer"
+        },
+        {
+          "type": "section",
+          "text": "Стрелки, Подземка и фракции модов"
+        },
+        {
+          "type": "slider",
+          "id": "fGunnerDelaySeconds:Groups",
+          "text": "Задержка (с)",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 10,
+            "step": 0.25
+          },
+          "help": "Базовая задержка до применения множителей уровня. Электронные сообщения передаются мгновенно."
+        },
+        {
+          "type": "slider",
+          "id": "fGunnerRadiusMeters:Groups",
+          "text": "Радиус (м)",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 30,
+            "step": 0.25
+          },
+          "help": "Базовый радиус до применения множителей уровня. Преграды вдвое снижают дальность неэлектронной связи."
+        },
+        {
+          "type": "spacer"
+        },
+        {
+          "type": "section",
+          "text": "Братство Стали и Институт"
+        },
+        {
+          "type": "slider",
+          "id": "fEliteDelaySeconds:Groups",
+          "text": "Задержка (с)",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 10,
+            "step": 0.25
+          },
+          "help": "Базовая задержка до применения множителей уровня. Электронные сообщения передаются мгновенно."
+        },
+        {
+          "type": "slider",
+          "id": "fEliteRadiusMeters:Groups",
+          "text": "Радиус (м)",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 30,
+            "step": 0.25
+          },
+          "help": "Базовый радиус до применения множителей уровня. Преграды вдвое снижают дальность неэлектронной связи."
+        },
+        {
+          "type": "spacer"
+        },
+        {
+          "type": "section",
+          "text": "Своя фракция 1"
+        },
+        {
+          "type": "textinput",
+          "id": "sFaction:Slot1",
+          "text": "Плагин|Локальный ID",
+          "valueOptions": {
+            "sourceType": "ModSettingString"
+          },
+          "help": "Скопируйте ключ из IsolatedAwareness.Factions.txt без скобок, например AmericaRising2.esm|01EFAB"
+        },
+        {
+          "type": "slider",
+          "id": "fDelay:Slot1",
+          "text": "Задержка (с)",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 10,
+            "step": 0.25
+          },
+          "help": "Базовая задержка до применения множителей уровня. Электронные сообщения передаются мгновенно."
+        },
+        {
+          "type": "slider",
+          "id": "fRadius:Slot1",
+          "text": "Радиус (м)",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 30,
+            "step": 0.25
+          },
+          "help": "Базовый радиус до применения множителей уровня. Преграды вдвое снижают дальность неэлектронной связи."
+        },
+        {
+          "type": "switcher",
+          "id": "bUse:Slot1",
+          "text": "Включить этот слот",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "Сначала укажите фракцию и параметры. Правила из IsolatedAwareness.Overrides.ini для той же фракции имеют приоритет."
+        },
+        {
+          "type": "spacer"
+        },
+        {
+          "type": "section",
+          "text": "Своя фракция 2"
+        },
+        {
+          "type": "textinput",
+          "id": "sFaction:Slot2",
+          "text": "Плагин|Локальный ID",
+          "valueOptions": {
+            "sourceType": "ModSettingString"
+          },
+          "help": "Скопируйте ключ из IsolatedAwareness.Factions.txt без скобок, например AmericaRising2.esm|01EFAB"
+        },
+        {
+          "type": "slider",
+          "id": "fDelay:Slot2",
+          "text": "Задержка (с)",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 10,
+            "step": 0.25
+          },
+          "help": "Базовая задержка до применения множителей уровня. Электронные сообщения передаются мгновенно."
+        },
+        {
+          "type": "slider",
+          "id": "fRadius:Slot2",
+          "text": "Радиус (м)",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 30,
+            "step": 0.25
+          },
+          "help": "Базовый радиус до применения множителей уровня. Преграды вдвое снижают дальность неэлектронной связи."
+        },
+        {
+          "type": "switcher",
+          "id": "bUse:Slot2",
+          "text": "Включить этот слот",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "Сначала укажите фракцию и параметры. Правила из IsolatedAwareness.Overrides.ini для той же фракции имеют приоритет."
+        },
+        {
+          "type": "spacer"
+        },
+        {
+          "type": "section",
+          "text": "Своя фракция 3"
+        },
+        {
+          "type": "textinput",
+          "id": "sFaction:Slot3",
+          "text": "Плагин|Локальный ID",
+          "valueOptions": {
+            "sourceType": "ModSettingString"
+          },
+          "help": "Скопируйте ключ из IsolatedAwareness.Factions.txt без скобок, например AmericaRising2.esm|01EFAB"
+        },
+        {
+          "type": "slider",
+          "id": "fDelay:Slot3",
+          "text": "Задержка (с)",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 10,
+            "step": 0.25
+          },
+          "help": "Базовая задержка до применения множителей уровня. Электронные сообщения передаются мгновенно."
+        },
+        {
+          "type": "slider",
+          "id": "fRadius:Slot3",
+          "text": "Радиус (м)",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 30,
+            "step": 0.25
+          },
+          "help": "Базовый радиус до применения множителей уровня. Преграды вдвое снижают дальность неэлектронной связи."
+        },
+        {
+          "type": "switcher",
+          "id": "bUse:Slot3",
+          "text": "Включить этот слот",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "Сначала укажите фракцию и параметры. Правила из IsolatedAwareness.Overrides.ini для той же фракции имеют приоритет."
+        },
+        {
+          "type": "spacer"
+        },
+        {
+          "type": "section",
+          "text": "Своя фракция 4"
+        },
+        {
+          "type": "textinput",
+          "id": "sFaction:Slot4",
+          "text": "Плагин|Локальный ID",
+          "valueOptions": {
+            "sourceType": "ModSettingString"
+          },
+          "help": "Скопируйте ключ из IsolatedAwareness.Factions.txt без скобок, например AmericaRising2.esm|01EFAB"
+        },
+        {
+          "type": "slider",
+          "id": "fDelay:Slot4",
+          "text": "Задержка (с)",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 10,
+            "step": 0.25
+          },
+          "help": "Базовая задержка до применения множителей уровня. Электронные сообщения передаются мгновенно."
+        },
+        {
+          "type": "slider",
+          "id": "fRadius:Slot4",
+          "text": "Радиус (м)",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 30,
+            "step": 0.25
+          },
+          "help": "Базовый радиус до применения множителей уровня. Преграды вдвое снижают дальность неэлектронной связи."
+        },
+        {
+          "type": "switcher",
+          "id": "bUse:Slot4",
+          "text": "Включить этот слот",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "Сначала укажите фракцию и параметры. Правила из IsolatedAwareness.Overrides.ini для той же фракции имеют приоритет."
+        },
+        {
+          "type": "spacer"
+        },
+        {
+          "type": "section",
+          "text": "Своя фракция 5"
+        },
+        {
+          "type": "textinput",
+          "id": "sFaction:Slot5",
+          "text": "Плагин|Локальный ID",
+          "valueOptions": {
+            "sourceType": "ModSettingString"
+          },
+          "help": "Скопируйте ключ из IsolatedAwareness.Factions.txt без скобок, например AmericaRising2.esm|01EFAB"
+        },
+        {
+          "type": "slider",
+          "id": "fDelay:Slot5",
+          "text": "Задержка (с)",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 10,
+            "step": 0.25
+          },
+          "help": "Базовая задержка до применения множителей уровня. Электронные сообщения передаются мгновенно."
+        },
+        {
+          "type": "slider",
+          "id": "fRadius:Slot5",
+          "text": "Радиус (м)",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 30,
+            "step": 0.25
+          },
+          "help": "Базовый радиус до применения множителей уровня. Преграды вдвое снижают дальность неэлектронной связи."
+        },
+        {
+          "type": "switcher",
+          "id": "bUse:Slot5",
+          "text": "Включить этот слот",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "Сначала укажите фракцию и параметры. Правила из IsolatedAwareness.Overrides.ini для той же фракции имеют приоритет."
         }
       ]
     }

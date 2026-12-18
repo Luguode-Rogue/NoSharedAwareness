@@ -2,7 +2,7 @@ Isolated Awareness / 孤立警戒系统 v14.5 · build 19
 PassingRogue · Fallout 4 PC 1.10.163.0 only
 
 Install
-Use the matching F4SE and launch through its loader. Install MCM for the configuration menu (Chinese). Install this archive with MO2, keeping F4SE and MCM at the mod root. For manual installation, merge both folders into Data. The plugin checks the exact runtime version. NG and AE are unsupported.
+Use the matching F4SE and launch through its loader. In MCM, open 孤立警戒系统 and choose 设置, Settings or Настройки. All three pages share the same settings. Install this archive with MO2, keeping F4SE and MCM at the mod root. For manual installation, merge both folders into Data. The plugin checks the exact runtime version. NG and AE are unsupported.
 
 Upgrade
 Back up customized INIs first. Replace the previous version and keep only one IsolatedAwareness.dll active. Merge your custom settings into the new files. Check MO2 overrides if your menu values differ from the defaults.
@@ -14,7 +14,7 @@ v14.5 limits body discovery to 10 m. NPCs in combat or search ignore body alerts
 IsolatedAwareness-v14.log and IsolatedAwareness.Factions.txt are written relative to the game directory. The log includes aggregate PERF timings in microseconds.
 
 安装与升级
-仅支持 PC 版 1.10.163.0。使用匹配的 F4SE 启动游戏，安装 MCM 可使用中文菜单。MO2 直接安装本压缩包，手动安装则把 F4SE 和 MCM 两个目录合并到 Data。升级前备份自定义 INI，替换旧版，只启用一份 DLL。把自定义项合并到新配置中，注意 MO2 的覆盖文件。
+仅支持 PC 版 1.10.163.0。使用匹配的 F4SE 启动游戏，MCM 入口为「孤立警戒系统」，设置、Settings 和 Настройки 三页共用同一套参数。MO2 直接安装本压缩包，手动安装则把 F4SE 和 MCM 两个目录合并到 Data。升级前备份自定义 INI，替换旧版，只启用一份 DLL。把自定义项合并到新配置中，注意 MO2 的覆盖文件。
 
 玩法与设置
 阵营、种族和等级决定警报传播。直接目击、最后位置和危险警告提供不同情报。附近的友方机器能共享实时目击。发现尸体可引起警觉，尸体警告不提供凶手位置。搜索和移动由游戏 AI 决定。

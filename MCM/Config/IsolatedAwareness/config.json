@@ -1,0 +1,7666 @@
+{
+  "modName": "IsolatedAwareness",
+  "displayName": "孤立警戒系统",
+  "minMcmVersion": 1,
+  "pluginRequirements": [],
+  "content": [
+    {
+      "type": "section",
+      "text": "孤立警戒系统   /   15.2",
+      "groupCondition": 1
+    },
+    {
+      "type": "switcher",
+      "text": "启用孤立警戒",
+      "groupCondition": 1,
+      "id": "bEnabled:Settings",
+      "valueOptions": {
+        "sourceType": "ModSettingBool"
+      },
+      "help": "关闭后恢复原版情报共享。"
+    },
+    {
+      "type": "switcher",
+      "text": "禁止一切警报传播",
+      "groupCondition": 1,
+      "id": "bIsolated:Settings",
+      "valueOptions": {
+        "sourceType": "ModSettingBool"
+      },
+      "help": "保持上方总开关开启。仅保留自身感知，禁止广播、转述和同步。"
+    },
+    {
+      "type": "switcher",
+      "text": "通报最后目击位置",
+      "groupCondition": 1,
+      "id": "bPositions:Settings",
+      "valueOptions": {
+        "sourceType": "ModSettingBool"
+      },
+      "help": ""
+    },
+    {
+      "type": "switcher",
+      "text": "发送危险警告",
+      "groupCondition": 1,
+      "id": "bWarnings:Settings",
+      "valueOptions": {
+        "sourceType": "ModSettingBool"
+      },
+      "help": ""
+    },
+    {
+      "type": "switcher",
+      "text": "允许二次转述",
+      "groupCondition": 1,
+      "id": "bRelay:Settings",
+      "valueOptions": {
+        "sourceType": "ModSettingBool"
+      },
+      "help": ""
+    },
+    {
+      "type": "switcher",
+      "text": "播放示警音效",
+      "groupCondition": 1,
+      "id": "bSound:Settings",
+      "valueOptions": {
+        "sourceType": "ModSettingBool"
+      },
+      "help": ""
+    },
+    {
+      "type": "slider",
+      "text": "遮挡后保留半径 %",
+      "groupCondition": 1,
+      "id": "iWallPercent:Settings",
+      "valueOptions": {
+        "sourceType": "ModSettingInt",
+        "min": 0,
+        "max": 100,
+        "step": 5
+      },
+      "help": "0 完全阻断，100 不衰减。电子通信不受影响。"
+    },
+    {
+      "type": "section",
+      "text": "Isolated Awareness   /   15.2",
+      "groupCondition": 2
+    },
+    {
+      "type": "switcher",
+      "text": "Enable isolation",
+      "groupCondition": 2,
+      "id": "bEnabled:Settings",
+      "valueOptions": {
+        "sourceType": "ModSettingBool"
+      },
+      "help": "Off restores vanilla sharing."
+    },
+    {
+      "type": "switcher",
+      "text": "Block all reports",
+      "groupCondition": 2,
+      "id": "bIsolated:Settings",
+      "valueOptions": {
+        "sourceType": "ModSettingBool"
+      },
+      "help": "Keep the mod enabled. Blocks reports, relays and sync."
+    },
+    {
+      "type": "switcher",
+      "text": "Report last sighting",
+      "groupCondition": 2,
+      "id": "bPositions:Settings",
+      "valueOptions": {
+        "sourceType": "ModSettingBool"
+      },
+      "help": ""
+    },
+    {
+      "type": "switcher",
+      "text": "Danger warnings",
+      "groupCondition": 2,
+      "id": "bWarnings:Settings",
+      "valueOptions": {
+        "sourceType": "ModSettingBool"
+      },
+      "help": ""
+    },
+    {
+      "type": "switcher",
+      "text": "Allow one relay",
+      "groupCondition": 2,
+      "id": "bRelay:Settings",
+      "valueOptions": {
+        "sourceType": "ModSettingBool"
+      },
+      "help": ""
+    },
+    {
+      "type": "switcher",
+      "text": "Warning sounds",
+      "groupCondition": 2,
+      "id": "bSound:Settings",
+      "valueOptions": {
+        "sourceType": "ModSettingBool"
+      },
+      "help": ""
+    },
+    {
+      "type": "slider",
+      "text": "Occluded radius %",
+      "groupCondition": 2,
+      "id": "iWallPercent:Settings",
+      "valueOptions": {
+        "sourceType": "ModSettingInt",
+        "min": 0,
+        "max": 100,
+        "step": 5
+      },
+      "help": "0 blocks, 100 retains full range. Electronics unaffected."
+    },
+    {
+      "type": "section",
+      "text": "Изолированная тревога   /   15.2",
+      "groupCondition": 3
+    },
+    {
+      "type": "switcher",
+      "text": "Включить изоляцию",
+      "groupCondition": 3,
+      "id": "bEnabled:Settings",
+      "valueOptions": {
+        "sourceType": "ModSettingBool"
+      },
+      "help": "Выкл. возвращает обычный обмен."
+    },
+    {
+      "type": "switcher",
+      "text": "Запретить все сообщения",
+      "groupCondition": 3,
+      "id": "bIsolated:Settings",
+      "valueOptions": {
+        "sourceType": "ModSettingBool"
+      },
+      "help": "Оставьте мод включённым. Блокирует сообщения, пересылку и сеть."
+    },
+    {
+      "type": "switcher",
+      "text": "Передача позиции",
+      "groupCondition": 3,
+      "id": "bPositions:Settings",
+      "valueOptions": {
+        "sourceType": "ModSettingBool"
+      },
+      "help": ""
+    },
+    {
+      "type": "switcher",
+      "text": "Предупреждения",
+      "groupCondition": 3,
+      "id": "bWarnings:Settings",
+      "valueOptions": {
+        "sourceType": "ModSettingBool"
+      },
+      "help": ""
+    },
+    {
+      "type": "switcher",
+      "text": "Разрешить пересылку",
+      "groupCondition": 3,
+      "id": "bRelay:Settings",
+      "valueOptions": {
+        "sourceType": "ModSettingBool"
+      },
+      "help": ""
+    },
+    {
+      "type": "switcher",
+      "text": "Звуки тревоги",
+      "groupCondition": 3,
+      "id": "bSound:Settings",
+      "valueOptions": {
+        "sourceType": "ModSettingBool"
+      },
+      "help": ""
+    },
+    {
+      "type": "slider",
+      "text": "Радиус за преградой %",
+      "groupCondition": 3,
+      "id": "iWallPercent:Settings",
+      "valueOptions": {
+        "sourceType": "ModSettingInt",
+        "min": 0,
+        "max": 100,
+        "step": 5
+      },
+      "help": "0 блокирует, 100 сохраняет радиус. Не влияет на сеть."
+    },
+    {
+      "type": "section",
+      "text": "语言  /  Language  /  Язык"
+    },
+    {
+      "type": "switcher",
+      "text": "简体中文",
+      "id": "bChinese:Display",
+      "groupControl": 1,
+      "valueOptions": {
+        "sourceType": "ModSettingBool"
+      }
+    },
+    {
+      "type": "switcher",
+      "text": "English",
+      "id": "bEnglish:Display",
+      "groupControl": 2,
+      "valueOptions": {
+        "sourceType": "ModSettingBool"
+      }
+    },
+    {
+      "type": "switcher",
+      "text": "Русский",
+      "id": "bRussian:Display",
+      "groupControl": 3,
+      "valueOptions": {
+        "sourceType": "ModSettingBool"
+      }
+    }
+  ],
+  "pages": [
+    {
+      "pageDisplayName": "人类与组织",
+      "content": [
+        {
+          "type": "section",
+          "text": "人类与组织",
+          "groupCondition": 1
+        },
+        {
+          "type": "section",
+          "text": "居民",
+          "groupCondition": 1
+        },
+        {
+          "type": "textinputFloat",
+          "text": "通知延迟（秒）",
+          "groupCondition": 1,
+          "id": "fCivilDelaySeconds:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 600,
+            "step": 0.01
+          },
+          "help": ""
+        },
+        {
+          "type": "textinputFloat",
+          "text": "传播半径（米）",
+          "groupCondition": 1,
+          "id": "fCivilRadiusMeters:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 1000,
+            "step": 0.01
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "允许发送",
+          "groupCondition": 1,
+          "id": "bCivilSend:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "允许接收",
+          "groupCondition": 1,
+          "id": "bCivilReceive:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "允许转述",
+          "groupCondition": 1,
+          "id": "bCivilRelay:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "text": "动态曲线（-1 继承）",
+          "groupCondition": 1,
+          "id": "iCivilCurve:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": -1,
+            "max": 2,
+            "step": 1
+          },
+          "help": ""
+        },
+        {
+          "type": "section",
+          "text": "掠夺者",
+          "groupCondition": 1
+        },
+        {
+          "type": "textinputFloat",
+          "text": "通知延迟（秒）",
+          "groupCondition": 1,
+          "id": "fRaiderDelaySeconds:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 600,
+            "step": 0.01
+          },
+          "help": ""
+        },
+        {
+          "type": "textinputFloat",
+          "text": "传播半径（米）",
+          "groupCondition": 1,
+          "id": "fRaiderRadiusMeters:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 1000,
+            "step": 0.01
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "允许发送",
+          "groupCondition": 1,
+          "id": "bRaiderSend:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "允许接收",
+          "groupCondition": 1,
+          "id": "bRaiderReceive:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "允许转述",
+          "groupCondition": 1,
+          "id": "bRaiderRelay:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "text": "动态曲线（-1 继承）",
+          "groupCondition": 1,
+          "id": "iRaiderCurve:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": -1,
+            "max": 2,
+            "step": 1
+          },
+          "help": ""
+        },
+        {
+          "type": "section",
+          "text": "义勇军和守卫",
+          "groupCondition": 1
+        },
+        {
+          "type": "textinputFloat",
+          "text": "通知延迟（秒）",
+          "groupCondition": 1,
+          "id": "fMilitiaDelaySeconds:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 600,
+            "step": 0.01
+          },
+          "help": ""
+        },
+        {
+          "type": "textinputFloat",
+          "text": "传播半径（米）",
+          "groupCondition": 1,
+          "id": "fMilitiaRadiusMeters:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 1000,
+            "step": 0.01
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "允许发送",
+          "groupCondition": 1,
+          "id": "bMilitiaSend:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "允许接收",
+          "groupCondition": 1,
+          "id": "bMilitiaReceive:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "允许转述",
+          "groupCondition": 1,
+          "id": "bMilitiaRelay:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "text": "动态曲线（-1 继承）",
+          "groupCondition": 1,
+          "id": "iMilitiaCurve:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": -1,
+            "max": 2,
+            "step": 1
+          },
+          "help": ""
+        },
+        {
+          "type": "section",
+          "text": "超级变种人",
+          "groupCondition": 1
+        },
+        {
+          "type": "textinputFloat",
+          "text": "通知延迟（秒）",
+          "groupCondition": 1,
+          "id": "fMutantDelaySeconds:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 600,
+            "step": 0.01
+          },
+          "help": ""
+        },
+        {
+          "type": "textinputFloat",
+          "text": "传播半径（米）",
+          "groupCondition": 1,
+          "id": "fMutantRadiusMeters:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 1000,
+            "step": 0.01
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "允许发送",
+          "groupCondition": 1,
+          "id": "bMutantSend:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "允许接收",
+          "groupCondition": 1,
+          "id": "bMutantReceive:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "允许转述",
+          "groupCondition": 1,
+          "id": "bMutantRelay:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "text": "动态曲线（-1 继承）",
+          "groupCondition": 1,
+          "id": "iMutantCurve:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": -1,
+            "max": 2,
+            "step": 1
+          },
+          "help": ""
+        },
+        {
+          "type": "section",
+          "text": "枪手、铁路及第三方",
+          "groupCondition": 1
+        },
+        {
+          "type": "textinputFloat",
+          "text": "通知延迟（秒）",
+          "groupCondition": 1,
+          "id": "fGunnerDelaySeconds:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 600,
+            "step": 0.01
+          },
+          "help": ""
+        },
+        {
+          "type": "textinputFloat",
+          "text": "传播半径（米）",
+          "groupCondition": 1,
+          "id": "fGunnerRadiusMeters:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 1000,
+            "step": 0.01
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "允许发送",
+          "groupCondition": 1,
+          "id": "bGunnerSend:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "允许接收",
+          "groupCondition": 1,
+          "id": "bGunnerReceive:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "允许转述",
+          "groupCondition": 1,
+          "id": "bGunnerRelay:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "text": "动态曲线（-1 继承）",
+          "groupCondition": 1,
+          "id": "iGunnerCurve:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": -1,
+            "max": 2,
+            "step": 1
+          },
+          "help": ""
+        },
+        {
+          "type": "section",
+          "text": "兄弟会及学院",
+          "groupCondition": 1
+        },
+        {
+          "type": "textinputFloat",
+          "text": "通知延迟（秒）",
+          "groupCondition": 1,
+          "id": "fEliteDelaySeconds:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 600,
+            "step": 0.01
+          },
+          "help": ""
+        },
+        {
+          "type": "textinputFloat",
+          "text": "传播半径（米）",
+          "groupCondition": 1,
+          "id": "fEliteRadiusMeters:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 1000,
+            "step": 0.01
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "允许发送",
+          "groupCondition": 1,
+          "id": "bEliteSend:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "允许接收",
+          "groupCondition": 1,
+          "id": "bEliteReceive:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "允许转述",
+          "groupCondition": 1,
+          "id": "bEliteRelay:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "text": "动态曲线（-1 继承）",
+          "groupCondition": 1,
+          "id": "iEliteCurve:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": -1,
+            "max": 2,
+            "step": 1
+          },
+          "help": ""
+        },
+        {
+          "type": "section",
+          "text": "Factions",
+          "groupCondition": 2
+        },
+        {
+          "type": "section",
+          "text": "Civilians",
+          "groupCondition": 2
+        },
+        {
+          "type": "textinputFloat",
+          "text": "Delay (s)",
+          "groupCondition": 2,
+          "id": "fCivilDelaySeconds:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 600,
+            "step": 0.01
+          },
+          "help": ""
+        },
+        {
+          "type": "textinputFloat",
+          "text": "Radius (m)",
+          "groupCondition": 2,
+          "id": "fCivilRadiusMeters:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 1000,
+            "step": 0.01
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "Send",
+          "groupCondition": 2,
+          "id": "bCivilSend:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "Receive",
+          "groupCondition": 2,
+          "id": "bCivilReceive:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "Relay",
+          "groupCondition": 2,
+          "id": "bCivilRelay:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "text": "Curve (-1 inherits)",
+          "groupCondition": 2,
+          "id": "iCivilCurve:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": -1,
+            "max": 2,
+            "step": 1
+          },
+          "help": ""
+        },
+        {
+          "type": "section",
+          "text": "Raiders",
+          "groupCondition": 2
+        },
+        {
+          "type": "textinputFloat",
+          "text": "Delay (s)",
+          "groupCondition": 2,
+          "id": "fRaiderDelaySeconds:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 600,
+            "step": 0.01
+          },
+          "help": ""
+        },
+        {
+          "type": "textinputFloat",
+          "text": "Radius (m)",
+          "groupCondition": 2,
+          "id": "fRaiderRadiusMeters:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 1000,
+            "step": 0.01
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "Send",
+          "groupCondition": 2,
+          "id": "bRaiderSend:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "Receive",
+          "groupCondition": 2,
+          "id": "bRaiderReceive:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "Relay",
+          "groupCondition": 2,
+          "id": "bRaiderRelay:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "text": "Curve (-1 inherits)",
+          "groupCondition": 2,
+          "id": "iRaiderCurve:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": -1,
+            "max": 2,
+            "step": 1
+          },
+          "help": ""
+        },
+        {
+          "type": "section",
+          "text": "Minutemen and guards",
+          "groupCondition": 2
+        },
+        {
+          "type": "textinputFloat",
+          "text": "Delay (s)",
+          "groupCondition": 2,
+          "id": "fMilitiaDelaySeconds:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 600,
+            "step": 0.01
+          },
+          "help": ""
+        },
+        {
+          "type": "textinputFloat",
+          "text": "Radius (m)",
+          "groupCondition": 2,
+          "id": "fMilitiaRadiusMeters:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 1000,
+            "step": 0.01
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "Send",
+          "groupCondition": 2,
+          "id": "bMilitiaSend:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "Receive",
+          "groupCondition": 2,
+          "id": "bMilitiaReceive:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "Relay",
+          "groupCondition": 2,
+          "id": "bMilitiaRelay:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "text": "Curve (-1 inherits)",
+          "groupCondition": 2,
+          "id": "iMilitiaCurve:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": -1,
+            "max": 2,
+            "step": 1
+          },
+          "help": ""
+        },
+        {
+          "type": "section",
+          "text": "Super mutants",
+          "groupCondition": 2
+        },
+        {
+          "type": "textinputFloat",
+          "text": "Delay (s)",
+          "groupCondition": 2,
+          "id": "fMutantDelaySeconds:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 600,
+            "step": 0.01
+          },
+          "help": ""
+        },
+        {
+          "type": "textinputFloat",
+          "text": "Radius (m)",
+          "groupCondition": 2,
+          "id": "fMutantRadiusMeters:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 1000,
+            "step": 0.01
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "Send",
+          "groupCondition": 2,
+          "id": "bMutantSend:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "Receive",
+          "groupCondition": 2,
+          "id": "bMutantReceive:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "Relay",
+          "groupCondition": 2,
+          "id": "bMutantRelay:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "text": "Curve (-1 inherits)",
+          "groupCondition": 2,
+          "id": "iMutantCurve:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": -1,
+            "max": 2,
+            "step": 1
+          },
+          "help": ""
+        },
+        {
+          "type": "section",
+          "text": "Gunners, Railroad, mods",
+          "groupCondition": 2
+        },
+        {
+          "type": "textinputFloat",
+          "text": "Delay (s)",
+          "groupCondition": 2,
+          "id": "fGunnerDelaySeconds:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 600,
+            "step": 0.01
+          },
+          "help": ""
+        },
+        {
+          "type": "textinputFloat",
+          "text": "Radius (m)",
+          "groupCondition": 2,
+          "id": "fGunnerRadiusMeters:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 1000,
+            "step": 0.01
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "Send",
+          "groupCondition": 2,
+          "id": "bGunnerSend:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "Receive",
+          "groupCondition": 2,
+          "id": "bGunnerReceive:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "Relay",
+          "groupCondition": 2,
+          "id": "bGunnerRelay:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "text": "Curve (-1 inherits)",
+          "groupCondition": 2,
+          "id": "iGunnerCurve:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": -1,
+            "max": 2,
+            "step": 1
+          },
+          "help": ""
+        },
+        {
+          "type": "section",
+          "text": "Brotherhood and Institute",
+          "groupCondition": 2
+        },
+        {
+          "type": "textinputFloat",
+          "text": "Delay (s)",
+          "groupCondition": 2,
+          "id": "fEliteDelaySeconds:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 600,
+            "step": 0.01
+          },
+          "help": ""
+        },
+        {
+          "type": "textinputFloat",
+          "text": "Radius (m)",
+          "groupCondition": 2,
+          "id": "fEliteRadiusMeters:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 1000,
+            "step": 0.01
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "Send",
+          "groupCondition": 2,
+          "id": "bEliteSend:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "Receive",
+          "groupCondition": 2,
+          "id": "bEliteReceive:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "Relay",
+          "groupCondition": 2,
+          "id": "bEliteRelay:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "text": "Curve (-1 inherits)",
+          "groupCondition": 2,
+          "id": "iEliteCurve:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": -1,
+            "max": 2,
+            "step": 1
+          },
+          "help": ""
+        },
+        {
+          "type": "section",
+          "text": "Фракции",
+          "groupCondition": 3
+        },
+        {
+          "type": "section",
+          "text": "Жители",
+          "groupCondition": 3
+        },
+        {
+          "type": "textinputFloat",
+          "text": "Задержка (с)",
+          "groupCondition": 3,
+          "id": "fCivilDelaySeconds:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 600,
+            "step": 0.01
+          },
+          "help": ""
+        },
+        {
+          "type": "textinputFloat",
+          "text": "Радиус (м)",
+          "groupCondition": 3,
+          "id": "fCivilRadiusMeters:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 1000,
+            "step": 0.01
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "Передавать",
+          "groupCondition": 3,
+          "id": "bCivilSend:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "Принимать",
+          "groupCondition": 3,
+          "id": "bCivilReceive:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "Пересылать",
+          "groupCondition": 3,
+          "id": "bCivilRelay:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "text": "Кривая (-1 из файла)",
+          "groupCondition": 3,
+          "id": "iCivilCurve:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": -1,
+            "max": 2,
+            "step": 1
+          },
+          "help": ""
+        },
+        {
+          "type": "section",
+          "text": "Рейдеры",
+          "groupCondition": 3
+        },
+        {
+          "type": "textinputFloat",
+          "text": "Задержка (с)",
+          "groupCondition": 3,
+          "id": "fRaiderDelaySeconds:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 600,
+            "step": 0.01
+          },
+          "help": ""
+        },
+        {
+          "type": "textinputFloat",
+          "text": "Радиус (м)",
+          "groupCondition": 3,
+          "id": "fRaiderRadiusMeters:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 1000,
+            "step": 0.01
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "Передавать",
+          "groupCondition": 3,
+          "id": "bRaiderSend:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "Принимать",
+          "groupCondition": 3,
+          "id": "bRaiderReceive:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "Пересылать",
+          "groupCondition": 3,
+          "id": "bRaiderRelay:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "text": "Кривая (-1 из файла)",
+          "groupCondition": 3,
+          "id": "iRaiderCurve:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": -1,
+            "max": 2,
+            "step": 1
+          },
+          "help": ""
+        },
+        {
+          "type": "section",
+          "text": "Минитмены и охрана",
+          "groupCondition": 3
+        },
+        {
+          "type": "textinputFloat",
+          "text": "Задержка (с)",
+          "groupCondition": 3,
+          "id": "fMilitiaDelaySeconds:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 600,
+            "step": 0.01
+          },
+          "help": ""
+        },
+        {
+          "type": "textinputFloat",
+          "text": "Радиус (м)",
+          "groupCondition": 3,
+          "id": "fMilitiaRadiusMeters:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 1000,
+            "step": 0.01
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "Передавать",
+          "groupCondition": 3,
+          "id": "bMilitiaSend:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "Принимать",
+          "groupCondition": 3,
+          "id": "bMilitiaReceive:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "Пересылать",
+          "groupCondition": 3,
+          "id": "bMilitiaRelay:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "text": "Кривая (-1 из файла)",
+          "groupCondition": 3,
+          "id": "iMilitiaCurve:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": -1,
+            "max": 2,
+            "step": 1
+          },
+          "help": ""
+        },
+        {
+          "type": "section",
+          "text": "Супермутанты",
+          "groupCondition": 3
+        },
+        {
+          "type": "textinputFloat",
+          "text": "Задержка (с)",
+          "groupCondition": 3,
+          "id": "fMutantDelaySeconds:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 600,
+            "step": 0.01
+          },
+          "help": ""
+        },
+        {
+          "type": "textinputFloat",
+          "text": "Радиус (м)",
+          "groupCondition": 3,
+          "id": "fMutantRadiusMeters:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 1000,
+            "step": 0.01
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "Передавать",
+          "groupCondition": 3,
+          "id": "bMutantSend:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "Принимать",
+          "groupCondition": 3,
+          "id": "bMutantReceive:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "Пересылать",
+          "groupCondition": 3,
+          "id": "bMutantRelay:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "text": "Кривая (-1 из файла)",
+          "groupCondition": 3,
+          "id": "iMutantCurve:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": -1,
+            "max": 2,
+            "step": 1
+          },
+          "help": ""
+        },
+        {
+          "type": "section",
+          "text": "Стрелки, Подземка, моды",
+          "groupCondition": 3
+        },
+        {
+          "type": "textinputFloat",
+          "text": "Задержка (с)",
+          "groupCondition": 3,
+          "id": "fGunnerDelaySeconds:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 600,
+            "step": 0.01
+          },
+          "help": ""
+        },
+        {
+          "type": "textinputFloat",
+          "text": "Радиус (м)",
+          "groupCondition": 3,
+          "id": "fGunnerRadiusMeters:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 1000,
+            "step": 0.01
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "Передавать",
+          "groupCondition": 3,
+          "id": "bGunnerSend:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "Принимать",
+          "groupCondition": 3,
+          "id": "bGunnerReceive:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "Пересылать",
+          "groupCondition": 3,
+          "id": "bGunnerRelay:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "text": "Кривая (-1 из файла)",
+          "groupCondition": 3,
+          "id": "iGunnerCurve:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": -1,
+            "max": 2,
+            "step": 1
+          },
+          "help": ""
+        },
+        {
+          "type": "section",
+          "text": "Братство и Институт",
+          "groupCondition": 3
+        },
+        {
+          "type": "textinputFloat",
+          "text": "Задержка (с)",
+          "groupCondition": 3,
+          "id": "fEliteDelaySeconds:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 600,
+            "step": 0.01
+          },
+          "help": ""
+        },
+        {
+          "type": "textinputFloat",
+          "text": "Радиус (м)",
+          "groupCondition": 3,
+          "id": "fEliteRadiusMeters:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 1000,
+            "step": 0.01
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "Передавать",
+          "groupCondition": 3,
+          "id": "bEliteSend:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "Принимать",
+          "groupCondition": 3,
+          "id": "bEliteReceive:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "Пересылать",
+          "groupCondition": 3,
+          "id": "bEliteRelay:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "text": "Кривая (-1 из файла)",
+          "groupCondition": 3,
+          "id": "iEliteCurve:Groups",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": -1,
+            "max": 2,
+            "step": 1
+          },
+          "help": ""
+        },
+        {
+          "type": "hiddenSwitcher",
+          "text": "简体中文",
+          "id": "bChinese:Display",
+          "groupControl": 1,
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          }
+        },
+        {
+          "type": "hiddenSwitcher",
+          "text": "English",
+          "id": "bEnglish:Display",
+          "groupControl": 2,
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          }
+        },
+        {
+          "type": "hiddenSwitcher",
+          "text": "Русский",
+          "id": "bRussian:Display",
+          "groupControl": 3,
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          }
+        }
+      ]
+    },
+    {
+      "pageDisplayName": "野生生物",
+      "content": [
+        {
+          "type": "section",
+          "text": "野生生物与狂尸鬼",
+          "groupCondition": 1,
+          "iaKey": "0wildlife"
+        },
+        {
+          "type": "text",
+          "text": "FACT 设置阵营，RACE 设置种族。组合规则可分别指定两者。",
+          "groupCondition": 1
+        },
+        {
+          "type": "text",
+          "text": "默认仅警告 · 犬类、鼹鼠、辐射鹿、变异狼、狂尸鬼。",
+          "groupCondition": 1
+        },
+        {
+          "type": "text",
+          "text": "默认不发送 · 死亡爪、妖怪熊、辐射蝎、泥沼蟹。",
+          "groupCondition": 1
+        },
+        {
+          "type": "stepper",
+          "text": "第三方未分类种族",
+          "groupCondition": 1,
+          "id": "iUnknownMode:Settings",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "options": [
+              "不发送",
+              "仅危险",
+              "最后位置"
+            ]
+          },
+          "help": ""
+        },
+        {
+          "type": "text",
+          "text": "选择范围后点搜索，结果和编辑项都在下方。",
+          "groupCondition": 1
+        },
+        {
+          "type": "stepper",
+          "text": "查找范围",
+          "groupCondition": 1,
+          "iaKey": "0wildCatalog",
+          "value": 0,
+          "valueOptions": {
+            "options": [
+              "野生生物",
+              "未分类建议"
+            ]
+          }
+        },
+        {
+          "type": "stepper",
+          "text": "来源",
+          "groupCondition": 1,
+          "iaKey": "0source",
+          "value": 0,
+          "valueOptions": {
+            "options": [
+              "全部",
+              "本体",
+              "Far Harbor",
+              "Nuka-World",
+              "Workshop",
+              "第三方",
+              "Automatron"
+            ]
+          }
+        },
+        {
+          "type": "stepper",
+          "text": "生物记录类型",
+          "groupCondition": 1,
+          "iaKey": "0record",
+          "value": 0,
+          "valueOptions": {
+            "options": [
+              "全部",
+              "FACT",
+              "RACE"
+            ]
+          }
+        },
+        {
+          "type": "stepper",
+          "text": "阵营组 / 预览",
+          "groupCondition": 1,
+          "iaKey": "0group",
+          "value": 0,
+          "valueOptions": {
+            "options": [
+              "居民",
+              "掠夺者",
+              "义勇军和守卫",
+              "超级变种人",
+              "枪手、铁路及第三方",
+              "兄弟会及学院"
+            ]
+          }
+        },
+        {
+          "type": "textinput",
+          "text": "名称或编号",
+          "groupCondition": 1,
+          "iaKey": "0query",
+          "valueString": "",
+          "help": "支持中文名、插件名、EditorID 或本地编号。"
+        },
+        {
+          "type": "button",
+          "text": "搜索 / 刷新结果",
+          "groupCondition": 1,
+          "iaKey": "0search",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              0,
+              "search"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "尚未搜索",
+          "groupCondition": 1,
+          "iaKey": "0count"
+        },
+        {
+          "type": "button",
+          "text": "1   —",
+          "groupCondition": 1,
+          "iaKey": "0pick0",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              0,
+              "pick0"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "2   —",
+          "groupCondition": 1,
+          "iaKey": "0pick1",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              0,
+              "pick1"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "3   —",
+          "groupCondition": 1,
+          "iaKey": "0pick2",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              0,
+              "pick2"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "4   —",
+          "groupCondition": 1,
+          "iaKey": "0pick3",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              0,
+              "pick3"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "5   —",
+          "groupCondition": 1,
+          "iaKey": "0pick4",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              0,
+              "pick4"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "6   —",
+          "groupCondition": 1,
+          "iaKey": "0pick5",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              0,
+              "pick5"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "7   —",
+          "groupCondition": 1,
+          "iaKey": "0pick6",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              0,
+              "pick6"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "8   —",
+          "groupCondition": 1,
+          "iaKey": "0pick7",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              0,
+              "pick7"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "9   —",
+          "groupCondition": 1,
+          "iaKey": "0pick8",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              0,
+              "pick8"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "10   —",
+          "groupCondition": 1,
+          "iaKey": "0pick9",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              0,
+              "pick9"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "上一批结果",
+          "groupCondition": 1,
+          "iaKey": "0prev",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              0,
+              "prev"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "下一批结果",
+          "groupCondition": 1,
+          "iaKey": "0next",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              0,
+              "next"
+            ]
+          }
+        },
+        {
+          "type": "section",
+          "text": "规则编辑",
+          "groupCondition": 1
+        },
+        {
+          "type": "text",
+          "text": "未选择记录",
+          "groupCondition": 1,
+          "iaKey": "0selected"
+        },
+        {
+          "type": "text",
+          "text": "—",
+          "groupCondition": 1,
+          "iaKey": "0detail"
+        },
+        {
+          "type": "text",
+          "text": "—",
+          "groupCondition": 1,
+          "iaKey": "0status"
+        },
+        {
+          "type": "stepper",
+          "text": "启用该规则",
+          "groupCondition": 1,
+          "iaKey": "0Enabled",
+          "value": 1,
+          "valueOptions": {
+            "options": [
+              "关",
+              "开"
+            ]
+          }
+        },
+        {
+          "type": "stepper",
+          "text": "发送方式",
+          "groupCondition": 1,
+          "iaKey": "0Mode",
+          "value": 0,
+          "valueOptions": {
+            "options": [
+              "继承",
+              "不发送",
+              "仅危险",
+              "最后位置"
+            ]
+          }
+        },
+        {
+          "type": "stepper",
+          "text": "允许发送",
+          "groupCondition": 1,
+          "iaKey": "0Send",
+          "value": 0,
+          "valueOptions": {
+            "options": [
+              "继承",
+              "关",
+              "开"
+            ]
+          }
+        },
+        {
+          "type": "stepper",
+          "text": "允许接收",
+          "groupCondition": 1,
+          "iaKey": "0Receive",
+          "value": 0,
+          "valueOptions": {
+            "options": [
+              "继承",
+              "关",
+              "开"
+            ]
+          }
+        },
+        {
+          "type": "stepper",
+          "text": "允许转述",
+          "groupCondition": 1,
+          "iaKey": "0Relay",
+          "value": 0,
+          "valueOptions": {
+            "options": [
+              "继承",
+              "关",
+              "开"
+            ]
+          }
+        },
+        {
+          "type": "stepper",
+          "text": "示警音效",
+          "groupCondition": 1,
+          "iaKey": "0Sound",
+          "value": 0,
+          "valueOptions": {
+            "options": [
+              "继承",
+              "关",
+              "开"
+            ]
+          }
+        },
+        {
+          "type": "stepper",
+          "text": "规则曲线",
+          "groupCondition": 1,
+          "iaKey": "0Curve",
+          "value": 0,
+          "valueOptions": {
+            "options": [
+              "继承",
+              "0",
+              "1",
+              "2"
+            ]
+          }
+        },
+        {
+          "type": "textinput",
+          "text": "延迟（秒）",
+          "groupCondition": 1,
+          "iaKey": "0DelaySeconds",
+          "valueString": "",
+          "help": "留空继承。"
+        },
+        {
+          "type": "textinput",
+          "text": "半径（米）",
+          "groupCondition": 1,
+          "iaKey": "0RadiusMeters",
+          "valueString": "",
+          "help": "留空继承。"
+        },
+        {
+          "type": "textinput",
+          "text": "预览对象等级",
+          "groupCondition": 1,
+          "iaKey": "0level",
+          "valueString": "45",
+          "help": ""
+        },
+        {
+          "type": "button",
+          "text": "计算传播范围",
+          "groupCondition": 1,
+          "iaKey": "0preview",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              0,
+              "preview"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "—",
+          "groupCondition": 1,
+          "iaKey": "0result"
+        },
+        {
+          "type": "text",
+          "text": "—",
+          "groupCondition": 1,
+          "iaKey": "0origin"
+        },
+        {
+          "type": "button",
+          "text": "保存此条规则",
+          "groupCondition": 1,
+          "iaKey": "0save",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              0,
+              "save"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "取消此条修改",
+          "groupCondition": 1,
+          "iaKey": "0cancel",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              0,
+              "cancel"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "复制到下一条选中记录",
+          "groupCondition": 1,
+          "iaKey": "0copy",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              0,
+              "copy"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "重新绑定到下一条记录",
+          "groupCondition": 1,
+          "iaKey": "0move",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              0,
+              "move"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "删除此条规则（再次点击确认）",
+          "groupCondition": 1,
+          "iaKey": "0delete",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              0,
+              "delete"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "—",
+          "groupCondition": 1,
+          "iaKey": "0notice"
+        },
+        {
+          "type": "section",
+          "text": "Wildlife and feral ghouls",
+          "groupCondition": 2,
+          "iaKey": "1wildlife"
+        },
+        {
+          "type": "text",
+          "text": "FACT sets faction, RACE sets species. Pair rules match both.",
+          "groupCondition": 2
+        },
+        {
+          "type": "text",
+          "text": "Danger by default · dogs, mole rats, radstags, wolves, ferals",
+          "groupCondition": 2
+        },
+        {
+          "type": "text",
+          "text": "Silent by default · deathclaws, yao guai, radscorpions, mirelurks",
+          "groupCondition": 2
+        },
+        {
+          "type": "stepper",
+          "text": "Unmapped mod races",
+          "groupCondition": 2,
+          "id": "iUnknownMode:Settings",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "options": [
+              "Silent",
+              "Danger",
+              "Last sighting"
+            ]
+          },
+          "help": ""
+        },
+        {
+          "type": "text",
+          "text": "Search and select a result to edit it below.",
+          "groupCondition": 2
+        },
+        {
+          "type": "stepper",
+          "text": "Find",
+          "groupCondition": 2,
+          "iaKey": "1wildCatalog",
+          "value": 0,
+          "valueOptions": {
+            "options": [
+              "Wildlife",
+              "Suggestions"
+            ]
+          }
+        },
+        {
+          "type": "stepper",
+          "text": "Source",
+          "groupCondition": 2,
+          "iaKey": "1source",
+          "value": 0,
+          "valueOptions": {
+            "options": [
+              "All",
+              "Base",
+              "Far Harbor",
+              "Nuka-World",
+              "Workshop",
+              "Mods",
+              "Automatron"
+            ]
+          }
+        },
+        {
+          "type": "stepper",
+          "text": "Wildlife type",
+          "groupCondition": 2,
+          "iaKey": "1record",
+          "value": 0,
+          "valueOptions": {
+            "options": [
+              "All",
+              "FACT",
+              "RACE"
+            ]
+          }
+        },
+        {
+          "type": "stepper",
+          "text": "Group / preview",
+          "groupCondition": 2,
+          "iaKey": "1group",
+          "value": 0,
+          "valueOptions": {
+            "options": [
+              "Civilians",
+              "Raiders",
+              "Minutemen and guards",
+              "Super mutants",
+              "Gunners, Railroad, mods",
+              "Brotherhood and Institute"
+            ]
+          }
+        },
+        {
+          "type": "textinput",
+          "text": "Name or ID",
+          "groupCondition": 2,
+          "iaKey": "1query",
+          "valueString": "",
+          "help": "Name, plugin, EditorID or local ID."
+        },
+        {
+          "type": "button",
+          "text": "Search / refresh",
+          "groupCondition": 2,
+          "iaKey": "1search",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              1,
+              "search"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "No search yet",
+          "groupCondition": 2,
+          "iaKey": "1count"
+        },
+        {
+          "type": "button",
+          "text": "1   —",
+          "groupCondition": 2,
+          "iaKey": "1pick0",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              1,
+              "pick0"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "2   —",
+          "groupCondition": 2,
+          "iaKey": "1pick1",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              1,
+              "pick1"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "3   —",
+          "groupCondition": 2,
+          "iaKey": "1pick2",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              1,
+              "pick2"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "4   —",
+          "groupCondition": 2,
+          "iaKey": "1pick3",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              1,
+              "pick3"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "5   —",
+          "groupCondition": 2,
+          "iaKey": "1pick4",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              1,
+              "pick4"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "6   —",
+          "groupCondition": 2,
+          "iaKey": "1pick5",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              1,
+              "pick5"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "7   —",
+          "groupCondition": 2,
+          "iaKey": "1pick6",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              1,
+              "pick6"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "8   —",
+          "groupCondition": 2,
+          "iaKey": "1pick7",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              1,
+              "pick7"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "9   —",
+          "groupCondition": 2,
+          "iaKey": "1pick8",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              1,
+              "pick8"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "10   —",
+          "groupCondition": 2,
+          "iaKey": "1pick9",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              1,
+              "pick9"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "Previous results",
+          "groupCondition": 2,
+          "iaKey": "1prev",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              1,
+              "prev"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "Next results",
+          "groupCondition": 2,
+          "iaKey": "1next",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              1,
+              "next"
+            ]
+          }
+        },
+        {
+          "type": "section",
+          "text": "Edit rule",
+          "groupCondition": 2
+        },
+        {
+          "type": "text",
+          "text": "No selection",
+          "groupCondition": 2,
+          "iaKey": "1selected"
+        },
+        {
+          "type": "text",
+          "text": "—",
+          "groupCondition": 2,
+          "iaKey": "1detail"
+        },
+        {
+          "type": "text",
+          "text": "—",
+          "groupCondition": 2,
+          "iaKey": "1status"
+        },
+        {
+          "type": "stepper",
+          "text": "Rule enabled",
+          "groupCondition": 2,
+          "iaKey": "1Enabled",
+          "value": 1,
+          "valueOptions": {
+            "options": [
+              "Off",
+              "On"
+            ]
+          }
+        },
+        {
+          "type": "stepper",
+          "text": "Report type",
+          "groupCondition": 2,
+          "iaKey": "1Mode",
+          "value": 0,
+          "valueOptions": {
+            "options": [
+              "Inherit",
+              "Silent",
+              "Danger",
+              "Last sighting"
+            ]
+          }
+        },
+        {
+          "type": "stepper",
+          "text": "Send",
+          "groupCondition": 2,
+          "iaKey": "1Send",
+          "value": 0,
+          "valueOptions": {
+            "options": [
+              "Inherit",
+              "Off",
+              "On"
+            ]
+          }
+        },
+        {
+          "type": "stepper",
+          "text": "Receive",
+          "groupCondition": 2,
+          "iaKey": "1Receive",
+          "value": 0,
+          "valueOptions": {
+            "options": [
+              "Inherit",
+              "Off",
+              "On"
+            ]
+          }
+        },
+        {
+          "type": "stepper",
+          "text": "Relay",
+          "groupCondition": 2,
+          "iaKey": "1Relay",
+          "value": 0,
+          "valueOptions": {
+            "options": [
+              "Inherit",
+              "Off",
+              "On"
+            ]
+          }
+        },
+        {
+          "type": "stepper",
+          "text": "Sound",
+          "groupCondition": 2,
+          "iaKey": "1Sound",
+          "value": 0,
+          "valueOptions": {
+            "options": [
+              "Inherit",
+              "Off",
+              "On"
+            ]
+          }
+        },
+        {
+          "type": "stepper",
+          "text": "Rule curve",
+          "groupCondition": 2,
+          "iaKey": "1Curve",
+          "value": 0,
+          "valueOptions": {
+            "options": [
+              "Inherit",
+              "0",
+              "1",
+              "2"
+            ]
+          }
+        },
+        {
+          "type": "textinput",
+          "text": "Delay (s)",
+          "groupCondition": 2,
+          "iaKey": "1DelaySeconds",
+          "valueString": "",
+          "help": "Leave blank to inherit."
+        },
+        {
+          "type": "textinput",
+          "text": "Radius (m)",
+          "groupCondition": 2,
+          "iaKey": "1RadiusMeters",
+          "valueString": "",
+          "help": "Leave blank to inherit."
+        },
+        {
+          "type": "textinput",
+          "text": "Preview level",
+          "groupCondition": 2,
+          "iaKey": "1level",
+          "valueString": "45",
+          "help": ""
+        },
+        {
+          "type": "button",
+          "text": "Preview range",
+          "groupCondition": 2,
+          "iaKey": "1preview",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              1,
+              "preview"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "—",
+          "groupCondition": 2,
+          "iaKey": "1result"
+        },
+        {
+          "type": "text",
+          "text": "—",
+          "groupCondition": 2,
+          "iaKey": "1origin"
+        },
+        {
+          "type": "button",
+          "text": "Save rule",
+          "groupCondition": 2,
+          "iaKey": "1save",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              1,
+              "save"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "Discard edits",
+          "groupCondition": 2,
+          "iaKey": "1cancel",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              1,
+              "cancel"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "Copy to next selection",
+          "groupCondition": 2,
+          "iaKey": "1copy",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              1,
+              "copy"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "Rebind to next selection",
+          "groupCondition": 2,
+          "iaKey": "1move",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              1,
+              "move"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "Delete rule (press twice)",
+          "groupCondition": 2,
+          "iaKey": "1delete",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              1,
+              "delete"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "—",
+          "groupCondition": 2,
+          "iaKey": "1notice"
+        },
+        {
+          "type": "section",
+          "text": "Животные и дикие гули",
+          "groupCondition": 3,
+          "iaKey": "2wildlife"
+        },
+        {
+          "type": "text",
+          "text": "FACT — фракция, RACE — раса. Пара учитывает оба.",
+          "groupCondition": 3
+        },
+        {
+          "type": "text",
+          "text": "Предупреждают · собаки, кротокрысы, олени, волки, гули",
+          "groupCondition": 3
+        },
+        {
+          "type": "text",
+          "text": "Молчат · когти смерти, яо-гаи, радскорпионы, болотники",
+          "groupCondition": 3
+        },
+        {
+          "type": "stepper",
+          "text": "Прочие расы модов",
+          "groupCondition": 3,
+          "id": "iUnknownMode:Settings",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "options": [
+              "Молчать",
+              "Опасность",
+              "Позиция"
+            ]
+          },
+          "help": ""
+        },
+        {
+          "type": "text",
+          "text": "Выберите результат поиска для правки ниже.",
+          "groupCondition": 3
+        },
+        {
+          "type": "stepper",
+          "text": "Поиск",
+          "groupCondition": 3,
+          "iaKey": "2wildCatalog",
+          "value": 0,
+          "valueOptions": {
+            "options": [
+              "Животные",
+              "Предложения"
+            ]
+          }
+        },
+        {
+          "type": "stepper",
+          "text": "Источник",
+          "groupCondition": 3,
+          "iaKey": "2source",
+          "value": 0,
+          "valueOptions": {
+            "options": [
+              "Все",
+              "Игра",
+              "Far Harbor",
+              "Nuka-World",
+              "Workshop",
+              "Моды",
+              "Automatron"
+            ]
+          }
+        },
+        {
+          "type": "stepper",
+          "text": "Тип животных",
+          "groupCondition": 3,
+          "iaKey": "2record",
+          "value": 0,
+          "valueOptions": {
+            "options": [
+              "Все",
+              "FACT",
+              "RACE"
+            ]
+          }
+        },
+        {
+          "type": "stepper",
+          "text": "Группа / пример",
+          "groupCondition": 3,
+          "iaKey": "2group",
+          "value": 0,
+          "valueOptions": {
+            "options": [
+              "Жители",
+              "Рейдеры",
+              "Минитмены и охрана",
+              "Супермутанты",
+              "Стрелки, Подземка, моды",
+              "Братство и Институт"
+            ]
+          }
+        },
+        {
+          "type": "textinput",
+          "text": "Имя или ID",
+          "groupCondition": 3,
+          "iaKey": "2query",
+          "valueString": "",
+          "help": "Имя, плагин, EditorID или номер."
+        },
+        {
+          "type": "button",
+          "text": "Поиск / обновить",
+          "groupCondition": 3,
+          "iaKey": "2search",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              2,
+              "search"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Нет поиска",
+          "groupCondition": 3,
+          "iaKey": "2count"
+        },
+        {
+          "type": "button",
+          "text": "1   —",
+          "groupCondition": 3,
+          "iaKey": "2pick0",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              2,
+              "pick0"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "2   —",
+          "groupCondition": 3,
+          "iaKey": "2pick1",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              2,
+              "pick1"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "3   —",
+          "groupCondition": 3,
+          "iaKey": "2pick2",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              2,
+              "pick2"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "4   —",
+          "groupCondition": 3,
+          "iaKey": "2pick3",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              2,
+              "pick3"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "5   —",
+          "groupCondition": 3,
+          "iaKey": "2pick4",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              2,
+              "pick4"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "6   —",
+          "groupCondition": 3,
+          "iaKey": "2pick5",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              2,
+              "pick5"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "7   —",
+          "groupCondition": 3,
+          "iaKey": "2pick6",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              2,
+              "pick6"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "8   —",
+          "groupCondition": 3,
+          "iaKey": "2pick7",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              2,
+              "pick7"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "9   —",
+          "groupCondition": 3,
+          "iaKey": "2pick8",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              2,
+              "pick8"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "10   —",
+          "groupCondition": 3,
+          "iaKey": "2pick9",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              2,
+              "pick9"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "Назад",
+          "groupCondition": 3,
+          "iaKey": "2prev",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              2,
+              "prev"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "Далее",
+          "groupCondition": 3,
+          "iaKey": "2next",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              2,
+              "next"
+            ]
+          }
+        },
+        {
+          "type": "section",
+          "text": "Правка правила",
+          "groupCondition": 3
+        },
+        {
+          "type": "text",
+          "text": "Нет записи",
+          "groupCondition": 3,
+          "iaKey": "2selected"
+        },
+        {
+          "type": "text",
+          "text": "—",
+          "groupCondition": 3,
+          "iaKey": "2detail"
+        },
+        {
+          "type": "text",
+          "text": "—",
+          "groupCondition": 3,
+          "iaKey": "2status"
+        },
+        {
+          "type": "stepper",
+          "text": "Включить правило",
+          "groupCondition": 3,
+          "iaKey": "2Enabled",
+          "value": 1,
+          "valueOptions": {
+            "options": [
+              "Выкл.",
+              "Вкл."
+            ]
+          }
+        },
+        {
+          "type": "stepper",
+          "text": "Тип сообщения",
+          "groupCondition": 3,
+          "iaKey": "2Mode",
+          "value": 0,
+          "valueOptions": {
+            "options": [
+              "Наслед.",
+              "Молчать",
+              "Опасность",
+              "Позиция"
+            ]
+          }
+        },
+        {
+          "type": "stepper",
+          "text": "Передавать",
+          "groupCondition": 3,
+          "iaKey": "2Send",
+          "value": 0,
+          "valueOptions": {
+            "options": [
+              "Наслед.",
+              "Выкл.",
+              "Вкл."
+            ]
+          }
+        },
+        {
+          "type": "stepper",
+          "text": "Принимать",
+          "groupCondition": 3,
+          "iaKey": "2Receive",
+          "value": 0,
+          "valueOptions": {
+            "options": [
+              "Наслед.",
+              "Выкл.",
+              "Вкл."
+            ]
+          }
+        },
+        {
+          "type": "stepper",
+          "text": "Пересылать",
+          "groupCondition": 3,
+          "iaKey": "2Relay",
+          "value": 0,
+          "valueOptions": {
+            "options": [
+              "Наслед.",
+              "Выкл.",
+              "Вкл."
+            ]
+          }
+        },
+        {
+          "type": "stepper",
+          "text": "Звук",
+          "groupCondition": 3,
+          "iaKey": "2Sound",
+          "value": 0,
+          "valueOptions": {
+            "options": [
+              "Наслед.",
+              "Выкл.",
+              "Вкл."
+            ]
+          }
+        },
+        {
+          "type": "stepper",
+          "text": "Кривая правила",
+          "groupCondition": 3,
+          "iaKey": "2Curve",
+          "value": 0,
+          "valueOptions": {
+            "options": [
+              "Наслед.",
+              "0",
+              "1",
+              "2"
+            ]
+          }
+        },
+        {
+          "type": "textinput",
+          "text": "Задержка (с)",
+          "groupCondition": 3,
+          "iaKey": "2DelaySeconds",
+          "valueString": "",
+          "help": "Пусто — наследовать."
+        },
+        {
+          "type": "textinput",
+          "text": "Радиус (м)",
+          "groupCondition": 3,
+          "iaKey": "2RadiusMeters",
+          "valueString": "",
+          "help": "Пусто — наследовать."
+        },
+        {
+          "type": "textinput",
+          "text": "Уровень",
+          "groupCondition": 3,
+          "iaKey": "2level",
+          "valueString": "45",
+          "help": ""
+        },
+        {
+          "type": "button",
+          "text": "Рассчитать радиус",
+          "groupCondition": 3,
+          "iaKey": "2preview",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              2,
+              "preview"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "—",
+          "groupCondition": 3,
+          "iaKey": "2result"
+        },
+        {
+          "type": "text",
+          "text": "—",
+          "groupCondition": 3,
+          "iaKey": "2origin"
+        },
+        {
+          "type": "button",
+          "text": "Сохранить правило",
+          "groupCondition": 3,
+          "iaKey": "2save",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              2,
+              "save"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "Отменить правки",
+          "groupCondition": 3,
+          "iaKey": "2cancel",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              2,
+              "cancel"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "Копировать в выбранную запись",
+          "groupCondition": 3,
+          "iaKey": "2copy",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              2,
+              "copy"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "Переназначить запись",
+          "groupCondition": 3,
+          "iaKey": "2move",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              2,
+              "move"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "Удалить правило (дважды)",
+          "groupCondition": 3,
+          "iaKey": "2delete",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              2,
+              "delete"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "—",
+          "groupCondition": 3,
+          "iaKey": "2notice"
+        },
+        {
+          "type": "hiddenSwitcher",
+          "text": "简体中文",
+          "id": "bChinese:Display",
+          "groupControl": 1,
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          }
+        },
+        {
+          "type": "hiddenSwitcher",
+          "text": "English",
+          "id": "bEnglish:Display",
+          "groupControl": 2,
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          }
+        },
+        {
+          "type": "hiddenSwitcher",
+          "text": "Русский",
+          "id": "bRussian:Display",
+          "groupControl": 3,
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          }
+        }
+      ]
+    },
+    {
+      "pageDisplayName": "电子通信",
+      "content": [
+        {
+          "type": "section",
+          "text": "机器人与合成人",
+          "groupCondition": 1
+        },
+        {
+          "type": "switcher",
+          "text": "启用电子通信",
+          "groupCondition": 1,
+          "id": "bElectronic:Settings",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "机器人电子报告",
+          "groupCondition": 1,
+          "id": "bMachineReports:Settings",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "text": "机器人延迟（秒）",
+          "groupCondition": 1,
+          "id": "fMachineDelay:Settings",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 10,
+            "step": 0.25
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "合成人电子报告",
+          "groupCondition": 1,
+          "id": "bSynthReports:Settings",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "text": "合成人延迟（秒）",
+          "groupCondition": 1,
+          "id": "fSynthDelay:Settings",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 10,
+            "step": 0.25
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "同阵营机器同步",
+          "groupCondition": 1,
+          "id": "bSync:Settings",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "独立于普通电子报告，同步延迟为零时才实时共享。"
+        },
+        {
+          "type": "slider",
+          "text": "同步延迟（秒）",
+          "groupCondition": 1,
+          "id": "fSyncDelay:Settings",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 10,
+            "step": 0.25
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "使用独立同步半径",
+          "groupCondition": 1,
+          "id": "bOwnSyncRadius:Settings",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "text": "同步半径（米）",
+          "groupCondition": 1,
+          "id": "fSyncRadius:Settings",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 30,
+            "step": 0.25
+          },
+          "help": ""
+        },
+        {
+          "type": "section",
+          "text": "Robots and synths",
+          "groupCondition": 2
+        },
+        {
+          "type": "switcher",
+          "text": "Electronic communication",
+          "groupCondition": 2,
+          "id": "bElectronic:Settings",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "Robot reports",
+          "groupCondition": 2,
+          "id": "bMachineReports:Settings",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "text": "Robot delay (s)",
+          "groupCondition": 2,
+          "id": "fMachineDelay:Settings",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 10,
+            "step": 0.25
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "Synth reports",
+          "groupCondition": 2,
+          "id": "bSynthReports:Settings",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "text": "Synth delay (s)",
+          "groupCondition": 2,
+          "id": "fSynthDelay:Settings",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 10,
+            "step": 0.25
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "Robot network",
+          "groupCondition": 2,
+          "id": "bSync:Settings",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "Separate from reports. Only zero delay shares live positions."
+        },
+        {
+          "type": "slider",
+          "text": "Sync delay (s)",
+          "groupCondition": 2,
+          "id": "fSyncDelay:Settings",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 10,
+            "step": 0.25
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "Separate sync range",
+          "groupCondition": 2,
+          "id": "bOwnSyncRadius:Settings",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "text": "Sync radius (m)",
+          "groupCondition": 2,
+          "id": "fSyncRadius:Settings",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 30,
+            "step": 0.25
+          },
+          "help": ""
+        },
+        {
+          "type": "section",
+          "text": "Роботы и синты",
+          "groupCondition": 3
+        },
+        {
+          "type": "switcher",
+          "text": "Электронная связь",
+          "groupCondition": 3,
+          "id": "bElectronic:Settings",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "Сообщения роботов",
+          "groupCondition": 3,
+          "id": "bMachineReports:Settings",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "text": "Задержка роботов (с)",
+          "groupCondition": 3,
+          "id": "fMachineDelay:Settings",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 10,
+            "step": 0.25
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "Сообщения синтов",
+          "groupCondition": 3,
+          "id": "bSynthReports:Settings",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "text": "Задержка синтов (с)",
+          "groupCondition": 3,
+          "id": "fSynthDelay:Settings",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 10,
+            "step": 0.25
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "Сеть роботов",
+          "groupCondition": 3,
+          "id": "bSync:Settings",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": "Отдельный канал. Текущая позиция только без задержки."
+        },
+        {
+          "type": "slider",
+          "text": "Задержка сети (с)",
+          "groupCondition": 3,
+          "id": "fSyncDelay:Settings",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 10,
+            "step": 0.25
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "Отдельный радиус",
+          "groupCondition": 3,
+          "id": "bOwnSyncRadius:Settings",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "text": "Радиус сети (м)",
+          "groupCondition": 3,
+          "id": "fSyncRadius:Settings",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 30,
+            "step": 0.25
+          },
+          "help": ""
+        },
+        {
+          "type": "hiddenSwitcher",
+          "text": "简体中文",
+          "id": "bChinese:Display",
+          "groupControl": 1,
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          }
+        },
+        {
+          "type": "hiddenSwitcher",
+          "text": "English",
+          "id": "bEnglish:Display",
+          "groupControl": 2,
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          }
+        },
+        {
+          "type": "hiddenSwitcher",
+          "text": "Русский",
+          "id": "bRussian:Display",
+          "groupControl": 3,
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          }
+        }
+      ]
+    },
+    {
+      "pageDisplayName": "等级与倍率",
+      "content": [
+        {
+          "type": "section",
+          "text": "等级、倍率与可信度",
+          "groupCondition": 1,
+          "iaKey": "0curves"
+        },
+        {
+          "type": "switcher",
+          "text": "使用动态等级表",
+          "groupCondition": 1,
+          "id": "bDynamic:Settings",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "text": "固定中档起点",
+          "groupCondition": 1,
+          "id": "iMedium:Settings",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 1,
+            "max": 200,
+            "step": 1
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "text": "固定高档起点",
+          "groupCondition": 1,
+          "id": "iHigh:Settings",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 2,
+            "max": 300,
+            "step": 1
+          },
+          "help": ""
+        },
+        {
+          "type": "text",
+          "text": "负倍率继承 Rules.ini。",
+          "groupCondition": 1
+        },
+        {
+          "type": "section",
+          "text": "低档",
+          "groupCondition": 1
+        },
+        {
+          "type": "textinputFloat",
+          "text": "延迟倍率",
+          "groupCondition": 1,
+          "id": "fDelay0:Tiers",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": -1,
+            "max": 100,
+            "step": 0.05
+          },
+          "help": ""
+        },
+        {
+          "type": "textinputFloat",
+          "text": "半径倍率",
+          "groupCondition": 1,
+          "id": "fRadius0:Tiers",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": -1,
+            "max": 100,
+            "step": 0.05
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "text": "接收者同档或更低 %",
+          "groupCondition": 1,
+          "id": "iAccept0:Tiers",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 100,
+            "step": 1
+          },
+          "help": ""
+        },
+        {
+          "type": "section",
+          "text": "中档",
+          "groupCondition": 1
+        },
+        {
+          "type": "textinputFloat",
+          "text": "延迟倍率",
+          "groupCondition": 1,
+          "id": "fDelay1:Tiers",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": -1,
+            "max": 100,
+            "step": 0.05
+          },
+          "help": ""
+        },
+        {
+          "type": "textinputFloat",
+          "text": "半径倍率",
+          "groupCondition": 1,
+          "id": "fRadius1:Tiers",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": -1,
+            "max": 100,
+            "step": 0.05
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "text": "接收者高一档 %",
+          "groupCondition": 1,
+          "id": "iAccept1:Tiers",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 100,
+            "step": 1
+          },
+          "help": ""
+        },
+        {
+          "type": "section",
+          "text": "高档",
+          "groupCondition": 1
+        },
+        {
+          "type": "textinputFloat",
+          "text": "延迟倍率",
+          "groupCondition": 1,
+          "id": "fDelay2:Tiers",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": -1,
+            "max": 100,
+            "step": 0.05
+          },
+          "help": ""
+        },
+        {
+          "type": "textinputFloat",
+          "text": "半径倍率",
+          "groupCondition": 1,
+          "id": "fRadius2:Tiers",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": -1,
+            "max": 100,
+            "step": 0.05
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "text": "接收者高两档 %",
+          "groupCondition": 1,
+          "id": "iAccept2:Tiers",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 100,
+            "step": 1
+          },
+          "help": ""
+        },
+        {
+          "type": "section",
+          "text": "动态等级曲线",
+          "groupCondition": 1
+        },
+        {
+          "type": "stepper",
+          "text": "曲线编号",
+          "groupCondition": 1,
+          "iaKey": "0curveIndex",
+          "value": 0,
+          "valueOptions": {
+            "options": [
+              "0",
+              "1",
+              "2"
+            ]
+          }
+        },
+        {
+          "type": "textinput",
+          "text": "节点序号",
+          "groupCondition": 1,
+          "iaKey": "0node",
+          "valueString": "1",
+          "help": ""
+        },
+        {
+          "type": "button",
+          "text": "读取节点",
+          "groupCondition": 1,
+          "iaKey": "0loadNode",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              0,
+              "loadNode"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "—",
+          "groupCondition": 1,
+          "iaKey": "0nodeInfo"
+        },
+        {
+          "type": "textinput",
+          "text": "玩家等级",
+          "groupCondition": 1,
+          "iaKey": "0threshold",
+          "valueString": "",
+          "help": ""
+        },
+        {
+          "type": "textinput",
+          "text": "模板等级",
+          "groupCondition": 1,
+          "iaKey": "0template",
+          "valueString": "",
+          "help": ""
+        },
+        {
+          "type": "button",
+          "text": "保存节点",
+          "groupCondition": 1,
+          "iaKey": "0setNode",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              0,
+              "setNode"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "在此后插入节点",
+          "groupCondition": 1,
+          "iaKey": "0insert",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              0,
+              "insert"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "删除节点（再次点击确认）",
+          "groupCondition": 1,
+          "iaKey": "0remove",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              0,
+              "remove"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "恢复曲线继承（再次点击确认）",
+          "groupCondition": 1,
+          "iaKey": "0inherit",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              0,
+              "inherit"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "—",
+          "groupCondition": 1,
+          "iaKey": "0curveStatus"
+        },
+        {
+          "type": "section",
+          "text": "Levels, multipliers and trust",
+          "groupCondition": 2,
+          "iaKey": "1curves"
+        },
+        {
+          "type": "switcher",
+          "text": "Dynamic levels",
+          "groupCondition": 2,
+          "id": "bDynamic:Settings",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "text": "Medium starts at",
+          "groupCondition": 2,
+          "id": "iMedium:Settings",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 1,
+            "max": 200,
+            "step": 1
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "text": "High starts at",
+          "groupCondition": 2,
+          "id": "iHigh:Settings",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 2,
+            "max": 300,
+            "step": 1
+          },
+          "help": ""
+        },
+        {
+          "type": "text",
+          "text": "Negative values inherit Rules.ini.",
+          "groupCondition": 2
+        },
+        {
+          "type": "section",
+          "text": "Low",
+          "groupCondition": 2
+        },
+        {
+          "type": "textinputFloat",
+          "text": "Time multiplier",
+          "groupCondition": 2,
+          "id": "fDelay0:Tiers",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": -1,
+            "max": 100,
+            "step": 0.05
+          },
+          "help": ""
+        },
+        {
+          "type": "textinputFloat",
+          "text": "Radius multiplier",
+          "groupCondition": 2,
+          "id": "fRadius0:Tiers",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": -1,
+            "max": 100,
+            "step": 0.05
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "text": "Equal or lower %",
+          "groupCondition": 2,
+          "id": "iAccept0:Tiers",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 100,
+            "step": 1
+          },
+          "help": ""
+        },
+        {
+          "type": "section",
+          "text": "Medium",
+          "groupCondition": 2
+        },
+        {
+          "type": "textinputFloat",
+          "text": "Time multiplier",
+          "groupCondition": 2,
+          "id": "fDelay1:Tiers",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": -1,
+            "max": 100,
+            "step": 0.05
+          },
+          "help": ""
+        },
+        {
+          "type": "textinputFloat",
+          "text": "Radius multiplier",
+          "groupCondition": 2,
+          "id": "fRadius1:Tiers",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": -1,
+            "max": 100,
+            "step": 0.05
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "text": "One tier above %",
+          "groupCondition": 2,
+          "id": "iAccept1:Tiers",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 100,
+            "step": 1
+          },
+          "help": ""
+        },
+        {
+          "type": "section",
+          "text": "High",
+          "groupCondition": 2
+        },
+        {
+          "type": "textinputFloat",
+          "text": "Time multiplier",
+          "groupCondition": 2,
+          "id": "fDelay2:Tiers",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": -1,
+            "max": 100,
+            "step": 0.05
+          },
+          "help": ""
+        },
+        {
+          "type": "textinputFloat",
+          "text": "Radius multiplier",
+          "groupCondition": 2,
+          "id": "fRadius2:Tiers",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": -1,
+            "max": 100,
+            "step": 0.05
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "text": "Two tiers above %",
+          "groupCondition": 2,
+          "id": "iAccept2:Tiers",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 100,
+            "step": 1
+          },
+          "help": ""
+        },
+        {
+          "type": "section",
+          "text": "Level curves",
+          "groupCondition": 2
+        },
+        {
+          "type": "stepper",
+          "text": "Curve",
+          "groupCondition": 2,
+          "iaKey": "1curveIndex",
+          "value": 0,
+          "valueOptions": {
+            "options": [
+              "0",
+              "1",
+              "2"
+            ]
+          }
+        },
+        {
+          "type": "textinput",
+          "text": "Node number",
+          "groupCondition": 2,
+          "iaKey": "1node",
+          "valueString": "1",
+          "help": ""
+        },
+        {
+          "type": "button",
+          "text": "Read node",
+          "groupCondition": 2,
+          "iaKey": "1loadNode",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              1,
+              "loadNode"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "—",
+          "groupCondition": 2,
+          "iaKey": "1nodeInfo"
+        },
+        {
+          "type": "textinput",
+          "text": "Player level",
+          "groupCondition": 2,
+          "iaKey": "1threshold",
+          "valueString": "",
+          "help": ""
+        },
+        {
+          "type": "textinput",
+          "text": "Template level",
+          "groupCondition": 2,
+          "iaKey": "1template",
+          "valueString": "",
+          "help": ""
+        },
+        {
+          "type": "button",
+          "text": "Save node",
+          "groupCondition": 2,
+          "iaKey": "1setNode",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              1,
+              "setNode"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "Insert after",
+          "groupCondition": 2,
+          "iaKey": "1insert",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              1,
+              "insert"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "Delete node (press twice)",
+          "groupCondition": 2,
+          "iaKey": "1remove",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              1,
+              "remove"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "Inherit curve (press twice)",
+          "groupCondition": 2,
+          "iaKey": "1inherit",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              1,
+              "inherit"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "—",
+          "groupCondition": 2,
+          "iaKey": "1curveStatus"
+        },
+        {
+          "type": "section",
+          "text": "Уровни, множители и доверие",
+          "groupCondition": 3,
+          "iaKey": "2curves"
+        },
+        {
+          "type": "switcher",
+          "text": "Динамические уровни",
+          "groupCondition": 3,
+          "id": "bDynamic:Settings",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "text": "Средний уровень",
+          "groupCondition": 3,
+          "id": "iMedium:Settings",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 1,
+            "max": 200,
+            "step": 1
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "text": "Высокий уровень",
+          "groupCondition": 3,
+          "id": "iHigh:Settings",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 2,
+            "max": 300,
+            "step": 1
+          },
+          "help": ""
+        },
+        {
+          "type": "text",
+          "text": "Множитель -1 берётся из Rules.ini.",
+          "groupCondition": 3
+        },
+        {
+          "type": "section",
+          "text": "Низкий",
+          "groupCondition": 3
+        },
+        {
+          "type": "textinputFloat",
+          "text": "Время",
+          "groupCondition": 3,
+          "id": "fDelay0:Tiers",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": -1,
+            "max": 100,
+            "step": 0.05
+          },
+          "help": ""
+        },
+        {
+          "type": "textinputFloat",
+          "text": "Радиус",
+          "groupCondition": 3,
+          "id": "fRadius0:Tiers",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": -1,
+            "max": 100,
+            "step": 0.05
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "text": "Равный или ниже %",
+          "groupCondition": 3,
+          "id": "iAccept0:Tiers",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 100,
+            "step": 1
+          },
+          "help": ""
+        },
+        {
+          "type": "section",
+          "text": "Средний",
+          "groupCondition": 3
+        },
+        {
+          "type": "textinputFloat",
+          "text": "Время",
+          "groupCondition": 3,
+          "id": "fDelay1:Tiers",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": -1,
+            "max": 100,
+            "step": 0.05
+          },
+          "help": ""
+        },
+        {
+          "type": "textinputFloat",
+          "text": "Радиус",
+          "groupCondition": 3,
+          "id": "fRadius1:Tiers",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": -1,
+            "max": 100,
+            "step": 0.05
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "text": "На ранг выше %",
+          "groupCondition": 3,
+          "id": "iAccept1:Tiers",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 100,
+            "step": 1
+          },
+          "help": ""
+        },
+        {
+          "type": "section",
+          "text": "Высокий",
+          "groupCondition": 3
+        },
+        {
+          "type": "textinputFloat",
+          "text": "Время",
+          "groupCondition": 3,
+          "id": "fDelay2:Tiers",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": -1,
+            "max": 100,
+            "step": 0.05
+          },
+          "help": ""
+        },
+        {
+          "type": "textinputFloat",
+          "text": "Радиус",
+          "groupCondition": 3,
+          "id": "fRadius2:Tiers",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": -1,
+            "max": 100,
+            "step": 0.05
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "text": "На два ранга выше %",
+          "groupCondition": 3,
+          "id": "iAccept2:Tiers",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 0,
+            "max": 100,
+            "step": 1
+          },
+          "help": ""
+        },
+        {
+          "type": "section",
+          "text": "Кривые уровней",
+          "groupCondition": 3
+        },
+        {
+          "type": "stepper",
+          "text": "Кривая",
+          "groupCondition": 3,
+          "iaKey": "2curveIndex",
+          "value": 0,
+          "valueOptions": {
+            "options": [
+              "0",
+              "1",
+              "2"
+            ]
+          }
+        },
+        {
+          "type": "textinput",
+          "text": "Номер точки",
+          "groupCondition": 3,
+          "iaKey": "2node",
+          "valueString": "1",
+          "help": ""
+        },
+        {
+          "type": "button",
+          "text": "Прочитать точку",
+          "groupCondition": 3,
+          "iaKey": "2loadNode",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              2,
+              "loadNode"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "—",
+          "groupCondition": 3,
+          "iaKey": "2nodeInfo"
+        },
+        {
+          "type": "textinput",
+          "text": "Уровень игрока",
+          "groupCondition": 3,
+          "iaKey": "2threshold",
+          "valueString": "",
+          "help": ""
+        },
+        {
+          "type": "textinput",
+          "text": "Уровень шаблона",
+          "groupCondition": 3,
+          "iaKey": "2template",
+          "valueString": "",
+          "help": ""
+        },
+        {
+          "type": "button",
+          "text": "Сохранить точку",
+          "groupCondition": 3,
+          "iaKey": "2setNode",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              2,
+              "setNode"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "Вставить после",
+          "groupCondition": 3,
+          "iaKey": "2insert",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              2,
+              "insert"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "Удалить точку (дважды)",
+          "groupCondition": 3,
+          "iaKey": "2remove",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              2,
+              "remove"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "Сброс кривой (дважды)",
+          "groupCondition": 3,
+          "iaKey": "2inherit",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              2,
+              "inherit"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "—",
+          "groupCondition": 3,
+          "iaKey": "2curveStatus"
+        },
+        {
+          "type": "hiddenSwitcher",
+          "text": "简体中文",
+          "id": "bChinese:Display",
+          "groupControl": 1,
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          }
+        },
+        {
+          "type": "hiddenSwitcher",
+          "text": "English",
+          "id": "bEnglish:Display",
+          "groupControl": 2,
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          }
+        },
+        {
+          "type": "hiddenSwitcher",
+          "text": "Русский",
+          "id": "bRussian:Display",
+          "groupControl": 3,
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          }
+        }
+      ]
+    },
+    {
+      "pageDisplayName": "尸体警戒",
+      "content": [
+        {
+          "type": "section",
+          "text": "尸体警戒",
+          "groupCondition": 1
+        },
+        {
+          "type": "switcher",
+          "text": "检测友方尸体",
+          "groupCondition": 1,
+          "id": "bBodyScan:Settings",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "text": "发现距离（米）",
+          "groupCondition": 1,
+          "id": "fBodyRadius:Settings",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 1,
+            "max": 50,
+            "step": 0.5
+          },
+          "help": ""
+        },
+        {
+          "type": "stepper",
+          "text": "发现尸体时",
+          "groupCondition": 1,
+          "id": "iBodyMode:Settings",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "options": [
+              "正常",
+              "仅观察",
+              "仅自身警觉"
+            ]
+          },
+          "help": ""
+        },
+        {
+          "type": "section",
+          "text": "Body discovery",
+          "groupCondition": 2
+        },
+        {
+          "type": "switcher",
+          "text": "Detect allied bodies",
+          "groupCondition": 2,
+          "id": "bBodyScan:Settings",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "text": "Detection distance (m)",
+          "groupCondition": 2,
+          "id": "fBodyRadius:Settings",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 1,
+            "max": 50,
+            "step": 0.5
+          },
+          "help": ""
+        },
+        {
+          "type": "stepper",
+          "text": "Reaction",
+          "groupCondition": 2,
+          "id": "iBodyMode:Settings",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "options": [
+              "Normal",
+              "Observe",
+              "Finder only"
+            ]
+          },
+          "help": ""
+        },
+        {
+          "type": "section",
+          "text": "Обнаружение тел",
+          "groupCondition": 3
+        },
+        {
+          "type": "switcher",
+          "text": "Искать тела союзников",
+          "groupCondition": 3,
+          "id": "bBodyScan:Settings",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "text": "Дистанция (м)",
+          "groupCondition": 3,
+          "id": "fBodyRadius:Settings",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 1,
+            "max": 50,
+            "step": 0.5
+          },
+          "help": ""
+        },
+        {
+          "type": "stepper",
+          "text": "Реакция",
+          "groupCondition": 3,
+          "id": "iBodyMode:Settings",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "options": [
+              "Обычно",
+              "Наблюдать",
+              "Только сам"
+            ]
+          },
+          "help": ""
+        },
+        {
+          "type": "hiddenSwitcher",
+          "text": "简体中文",
+          "id": "bChinese:Display",
+          "groupControl": 1,
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          }
+        },
+        {
+          "type": "hiddenSwitcher",
+          "text": "English",
+          "id": "bEnglish:Display",
+          "groupControl": 2,
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          }
+        },
+        {
+          "type": "hiddenSwitcher",
+          "text": "Русский",
+          "id": "bRussian:Display",
+          "groupControl": 3,
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          }
+        }
+      ]
+    },
+    {
+      "pageDisplayName": "自定义规则",
+      "content": [
+        {
+          "type": "section",
+          "text": "自定义规则",
+          "groupCondition": 1,
+          "iaKey": "0rules"
+        },
+        {
+          "type": "text",
+          "text": "选择范围后点搜索，结果和编辑项都在下方。",
+          "groupCondition": 1
+        },
+        {
+          "type": "stepper",
+          "text": "查找范围",
+          "groupCondition": 1,
+          "iaKey": "0catalog",
+          "value": 3,
+          "valueOptions": {
+            "options": [
+              "野生生物",
+              "全部阵营",
+              "全部种族",
+              "已保存",
+              "Overrides.ini",
+              "组合·阵营",
+              "组合·种族",
+              "未分类建议",
+              "阵营组成员"
+            ]
+          }
+        },
+        {
+          "type": "stepper",
+          "text": "来源",
+          "groupCondition": 1,
+          "iaKey": "0source",
+          "value": 0,
+          "valueOptions": {
+            "options": [
+              "全部",
+              "本体",
+              "Far Harbor",
+              "Nuka-World",
+              "Workshop",
+              "第三方",
+              "Automatron"
+            ]
+          }
+        },
+        {
+          "type": "stepper",
+          "text": "生物记录类型",
+          "groupCondition": 1,
+          "iaKey": "0record",
+          "value": 0,
+          "valueOptions": {
+            "options": [
+              "全部",
+              "FACT",
+              "RACE"
+            ]
+          }
+        },
+        {
+          "type": "stepper",
+          "text": "阵营组 / 预览",
+          "groupCondition": 1,
+          "iaKey": "0group",
+          "value": 0,
+          "valueOptions": {
+            "options": [
+              "居民",
+              "掠夺者",
+              "义勇军和守卫",
+              "超级变种人",
+              "枪手、铁路及第三方",
+              "兄弟会及学院"
+            ]
+          }
+        },
+        {
+          "type": "textinput",
+          "text": "名称或编号",
+          "groupCondition": 1,
+          "iaKey": "0query",
+          "valueString": "",
+          "help": "支持中文名、插件名、EditorID 或本地编号。"
+        },
+        {
+          "type": "button",
+          "text": "搜索 / 刷新结果",
+          "groupCondition": 1,
+          "iaKey": "0search",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              0,
+              "search"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "尚未搜索",
+          "groupCondition": 1,
+          "iaKey": "0count"
+        },
+        {
+          "type": "button",
+          "text": "1   —",
+          "groupCondition": 1,
+          "iaKey": "0pick0",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              0,
+              "pick0"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "2   —",
+          "groupCondition": 1,
+          "iaKey": "0pick1",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              0,
+              "pick1"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "3   —",
+          "groupCondition": 1,
+          "iaKey": "0pick2",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              0,
+              "pick2"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "4   —",
+          "groupCondition": 1,
+          "iaKey": "0pick3",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              0,
+              "pick3"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "5   —",
+          "groupCondition": 1,
+          "iaKey": "0pick4",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              0,
+              "pick4"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "6   —",
+          "groupCondition": 1,
+          "iaKey": "0pick5",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              0,
+              "pick5"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "7   —",
+          "groupCondition": 1,
+          "iaKey": "0pick6",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              0,
+              "pick6"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "8   —",
+          "groupCondition": 1,
+          "iaKey": "0pick7",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              0,
+              "pick7"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "9   —",
+          "groupCondition": 1,
+          "iaKey": "0pick8",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              0,
+              "pick8"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "10   —",
+          "groupCondition": 1,
+          "iaKey": "0pick9",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              0,
+              "pick9"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "上一批结果",
+          "groupCondition": 1,
+          "iaKey": "0prev",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              0,
+              "prev"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "下一批结果",
+          "groupCondition": 1,
+          "iaKey": "0next",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              0,
+              "next"
+            ]
+          }
+        },
+        {
+          "type": "section",
+          "text": "规则编辑",
+          "groupCondition": 1
+        },
+        {
+          "type": "text",
+          "text": "未选择记录",
+          "groupCondition": 1,
+          "iaKey": "0selected"
+        },
+        {
+          "type": "text",
+          "text": "—",
+          "groupCondition": 1,
+          "iaKey": "0detail"
+        },
+        {
+          "type": "text",
+          "text": "—",
+          "groupCondition": 1,
+          "iaKey": "0status"
+        },
+        {
+          "type": "stepper",
+          "text": "启用该规则",
+          "groupCondition": 1,
+          "iaKey": "0Enabled",
+          "value": 1,
+          "valueOptions": {
+            "options": [
+              "关",
+              "开"
+            ]
+          }
+        },
+        {
+          "type": "stepper",
+          "text": "发送方式",
+          "groupCondition": 1,
+          "iaKey": "0Mode",
+          "value": 0,
+          "valueOptions": {
+            "options": [
+              "继承",
+              "不发送",
+              "仅危险",
+              "最后位置"
+            ]
+          }
+        },
+        {
+          "type": "stepper",
+          "text": "允许发送",
+          "groupCondition": 1,
+          "iaKey": "0Send",
+          "value": 0,
+          "valueOptions": {
+            "options": [
+              "继承",
+              "关",
+              "开"
+            ]
+          }
+        },
+        {
+          "type": "stepper",
+          "text": "允许接收",
+          "groupCondition": 1,
+          "iaKey": "0Receive",
+          "value": 0,
+          "valueOptions": {
+            "options": [
+              "继承",
+              "关",
+              "开"
+            ]
+          }
+        },
+        {
+          "type": "stepper",
+          "text": "允许转述",
+          "groupCondition": 1,
+          "iaKey": "0Relay",
+          "value": 0,
+          "valueOptions": {
+            "options": [
+              "继承",
+              "关",
+              "开"
+            ]
+          }
+        },
+        {
+          "type": "stepper",
+          "text": "示警音效",
+          "groupCondition": 1,
+          "iaKey": "0Sound",
+          "value": 0,
+          "valueOptions": {
+            "options": [
+              "继承",
+              "关",
+              "开"
+            ]
+          }
+        },
+        {
+          "type": "stepper",
+          "text": "规则曲线",
+          "groupCondition": 1,
+          "iaKey": "0Curve",
+          "value": 0,
+          "valueOptions": {
+            "options": [
+              "继承",
+              "0",
+              "1",
+              "2"
+            ]
+          }
+        },
+        {
+          "type": "textinput",
+          "text": "延迟（秒）",
+          "groupCondition": 1,
+          "iaKey": "0DelaySeconds",
+          "valueString": "",
+          "help": "留空继承。"
+        },
+        {
+          "type": "textinput",
+          "text": "半径（米）",
+          "groupCondition": 1,
+          "iaKey": "0RadiusMeters",
+          "valueString": "",
+          "help": "留空继承。"
+        },
+        {
+          "type": "textinput",
+          "text": "预览对象等级",
+          "groupCondition": 1,
+          "iaKey": "0level",
+          "valueString": "45",
+          "help": ""
+        },
+        {
+          "type": "button",
+          "text": "计算传播范围",
+          "groupCondition": 1,
+          "iaKey": "0preview",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              0,
+              "preview"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "—",
+          "groupCondition": 1,
+          "iaKey": "0result"
+        },
+        {
+          "type": "text",
+          "text": "—",
+          "groupCondition": 1,
+          "iaKey": "0origin"
+        },
+        {
+          "type": "button",
+          "text": "保存此条规则",
+          "groupCondition": 1,
+          "iaKey": "0save",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              0,
+              "save"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "取消此条修改",
+          "groupCondition": 1,
+          "iaKey": "0cancel",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              0,
+              "cancel"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "复制到下一条选中记录",
+          "groupCondition": 1,
+          "iaKey": "0copy",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              0,
+              "copy"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "重新绑定到下一条记录",
+          "groupCondition": 1,
+          "iaKey": "0move",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              0,
+              "move"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "删除此条规则（再次点击确认）",
+          "groupCondition": 1,
+          "iaKey": "0delete",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              0,
+              "delete"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "—",
+          "groupCondition": 1,
+          "iaKey": "0notice"
+        },
+        {
+          "type": "section",
+          "text": "旧版五槽",
+          "groupCondition": 1
+        },
+        {
+          "type": "textinput",
+          "text": "1  阵营标识",
+          "groupCondition": 1,
+          "id": "sFaction:Slot1",
+          "valueOptions": {
+            "sourceType": "ModSettingString"
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "text": "通知延迟（秒）",
+          "groupCondition": 1,
+          "id": "fDelay:Slot1",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 10,
+            "step": 0.25
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "text": "传播半径（米）",
+          "groupCondition": 1,
+          "id": "fRadius:Slot1",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 30,
+            "step": 0.25
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "启用此槽",
+          "groupCondition": 1,
+          "id": "bUse:Slot1",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "textinput",
+          "text": "2  阵营标识",
+          "groupCondition": 1,
+          "id": "sFaction:Slot2",
+          "valueOptions": {
+            "sourceType": "ModSettingString"
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "text": "通知延迟（秒）",
+          "groupCondition": 1,
+          "id": "fDelay:Slot2",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 10,
+            "step": 0.25
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "text": "传播半径（米）",
+          "groupCondition": 1,
+          "id": "fRadius:Slot2",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 30,
+            "step": 0.25
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "启用此槽",
+          "groupCondition": 1,
+          "id": "bUse:Slot2",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "textinput",
+          "text": "3  阵营标识",
+          "groupCondition": 1,
+          "id": "sFaction:Slot3",
+          "valueOptions": {
+            "sourceType": "ModSettingString"
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "text": "通知延迟（秒）",
+          "groupCondition": 1,
+          "id": "fDelay:Slot3",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 10,
+            "step": 0.25
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "text": "传播半径（米）",
+          "groupCondition": 1,
+          "id": "fRadius:Slot3",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 30,
+            "step": 0.25
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "启用此槽",
+          "groupCondition": 1,
+          "id": "bUse:Slot3",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "textinput",
+          "text": "4  阵营标识",
+          "groupCondition": 1,
+          "id": "sFaction:Slot4",
+          "valueOptions": {
+            "sourceType": "ModSettingString"
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "text": "通知延迟（秒）",
+          "groupCondition": 1,
+          "id": "fDelay:Slot4",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 10,
+            "step": 0.25
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "text": "传播半径（米）",
+          "groupCondition": 1,
+          "id": "fRadius:Slot4",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 30,
+            "step": 0.25
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "启用此槽",
+          "groupCondition": 1,
+          "id": "bUse:Slot4",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "textinput",
+          "text": "5  阵营标识",
+          "groupCondition": 1,
+          "id": "sFaction:Slot5",
+          "valueOptions": {
+            "sourceType": "ModSettingString"
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "text": "通知延迟（秒）",
+          "groupCondition": 1,
+          "id": "fDelay:Slot5",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 10,
+            "step": 0.25
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "text": "传播半径（米）",
+          "groupCondition": 1,
+          "id": "fRadius:Slot5",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 30,
+            "step": 0.25
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "启用此槽",
+          "groupCondition": 1,
+          "id": "bUse:Slot5",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "section",
+          "text": "Custom rules",
+          "groupCondition": 2,
+          "iaKey": "1rules"
+        },
+        {
+          "type": "text",
+          "text": "Search and select a result to edit it below.",
+          "groupCondition": 2
+        },
+        {
+          "type": "stepper",
+          "text": "Find",
+          "groupCondition": 2,
+          "iaKey": "1catalog",
+          "value": 3,
+          "valueOptions": {
+            "options": [
+              "Wildlife",
+              "Factions",
+              "Races",
+              "Saved",
+              "Overrides.ini",
+              "Pair: faction",
+              "Pair: race",
+              "Suggestions",
+              "Group members"
+            ]
+          }
+        },
+        {
+          "type": "stepper",
+          "text": "Source",
+          "groupCondition": 2,
+          "iaKey": "1source",
+          "value": 0,
+          "valueOptions": {
+            "options": [
+              "All",
+              "Base",
+              "Far Harbor",
+              "Nuka-World",
+              "Workshop",
+              "Mods",
+              "Automatron"
+            ]
+          }
+        },
+        {
+          "type": "stepper",
+          "text": "Wildlife type",
+          "groupCondition": 2,
+          "iaKey": "1record",
+          "value": 0,
+          "valueOptions": {
+            "options": [
+              "All",
+              "FACT",
+              "RACE"
+            ]
+          }
+        },
+        {
+          "type": "stepper",
+          "text": "Group / preview",
+          "groupCondition": 2,
+          "iaKey": "1group",
+          "value": 0,
+          "valueOptions": {
+            "options": [
+              "Civilians",
+              "Raiders",
+              "Minutemen and guards",
+              "Super mutants",
+              "Gunners, Railroad, mods",
+              "Brotherhood and Institute"
+            ]
+          }
+        },
+        {
+          "type": "textinput",
+          "text": "Name or ID",
+          "groupCondition": 2,
+          "iaKey": "1query",
+          "valueString": "",
+          "help": "Name, plugin, EditorID or local ID."
+        },
+        {
+          "type": "button",
+          "text": "Search / refresh",
+          "groupCondition": 2,
+          "iaKey": "1search",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              1,
+              "search"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "No search yet",
+          "groupCondition": 2,
+          "iaKey": "1count"
+        },
+        {
+          "type": "button",
+          "text": "1   —",
+          "groupCondition": 2,
+          "iaKey": "1pick0",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              1,
+              "pick0"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "2   —",
+          "groupCondition": 2,
+          "iaKey": "1pick1",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              1,
+              "pick1"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "3   —",
+          "groupCondition": 2,
+          "iaKey": "1pick2",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              1,
+              "pick2"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "4   —",
+          "groupCondition": 2,
+          "iaKey": "1pick3",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              1,
+              "pick3"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "5   —",
+          "groupCondition": 2,
+          "iaKey": "1pick4",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              1,
+              "pick4"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "6   —",
+          "groupCondition": 2,
+          "iaKey": "1pick5",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              1,
+              "pick5"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "7   —",
+          "groupCondition": 2,
+          "iaKey": "1pick6",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              1,
+              "pick6"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "8   —",
+          "groupCondition": 2,
+          "iaKey": "1pick7",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              1,
+              "pick7"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "9   —",
+          "groupCondition": 2,
+          "iaKey": "1pick8",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              1,
+              "pick8"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "10   —",
+          "groupCondition": 2,
+          "iaKey": "1pick9",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              1,
+              "pick9"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "Previous results",
+          "groupCondition": 2,
+          "iaKey": "1prev",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              1,
+              "prev"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "Next results",
+          "groupCondition": 2,
+          "iaKey": "1next",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              1,
+              "next"
+            ]
+          }
+        },
+        {
+          "type": "section",
+          "text": "Edit rule",
+          "groupCondition": 2
+        },
+        {
+          "type": "text",
+          "text": "No selection",
+          "groupCondition": 2,
+          "iaKey": "1selected"
+        },
+        {
+          "type": "text",
+          "text": "—",
+          "groupCondition": 2,
+          "iaKey": "1detail"
+        },
+        {
+          "type": "text",
+          "text": "—",
+          "groupCondition": 2,
+          "iaKey": "1status"
+        },
+        {
+          "type": "stepper",
+          "text": "Rule enabled",
+          "groupCondition": 2,
+          "iaKey": "1Enabled",
+          "value": 1,
+          "valueOptions": {
+            "options": [
+              "Off",
+              "On"
+            ]
+          }
+        },
+        {
+          "type": "stepper",
+          "text": "Report type",
+          "groupCondition": 2,
+          "iaKey": "1Mode",
+          "value": 0,
+          "valueOptions": {
+            "options": [
+              "Inherit",
+              "Silent",
+              "Danger",
+              "Last sighting"
+            ]
+          }
+        },
+        {
+          "type": "stepper",
+          "text": "Send",
+          "groupCondition": 2,
+          "iaKey": "1Send",
+          "value": 0,
+          "valueOptions": {
+            "options": [
+              "Inherit",
+              "Off",
+              "On"
+            ]
+          }
+        },
+        {
+          "type": "stepper",
+          "text": "Receive",
+          "groupCondition": 2,
+          "iaKey": "1Receive",
+          "value": 0,
+          "valueOptions": {
+            "options": [
+              "Inherit",
+              "Off",
+              "On"
+            ]
+          }
+        },
+        {
+          "type": "stepper",
+          "text": "Relay",
+          "groupCondition": 2,
+          "iaKey": "1Relay",
+          "value": 0,
+          "valueOptions": {
+            "options": [
+              "Inherit",
+              "Off",
+              "On"
+            ]
+          }
+        },
+        {
+          "type": "stepper",
+          "text": "Sound",
+          "groupCondition": 2,
+          "iaKey": "1Sound",
+          "value": 0,
+          "valueOptions": {
+            "options": [
+              "Inherit",
+              "Off",
+              "On"
+            ]
+          }
+        },
+        {
+          "type": "stepper",
+          "text": "Rule curve",
+          "groupCondition": 2,
+          "iaKey": "1Curve",
+          "value": 0,
+          "valueOptions": {
+            "options": [
+              "Inherit",
+              "0",
+              "1",
+              "2"
+            ]
+          }
+        },
+        {
+          "type": "textinput",
+          "text": "Delay (s)",
+          "groupCondition": 2,
+          "iaKey": "1DelaySeconds",
+          "valueString": "",
+          "help": "Leave blank to inherit."
+        },
+        {
+          "type": "textinput",
+          "text": "Radius (m)",
+          "groupCondition": 2,
+          "iaKey": "1RadiusMeters",
+          "valueString": "",
+          "help": "Leave blank to inherit."
+        },
+        {
+          "type": "textinput",
+          "text": "Preview level",
+          "groupCondition": 2,
+          "iaKey": "1level",
+          "valueString": "45",
+          "help": ""
+        },
+        {
+          "type": "button",
+          "text": "Preview range",
+          "groupCondition": 2,
+          "iaKey": "1preview",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              1,
+              "preview"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "—",
+          "groupCondition": 2,
+          "iaKey": "1result"
+        },
+        {
+          "type": "text",
+          "text": "—",
+          "groupCondition": 2,
+          "iaKey": "1origin"
+        },
+        {
+          "type": "button",
+          "text": "Save rule",
+          "groupCondition": 2,
+          "iaKey": "1save",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              1,
+              "save"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "Discard edits",
+          "groupCondition": 2,
+          "iaKey": "1cancel",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              1,
+              "cancel"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "Copy to next selection",
+          "groupCondition": 2,
+          "iaKey": "1copy",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              1,
+              "copy"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "Rebind to next selection",
+          "groupCondition": 2,
+          "iaKey": "1move",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              1,
+              "move"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "Delete rule (press twice)",
+          "groupCondition": 2,
+          "iaKey": "1delete",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              1,
+              "delete"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "—",
+          "groupCondition": 2,
+          "iaKey": "1notice"
+        },
+        {
+          "type": "section",
+          "text": "Legacy slots",
+          "groupCondition": 2
+        },
+        {
+          "type": "textinput",
+          "text": "1  Faction key",
+          "groupCondition": 2,
+          "id": "sFaction:Slot1",
+          "valueOptions": {
+            "sourceType": "ModSettingString"
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "text": "Delay (s)",
+          "groupCondition": 2,
+          "id": "fDelay:Slot1",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 10,
+            "step": 0.25
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "text": "Radius (m)",
+          "groupCondition": 2,
+          "id": "fRadius:Slot1",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 30,
+            "step": 0.25
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "Enable slot",
+          "groupCondition": 2,
+          "id": "bUse:Slot1",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "textinput",
+          "text": "2  Faction key",
+          "groupCondition": 2,
+          "id": "sFaction:Slot2",
+          "valueOptions": {
+            "sourceType": "ModSettingString"
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "text": "Delay (s)",
+          "groupCondition": 2,
+          "id": "fDelay:Slot2",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 10,
+            "step": 0.25
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "text": "Radius (m)",
+          "groupCondition": 2,
+          "id": "fRadius:Slot2",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 30,
+            "step": 0.25
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "Enable slot",
+          "groupCondition": 2,
+          "id": "bUse:Slot2",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "textinput",
+          "text": "3  Faction key",
+          "groupCondition": 2,
+          "id": "sFaction:Slot3",
+          "valueOptions": {
+            "sourceType": "ModSettingString"
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "text": "Delay (s)",
+          "groupCondition": 2,
+          "id": "fDelay:Slot3",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 10,
+            "step": 0.25
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "text": "Radius (m)",
+          "groupCondition": 2,
+          "id": "fRadius:Slot3",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 30,
+            "step": 0.25
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "Enable slot",
+          "groupCondition": 2,
+          "id": "bUse:Slot3",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "textinput",
+          "text": "4  Faction key",
+          "groupCondition": 2,
+          "id": "sFaction:Slot4",
+          "valueOptions": {
+            "sourceType": "ModSettingString"
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "text": "Delay (s)",
+          "groupCondition": 2,
+          "id": "fDelay:Slot4",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 10,
+            "step": 0.25
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "text": "Radius (m)",
+          "groupCondition": 2,
+          "id": "fRadius:Slot4",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 30,
+            "step": 0.25
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "Enable slot",
+          "groupCondition": 2,
+          "id": "bUse:Slot4",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "textinput",
+          "text": "5  Faction key",
+          "groupCondition": 2,
+          "id": "sFaction:Slot5",
+          "valueOptions": {
+            "sourceType": "ModSettingString"
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "text": "Delay (s)",
+          "groupCondition": 2,
+          "id": "fDelay:Slot5",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 10,
+            "step": 0.25
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "text": "Radius (m)",
+          "groupCondition": 2,
+          "id": "fRadius:Slot5",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 30,
+            "step": 0.25
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "Enable slot",
+          "groupCondition": 2,
+          "id": "bUse:Slot5",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "section",
+          "text": "Свои правила",
+          "groupCondition": 3,
+          "iaKey": "2rules"
+        },
+        {
+          "type": "text",
+          "text": "Выберите результат поиска для правки ниже.",
+          "groupCondition": 3
+        },
+        {
+          "type": "stepper",
+          "text": "Поиск",
+          "groupCondition": 3,
+          "iaKey": "2catalog",
+          "value": 3,
+          "valueOptions": {
+            "options": [
+              "Животные",
+              "Фракции",
+              "Расы",
+              "Свои",
+              "Overrides.ini",
+              "Пара: фракция",
+              "Пара: раса",
+              "Предложения",
+              "Члены группы"
+            ]
+          }
+        },
+        {
+          "type": "stepper",
+          "text": "Источник",
+          "groupCondition": 3,
+          "iaKey": "2source",
+          "value": 0,
+          "valueOptions": {
+            "options": [
+              "Все",
+              "Игра",
+              "Far Harbor",
+              "Nuka-World",
+              "Workshop",
+              "Моды",
+              "Automatron"
+            ]
+          }
+        },
+        {
+          "type": "stepper",
+          "text": "Тип животных",
+          "groupCondition": 3,
+          "iaKey": "2record",
+          "value": 0,
+          "valueOptions": {
+            "options": [
+              "Все",
+              "FACT",
+              "RACE"
+            ]
+          }
+        },
+        {
+          "type": "stepper",
+          "text": "Группа / пример",
+          "groupCondition": 3,
+          "iaKey": "2group",
+          "value": 0,
+          "valueOptions": {
+            "options": [
+              "Жители",
+              "Рейдеры",
+              "Минитмены и охрана",
+              "Супермутанты",
+              "Стрелки, Подземка, моды",
+              "Братство и Институт"
+            ]
+          }
+        },
+        {
+          "type": "textinput",
+          "text": "Имя или ID",
+          "groupCondition": 3,
+          "iaKey": "2query",
+          "valueString": "",
+          "help": "Имя, плагин, EditorID или номер."
+        },
+        {
+          "type": "button",
+          "text": "Поиск / обновить",
+          "groupCondition": 3,
+          "iaKey": "2search",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              2,
+              "search"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Нет поиска",
+          "groupCondition": 3,
+          "iaKey": "2count"
+        },
+        {
+          "type": "button",
+          "text": "1   —",
+          "groupCondition": 3,
+          "iaKey": "2pick0",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              2,
+              "pick0"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "2   —",
+          "groupCondition": 3,
+          "iaKey": "2pick1",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              2,
+              "pick1"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "3   —",
+          "groupCondition": 3,
+          "iaKey": "2pick2",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              2,
+              "pick2"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "4   —",
+          "groupCondition": 3,
+          "iaKey": "2pick3",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              2,
+              "pick3"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "5   —",
+          "groupCondition": 3,
+          "iaKey": "2pick4",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              2,
+              "pick4"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "6   —",
+          "groupCondition": 3,
+          "iaKey": "2pick5",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              2,
+              "pick5"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "7   —",
+          "groupCondition": 3,
+          "iaKey": "2pick6",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              2,
+              "pick6"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "8   —",
+          "groupCondition": 3,
+          "iaKey": "2pick7",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              2,
+              "pick7"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "9   —",
+          "groupCondition": 3,
+          "iaKey": "2pick8",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              2,
+              "pick8"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "10   —",
+          "groupCondition": 3,
+          "iaKey": "2pick9",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              2,
+              "pick9"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "Назад",
+          "groupCondition": 3,
+          "iaKey": "2prev",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              2,
+              "prev"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "Далее",
+          "groupCondition": 3,
+          "iaKey": "2next",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              2,
+              "next"
+            ]
+          }
+        },
+        {
+          "type": "section",
+          "text": "Правка правила",
+          "groupCondition": 3
+        },
+        {
+          "type": "text",
+          "text": "Нет записи",
+          "groupCondition": 3,
+          "iaKey": "2selected"
+        },
+        {
+          "type": "text",
+          "text": "—",
+          "groupCondition": 3,
+          "iaKey": "2detail"
+        },
+        {
+          "type": "text",
+          "text": "—",
+          "groupCondition": 3,
+          "iaKey": "2status"
+        },
+        {
+          "type": "stepper",
+          "text": "Включить правило",
+          "groupCondition": 3,
+          "iaKey": "2Enabled",
+          "value": 1,
+          "valueOptions": {
+            "options": [
+              "Выкл.",
+              "Вкл."
+            ]
+          }
+        },
+        {
+          "type": "stepper",
+          "text": "Тип сообщения",
+          "groupCondition": 3,
+          "iaKey": "2Mode",
+          "value": 0,
+          "valueOptions": {
+            "options": [
+              "Наслед.",
+              "Молчать",
+              "Опасность",
+              "Позиция"
+            ]
+          }
+        },
+        {
+          "type": "stepper",
+          "text": "Передавать",
+          "groupCondition": 3,
+          "iaKey": "2Send",
+          "value": 0,
+          "valueOptions": {
+            "options": [
+              "Наслед.",
+              "Выкл.",
+              "Вкл."
+            ]
+          }
+        },
+        {
+          "type": "stepper",
+          "text": "Принимать",
+          "groupCondition": 3,
+          "iaKey": "2Receive",
+          "value": 0,
+          "valueOptions": {
+            "options": [
+              "Наслед.",
+              "Выкл.",
+              "Вкл."
+            ]
+          }
+        },
+        {
+          "type": "stepper",
+          "text": "Пересылать",
+          "groupCondition": 3,
+          "iaKey": "2Relay",
+          "value": 0,
+          "valueOptions": {
+            "options": [
+              "Наслед.",
+              "Выкл.",
+              "Вкл."
+            ]
+          }
+        },
+        {
+          "type": "stepper",
+          "text": "Звук",
+          "groupCondition": 3,
+          "iaKey": "2Sound",
+          "value": 0,
+          "valueOptions": {
+            "options": [
+              "Наслед.",
+              "Выкл.",
+              "Вкл."
+            ]
+          }
+        },
+        {
+          "type": "stepper",
+          "text": "Кривая правила",
+          "groupCondition": 3,
+          "iaKey": "2Curve",
+          "value": 0,
+          "valueOptions": {
+            "options": [
+              "Наслед.",
+              "0",
+              "1",
+              "2"
+            ]
+          }
+        },
+        {
+          "type": "textinput",
+          "text": "Задержка (с)",
+          "groupCondition": 3,
+          "iaKey": "2DelaySeconds",
+          "valueString": "",
+          "help": "Пусто — наследовать."
+        },
+        {
+          "type": "textinput",
+          "text": "Радиус (м)",
+          "groupCondition": 3,
+          "iaKey": "2RadiusMeters",
+          "valueString": "",
+          "help": "Пусто — наследовать."
+        },
+        {
+          "type": "textinput",
+          "text": "Уровень",
+          "groupCondition": 3,
+          "iaKey": "2level",
+          "valueString": "45",
+          "help": ""
+        },
+        {
+          "type": "button",
+          "text": "Рассчитать радиус",
+          "groupCondition": 3,
+          "iaKey": "2preview",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              2,
+              "preview"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "—",
+          "groupCondition": 3,
+          "iaKey": "2result"
+        },
+        {
+          "type": "text",
+          "text": "—",
+          "groupCondition": 3,
+          "iaKey": "2origin"
+        },
+        {
+          "type": "button",
+          "text": "Сохранить правило",
+          "groupCondition": 3,
+          "iaKey": "2save",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              2,
+              "save"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "Отменить правки",
+          "groupCondition": 3,
+          "iaKey": "2cancel",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              2,
+              "cancel"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "Копировать в выбранную запись",
+          "groupCondition": 3,
+          "iaKey": "2copy",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              2,
+              "copy"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "Переназначить запись",
+          "groupCondition": 3,
+          "iaKey": "2move",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              2,
+              "move"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "Удалить правило (дважды)",
+          "groupCondition": 3,
+          "iaKey": "2delete",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              2,
+              "delete"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "—",
+          "groupCondition": 3,
+          "iaKey": "2notice"
+        },
+        {
+          "type": "section",
+          "text": "Старые слоты",
+          "groupCondition": 3
+        },
+        {
+          "type": "textinput",
+          "text": "1  Ключ фракции",
+          "groupCondition": 3,
+          "id": "sFaction:Slot1",
+          "valueOptions": {
+            "sourceType": "ModSettingString"
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "text": "Задержка (с)",
+          "groupCondition": 3,
+          "id": "fDelay:Slot1",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 10,
+            "step": 0.25
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "text": "Радиус (м)",
+          "groupCondition": 3,
+          "id": "fRadius:Slot1",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 30,
+            "step": 0.25
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "Включить слот",
+          "groupCondition": 3,
+          "id": "bUse:Slot1",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "textinput",
+          "text": "2  Ключ фракции",
+          "groupCondition": 3,
+          "id": "sFaction:Slot2",
+          "valueOptions": {
+            "sourceType": "ModSettingString"
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "text": "Задержка (с)",
+          "groupCondition": 3,
+          "id": "fDelay:Slot2",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 10,
+            "step": 0.25
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "text": "Радиус (м)",
+          "groupCondition": 3,
+          "id": "fRadius:Slot2",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 30,
+            "step": 0.25
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "Включить слот",
+          "groupCondition": 3,
+          "id": "bUse:Slot2",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "textinput",
+          "text": "3  Ключ фракции",
+          "groupCondition": 3,
+          "id": "sFaction:Slot3",
+          "valueOptions": {
+            "sourceType": "ModSettingString"
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "text": "Задержка (с)",
+          "groupCondition": 3,
+          "id": "fDelay:Slot3",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 10,
+            "step": 0.25
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "text": "Радиус (м)",
+          "groupCondition": 3,
+          "id": "fRadius:Slot3",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 30,
+            "step": 0.25
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "Включить слот",
+          "groupCondition": 3,
+          "id": "bUse:Slot3",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "textinput",
+          "text": "4  Ключ фракции",
+          "groupCondition": 3,
+          "id": "sFaction:Slot4",
+          "valueOptions": {
+            "sourceType": "ModSettingString"
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "text": "Задержка (с)",
+          "groupCondition": 3,
+          "id": "fDelay:Slot4",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 10,
+            "step": 0.25
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "text": "Радиус (м)",
+          "groupCondition": 3,
+          "id": "fRadius:Slot4",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 30,
+            "step": 0.25
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "Включить слот",
+          "groupCondition": 3,
+          "id": "bUse:Slot4",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "textinput",
+          "text": "5  Ключ фракции",
+          "groupCondition": 3,
+          "id": "sFaction:Slot5",
+          "valueOptions": {
+            "sourceType": "ModSettingString"
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "text": "Задержка (с)",
+          "groupCondition": 3,
+          "id": "fDelay:Slot5",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 10,
+            "step": 0.25
+          },
+          "help": ""
+        },
+        {
+          "type": "slider",
+          "text": "Радиус (м)",
+          "groupCondition": 3,
+          "id": "fRadius:Slot5",
+          "valueOptions": {
+            "sourceType": "ModSettingFloat",
+            "min": 0,
+            "max": 30,
+            "step": 0.25
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "Включить слот",
+          "groupCondition": 3,
+          "id": "bUse:Slot5",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "hiddenSwitcher",
+          "text": "简体中文",
+          "id": "bChinese:Display",
+          "groupControl": 1,
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          }
+        },
+        {
+          "type": "hiddenSwitcher",
+          "text": "English",
+          "id": "bEnglish:Display",
+          "groupControl": 2,
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          }
+        },
+        {
+          "type": "hiddenSwitcher",
+          "text": "Русский",
+          "id": "bRussian:Display",
+          "groupControl": 3,
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          }
+        }
+      ]
+    },
+    {
+      "pageDisplayName": "诊断与恢复",
+      "content": [
+        {
+          "type": "section",
+          "text": "诊断与恢复",
+          "groupCondition": 1,
+          "iaKey": "0diagnostics"
+        },
+        {
+          "type": "switcher",
+          "text": "记录范围与阵营排除",
+          "groupCondition": 1,
+          "id": "bVerbose:Settings",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "记录尸体事件轨迹",
+          "groupCondition": 1,
+          "id": "bBodyTrace:Settings",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "button",
+          "text": "重新读取配置",
+          "groupCondition": 1,
+          "iaKey": "0reload",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              0,
+              "reload"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "刷新最近传播判定",
+          "groupCondition": 1,
+          "iaKey": "0diagnose",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              0,
+              "diagnose"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "—",
+          "groupCondition": 1,
+          "iaKey": "0diag0"
+        },
+        {
+          "type": "text",
+          "text": "—",
+          "groupCondition": 1,
+          "iaKey": "0diag1"
+        },
+        {
+          "type": "text",
+          "text": "—",
+          "groupCondition": 1,
+          "iaKey": "0diag2"
+        },
+        {
+          "type": "text",
+          "text": "—",
+          "groupCondition": 1,
+          "iaKey": "0diag3"
+        },
+        {
+          "type": "text",
+          "text": "—",
+          "groupCondition": 1,
+          "iaKey": "0diag4"
+        },
+        {
+          "type": "text",
+          "text": "—",
+          "groupCondition": 1,
+          "iaKey": "0diag5"
+        },
+        {
+          "type": "section",
+          "text": "Diagnostics and reset",
+          "groupCondition": 2,
+          "iaKey": "1diagnostics"
+        },
+        {
+          "type": "switcher",
+          "text": "Log exclusions",
+          "groupCondition": 2,
+          "id": "bVerbose:Settings",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "Trace body discoveries",
+          "groupCondition": 2,
+          "id": "bBodyTrace:Settings",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "button",
+          "text": "Reload settings",
+          "groupCondition": 2,
+          "iaKey": "1reload",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              1,
+              "reload"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "Refresh last decision",
+          "groupCondition": 2,
+          "iaKey": "1diagnose",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              1,
+              "diagnose"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "—",
+          "groupCondition": 2,
+          "iaKey": "1diag0"
+        },
+        {
+          "type": "text",
+          "text": "—",
+          "groupCondition": 2,
+          "iaKey": "1diag1"
+        },
+        {
+          "type": "text",
+          "text": "—",
+          "groupCondition": 2,
+          "iaKey": "1diag2"
+        },
+        {
+          "type": "text",
+          "text": "—",
+          "groupCondition": 2,
+          "iaKey": "1diag3"
+        },
+        {
+          "type": "text",
+          "text": "—",
+          "groupCondition": 2,
+          "iaKey": "1diag4"
+        },
+        {
+          "type": "text",
+          "text": "—",
+          "groupCondition": 2,
+          "iaKey": "1diag5"
+        },
+        {
+          "type": "section",
+          "text": "Диагностика и сброс",
+          "groupCondition": 3,
+          "iaKey": "2diagnostics"
+        },
+        {
+          "type": "switcher",
+          "text": "Журнал исключений",
+          "groupCondition": 3,
+          "id": "bVerbose:Settings",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "switcher",
+          "text": "Траектории при обнаружении",
+          "groupCondition": 3,
+          "id": "bBodyTrace:Settings",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "help": ""
+        },
+        {
+          "type": "button",
+          "text": "Перечитать настройки",
+          "groupCondition": 3,
+          "iaKey": "2reload",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              2,
+              "reload"
+            ]
+          }
+        },
+        {
+          "type": "button",
+          "text": "Обновить решение",
+          "groupCondition": 3,
+          "iaKey": "2diagnose",
+          "help": "",
+          "action": {
+            "type": "CallExternalFunction",
+            "plugin": "IsolatedAwareness",
+            "function": "Inline",
+            "params": [
+              2,
+              "diagnose"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "—",
+          "groupCondition": 3,
+          "iaKey": "2diag0"
+        },
+        {
+          "type": "text",
+          "text": "—",
+          "groupCondition": 3,
+          "iaKey": "2diag1"
+        },
+        {
+          "type": "text",
+          "text": "—",
+          "groupCondition": 3,
+          "iaKey": "2diag2"
+        },
+        {
+          "type": "text",
+          "text": "—",
+          "groupCondition": 3,
+          "iaKey": "2diag3"
+        },
+        {
+          "type": "text",
+          "text": "—",
+          "groupCondition": 3,
+          "iaKey": "2diag4"
+        },
+        {
+          "type": "text",
+          "text": "—",
+          "groupCondition": 3,
+          "iaKey": "2diag5"
+        },
+        {
+          "type": "hiddenSwitcher",
+          "text": "简体中文",
+          "id": "bChinese:Display",
+          "groupControl": 1,
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          }
+        },
+        {
+          "type": "hiddenSwitcher",
+          "text": "English",
+          "id": "bEnglish:Display",
+          "groupControl": 2,
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          }
+        },
+        {
+          "type": "hiddenSwitcher",
+          "text": "Русский",
+          "id": "bRussian:Display",
+          "groupControl": 3,
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          }
+        }
+      ]
+    }
+  ]
+}

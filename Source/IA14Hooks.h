@@ -1,6 +1,7 @@
 // Callbacks receive live registers only for the duration of the original call.
 // Never read or retain another thread's actor array here.
 static atomic<UInt64> frozen{};
+static atomic_bool tracePositions{true};
 static bool freezePosition(P viewer,P target,P detection){
  if(!enabled.load(memory_order_acquire)||target!=player())return false;
  lock_guard<mutex> l(snapshotLock);
@@ -21,7 +22,7 @@ static void finalLocation(P viewer,P target,Vec* out){
   lock_guard<mutex> l(snapshotLock);
   auto it=snapshots.find(k);if(it==snapshots.end())return;
   clue=it->second;UInt64 t=GetTickCount64();
-  if(t-lastTrace[k]>=1000){trace=true;lastTrace[k]=t;}
+  if(tracePositions&&t-lastTrace[k]>=1000){trace=true;lastTrace[k]=t;}
  }
  ++consumes;Vec in=*out,actual=pos(target);
  float before=dist(in,actual);

@@ -46,12 +46,12 @@ static void testDirectory(int n){
  d->races[folded(rat)]={0x200C606,rat,"DLC04_RadRatRace","Rat",true,true,false,Civil,Human};
  feed.directory=d;feed.level=30;
  Session s;
- Fields ui={{"catalog","1"},{"level","45"}};
+ Fields ui={{"level","45"},{"group","0"}};
  auto action=[&](string cmd){
   for(auto& [k,v]:s.handle(cmd,ui))ui[k]=v;
  };
  for(int lang=0;lang<3;lang++){
-  s.lang=lang;action("search");check(s.findItems().size()==size_t(n),"directory size");
+  s.lang=lang;if(!lang)action("fact");action("search");check(s.findItems().size()==size_t(n),"directory size");
  }
  if(n>10){
   for(int i=1;i<=10;++i)action("next");
@@ -62,13 +62,18 @@ static void testDirectory(int n){
  check(s.pageNo==0&&s.shown.size()==1,"name search");
  action("pick0");ui["DelaySeconds"]="2.25";action("preview");
  check(s.data.dirty(),"draft must change");action("cancel");
+ check(!s.hasPreview&&!s.editor.empty(),"preview back retains draft");
+ action("cancel");check(!s.editor.empty(),"first click protects changes");action("cancel");
  check(!s.data.dirty()&&s.editor.empty(),"cancel");
+ action("fact");ui["query"]="阵营"+to_string(n);action("search");
  action("pick0");ui["DelaySeconds"]="2.25";action("save");
- action("search");
+ bool blocked=false;
+ try{action("search");}catch(const runtime_error&){blocked=true;}
+ check(blocked,"editor must not search over selected rule");
  auto saved=lookup(s.data.library,"Faction:"+code(n));
  check(saved&&saved->at("DelaySeconds")=="2.25","wrong saved record");
- ui["catalog"]="5";action("search");action("pick0");
- check(ui.at("catalog")=="6"&&ui.at("query").empty(),"inline pairing");
+ action("cancel");action("pair");ui["query"]="阵营"+to_string(n);action("search");action("pick0");
+ check(s.browse==Session::ChooseRace&&ui.at("query").empty(),"inline pairing");
  ui["query"]=wolf;action("search");action("pick0");
  ui["Mode"]="1";action("save");
  Config c=s.data.preview();policy.compile(c,*d);
@@ -77,15 +82,16 @@ static void testDirectory(int n){
  check(r.delay==2.25f&&r.mode==Quiet,"pair priority");
  // A native wildlife page has no custom-rule catalog or shared selection.
  Session wildlife;
- Fields wild={{"wildCatalog","0"},{"query",wolf}};
+ Fields wild={{"source","0"},{"record","0"},{"query",wolf}};
+ wildlife.handle("animals",wild);
  wildlife.handle("search",wild);
  check(wildlife.shown.size()==1&&wildlife.shown.at(0).code=="Race:"+wolf,"wildlife search");
- wild["wildCatalog"]="1";wild["query"]=rat;
+ wildlife.handle("cancel",wild);wildlife.handle("suggest",wild);wild["query"]=rat;
  wildlife.handle("search",wild);
  check(wildlife.browse==Session::Suggestions,"wildlife suggestions");
  check(wildlife.shown.size()==size_t(n==6),"wildlife excludes saved overrides");
  check(wildlife.editor.empty()&&s.editor=="Pair:"+code(n)+"?"+wolf,"independent page selections");
- ui["catalog"]="7";ui["query"]=rat;action("search");
+ action("cancel");action("suggest");ui["query"]=rat;action("search");
  if(n==6){
   action("pick0");check(ui.at("Mode")=="2","rat suggestion");action("save");
  }else{
@@ -97,13 +103,13 @@ static void testDirectory(int n){
  check(s.data.preview().custom.back().key==code(1),"legacy slot");
  for(int i=1;i<=n;++i)editSection(s.data.library,"Faction:"+code(i))["RadiusMeters"]=to_string(i);
  s.data.save();
- ui["catalog"]="3";ui["query"]="Faction:Test.esm";action("search");
+ action("cancel");action("saved");ui["query"]="Faction:Test.esm";action("search");
  check(s.findItems().size()==size_t(n),"saved custom rule count");
  if(n>10){
   for(int i=1;i<=10;++i)action("next");
   check(s.pageNo==10,"saved rules last batch");
   auto last=s.shown.at(0);action("pick0");
-  ui["RadiusMeters"]="99.75";action("save");action("search");
+  ui["RadiusMeters"]="99.75";action("save");action("manage");
   check(lookup(s.data.library,last.code)->at("RadiusMeters")=="99.75","saved last batch wrong entry");
   action("delete");check(lookup(s.data.library,last.code),"premature deletion");
   action("delete");check(!lookup(s.data.library,last.code),"confirmed deletion");
@@ -147,13 +153,31 @@ static void run(){
  c.warnings=false;check(!gradeFor(c,raider,Human,2,false,false),"mute warning");
  check(gradeFor(c,raider,Human,1,true,false)==1,"independent body alert");
  testDirectory(6);testDirectory(101);
+ Config channels;Rule baseRule{3,5};
+ check(channelRule(channels,baseRule,Human,true,false)==baseRule,"body inheritance");
+ channels.relayExtra=2;channels.relayPercent=50;
+ auto relayed=channelRule(channels,baseRule,Human,false,true);
+ check(relayed.delay==5&&relayed.radius==2.5f,"relay radius and extra delay");
+ channels.machineRange=20;channels.synthRange=10;channels.bodyRange=8;channels.bodyDelay=1;
+ check(channelRule(channels,baseRule,Machine,false,false).radius==20,"robot range");
+ check(channelRule(channels,baseRule,Synth,false,false).radius==10,"synth range");
+ auto bodyRule=channelRule(channels,baseRule,Machine,true,false);
+ check(bodyRule.delay==1&&bodyRule.radius==8,"body overrides");
  Session s;s.data.open();
  editSection(s.data.menu,"Settings")["iMedium"]="25";s.data.save();
  check(readFile(settings).find("25 ; note")!=string::npos,"preserve comment");
  Fields ui={{"curveIndex","0"},{"node","1"}};
  ui=s.handle("loadNode",ui);ui["curveIndex"]="0";ui["template"]="2";
+ auto wrong=ui;wrong["node"]="2";
+ bool rejected=false;
+ try{s.handle("setNode",wrong);}catch(const runtime_error&){rejected=true;}
+ check(rejected,"node changed after read");
  s.handle("setNode",ui);
  check(s.data.preview().curves[0][0].second==2,"curve node");
+ ui["node"]="2";s.handle("loadNode",ui);s.handle("inherit",ui);
+ check(s.data.preview().curves[0][0].second==2,"reset requires confirmation");
+ s.handle("inherit",ui);
+ check(s.data.preview().curves[0][0].second==1,"reset entire curve from second node");
  editSection(s.data.menu,"Settings")["bIsolated"]="1";s.data.save();
  auto defaults=decodeIni(settings,readFile((package/"MCM/Config/IsolatedAwareness/settings.ini").string()));
  auto initial=parse(defaults,{},s.data.baseRules,{});

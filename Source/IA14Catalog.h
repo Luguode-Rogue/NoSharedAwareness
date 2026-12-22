@@ -2,7 +2,7 @@
 struct Faction {Id form;Rule rule;int priority;string key;};
 static unordered_map<Id,Faction> catalog;
 static unordered_map<Id,Kind> species;
-static set<Id> thirdPartyRaces;
+static unordered_map<Id,int> raceModes;
 static unordered_map<Id,string> owners;
 static Id prefix(Id x){return x>>24==0xfe?x&0xfffff000:x&0xff000000;}
 static string keyOf(Id x){
@@ -63,7 +63,7 @@ static void indexData(){
   (race?directory->races:directory->facts).emplace(folded(key),std::move(rec));
  };
  // TESDataHandler::formArrays, ENUM_FORM_ID::kRACE = 0x11 (1.10.163).
- thirdPartyRaces.clear();
+ raceModes.clear();
  auto& raceForms=at<Array<P>>(d,0x68+17*24);
  if(!raceForms.count||!raceForms.entries)throw runtime_error("empty RACE array");
  for(auto form:raceForms){
@@ -73,8 +73,9 @@ static void indexData(){
   if(key.empty()){note("ERROR unresolved RACE %08X",x);continue;}
   bool vanilla=false;
   for(auto n:official)if(!_stricmp(owners.at(prefix(x)).c_str(),n))vanilla=true;
-  if(!vanilla)thirdPartyRaces.insert(x);
   record(form,key,true,vanilla,Civil);
+  auto& race=directory->races.at(folded(key));
+  raceModes.emplace(x,speciesMode(cfg,race.kind,&race));
  }
  map<string,string> output;set<string> used;
  auto& facts=at<Array<P>>(d,0x68+14*24);
@@ -144,7 +145,8 @@ struct Person{
   race=id(at<P>(ref,0x418));
   lv=call<UInt16>(0xd79e90,ref);
   auto ri=species.find(race);if(ri!=species.end())kind=ri->second;
-  rule.mode=thirdPartyRaces.contains(race)?cfg.unknownMode:ability(kind);
+  auto mode=raceModes.find(race);
+  rule.mode=mode==raceModes.end()?ability(kind):mode->second;
   if(kind==Silent)rule.sound=false;
   policy.resolve(rule,faction,race,allFactions);
   band=tier(cfg,lv,pl,rule.curve);

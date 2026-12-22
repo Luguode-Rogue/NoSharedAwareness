@@ -31,7 +31,13 @@ struct Section {
 };
 using Ini=vector<Section>;
 using Curve=vector<pair<int,int>>;
+static constexpr array wildKeys={"iDogs","iMoleRats","iRadstags","iWolves","iFerals","iDeathclaws","iBears","iScorpions","iMirelurks"};
 struct Config {
+ array<int,wildKeys.size()> wildlife={Warning,Warning,Warning,Warning,Warning,Quiet,Quiet,Quiet,Quiet};
+ float repeatSeconds=2,relayExtra=0,scanSeconds=.9f;
+ float bodyDelay=-1,bodyRange=-1,machineRange=-1,synthRange=-1;
+ int relayPercent=100,bodyAngle=180,officialMode=0;
+ bool syncTrust=false,traceCombat=true,tracePerf=true,tracePosition=true;
  int bodyMode=0;
  bool bodyTrace=false,bodyScan=true;
  float bodyRadius=10;
@@ -199,6 +205,13 @@ static Config parse(const Ini& menu,const Ini& library,const Ini& baseRules,cons
    auto whole=[&](const string& k,int& x,int lo,int hi){if(m.contains(k)){context=prefix+k;x=integer(m.at(k),lo,hi);}};
    auto real=[&](const string& k,float& x,float lo,float hi){if(m.contains(k)){context=prefix+k;x=number(m.at(k),lo,hi);}};
    if(!_stricmp(sec.key.c_str(),"Settings")){
+    real("fRepeatSeconds",c.repeatSeconds,0,10);real("fRelayExtra",c.relayExtra,0,30);
+    whole("iRelayPercent",c.relayPercent,0,200);
+    real("fScanSeconds",c.scanSeconds,.2f,5);whole("iBodyAngle",c.bodyAngle,10,360);
+    real("fBodyDelay",c.bodyDelay,-1,600);real("fBodyRange",c.bodyRange,-1,1000);
+    real("fMachineRange",c.machineRange,-1,1000);real("fSynthRange",c.synthRange,-1,1000);
+    flag("bSyncTrust",c.syncTrust);whole("iOfficialMode",c.officialMode,0,3);
+    flag("bTraceCombat",c.traceCombat);flag("bTracePerf",c.tracePerf);flag("bTracePosition",c.tracePosition);
     flag("bEnabled",c.on);flag("bSound",c.sound);flag("bVerbose",c.verbose);
     flag("bBodyTrace",c.bodyTrace);flag("bBodyScan",c.bodyScan);flag("bDynamic",c.dynamic);
     flag("bIsolated",c.isolated);flag("bPositions",c.positions);flag("bWarnings",c.warnings);
@@ -211,11 +224,13 @@ static Config parse(const Ini& menu,const Ini& library,const Ini& baseRules,cons
     real("fBodyRadius",c.bodyRadius,1,50);real("fMachineDelay",c.machineDelay,0,10);
     real("fSynthDelay",c.synthDelay,0,10);real("fSyncDelay",c.syncDelay,0,10);
     real("fSyncRadius",c.syncRadius,0,30);
+   }else if(sec.key=="Wildlife"){
+    for(size_t i=0;i<wildKeys.size();++i)whole(wildKeys[i],c.wildlife[i],0,2);
    }else if(sec.key=="Groups"){
     for(size_t i=0;i<groups.size();++i){
      auto& r=c.group[i];auto& g=groups[i];
      real("f"+g+"DelaySeconds",r.delay,0,600);real("f"+g+"RadiusMeters",r.radius,0,1000);
-     flag("b"+g+"Send",r.send);flag("b"+g+"Receive",r.receive);flag("b"+g+"Relay",r.relay);
+     flag("b"+g+"Send",r.send);flag("b"+g+"Receive",r.receive);flag("b"+g+"Relay",r.relay);flag("b"+g+"Sound",r.sound);
      auto key="i"+g+"Curve";
      if(m.contains(key)){
       context=prefix+key;
@@ -243,7 +258,7 @@ static Config parse(const Ini& menu,const Ini& library,const Ini& baseRules,cons
    }
   }
   context=settings;
-  if(c.mid>=c.high)throw runtime_error("iMedium must be below iHigh");
+  if(c.mid>=c.high)throw runtime_error(format("iMedium={} >= iHigh={}",c.mid,c.high));
   set<string> unique;
   for(const auto& entry:library){
    context=string(userRules)+" ["+entry.key+"]";
@@ -273,6 +288,17 @@ static bool digital(Kind k){return k==Machine||k==Synth;}
 static void scaleRule(const Config& c,Rule& r,Kind k,int band){
  r.radius*=c.range[band];
  r.delay=k==Machine?c.machineDelay:k==Synth?c.synthDelay:r.delay*c.time[band];
+}
+// Apply channel overrides after tier scaling. Machine sync keeps its own range.
+static Rule channelRule(const Config& c,Rule r,Kind k,bool body,bool relay){
+ if(k==Machine&&c.machineRange>=0)r.radius=c.machineRange;
+ if(k==Synth&&c.synthRange>=0)r.radius=c.synthRange;
+ if(body){
+  if(c.bodyRange>=0)r.radius=c.bodyRange;
+  if(c.bodyDelay>=0)r.delay=c.bodyDelay;
+ }
+ if(relay){r.radius*=c.relayPercent/100.f;r.delay+=c.relayExtra;}
+ return r;
 }
 static int gradeFor(const Config& c,const Rule& r,Kind k,int grade,bool body,bool relay){
  if(c.isolated||!r.send||r.mode==Quiet)return 0;

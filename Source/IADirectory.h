@@ -14,6 +14,19 @@ struct Directory {
   return it==bank.end()?nullptr:&it->second;
  }
 };
+#include "IAWildlife.h"
+static int speciesMode(const Config& c,Kind kind,const Record* race){
+ if(race&&!race->official)return c.unknownMode;
+ if(race&&race->mapped){
+  auto it=animals().find(folded(race->key));
+  if(it!=animals().end()&&!it->second.category.empty()){
+   auto key=find(wildKeys.begin(),wildKeys.end(),it->second.category);
+   return c.wildlife.at(key-wildKeys.begin());
+  }
+ }
+ if(race&&!race->mapped&&c.officialMode&&animals().contains(folded(race->key)))return c.officialMode-1;
+ return ability(kind);
+}
 struct Decision {
  UInt64 event=0;
  Id sender=0,receiver=0;
@@ -21,6 +34,9 @@ struct Decision {
  int fromBand=0,toBand=0,grade=0,chance=-1,roll=-1;
  float distance=0,reach=0,delay=0;
  bool wall=false;
+ string channel="REPORT";
+ UInt64 time=0;
+ unsigned accepted=0,refused=0;
 };
 struct MenuFeed {
  mutex gate;
@@ -29,6 +45,12 @@ struct MenuFeed {
  int level=0;
  unsigned cancelled=0;
  Decision recent;
+ deque<Decision> history;
+ shared_ptr<const Config> applied;
+ unsigned revision=0;
+ bool suspended=false;
+ double avgUs=0,peakUs=0;
+ UInt64 pairs=0,rays=0;
 };
 static MenuFeed feed;
 struct Patch {

@@ -7,9 +7,19 @@ struct Session {
  shared_ptr<const Directory> dir;
  int lang=0,playerLevel=1,pageNo=0,filter=0,typeFilter=0,group=0;
  Search browse=Animals;
- string query,editor,comboFact,transfer,confirm;
+ string teamPage,query,editor,comboFact,transfer,confirm;
  Fields baseline;
- string librarySnapshot;
+ pair<string,string> lastError;
+ array<Fields,3> previews;
+ bool hasPreview=false,hasDiagnosis=false;
+ string librarySnapshot,targetKey,loadedCurve,loadedWholeCurve,loadedLimits,loadedSlot,externalKey,externalFields;
+ int historyIndex=0;
+ bool suggested=false;
+ string transferPrompt()const{
+  if(targetKey.empty())return L("请选择同类目标，尚未写入","Choose target, nothing written","Выберите цель, записи пока нет");
+  return (transfer=="move"?L("确认后移除原规则","Confirm removes original","Подтверждение удалит исходное"):
+    L("确认后保留原规则","Confirm keeps original","Исходное сохранится"));
+ }
  string L(const char* zh,const char* en,const char* ru)const{return lang==0?zh:lang==1?en:ru;}
  string inherited()const{return L("继承","Inherit","Наслед.");}
  string onOff(bool on)const{return on?L("开","On","Вкл."):L("关","Off","Выкл.");}
@@ -33,18 +43,57 @@ struct Session {
  #include "IAMenuPages.h"
  Fields handle(const string& cmd,const Fields& input){
   Fields out;
+  if(cmd.starts_with("team")){
+   teamPage=cmd=="teamsBack"?"":cmd;return out;
+  }
+  if(cmd=="active"){
+   lock_guard lock(feed.gate);
+   out["activeMode"]=feed.suspended?L("已暂停，详见诊断","Suspended. See diagnostics.","Остановлено. См. диагностику."):
+    feed.applied?state(*feed.applied):L("尚未加载","Not loaded","Не загружено");
+   return out;
+  }
   auto previous=exchange(confirm,string{});
   {lock_guard lock(feed.gate);dir=feed.directory;playerLevel=max(1,feed.level);}
+
+  if(cmd=="reload"||cmd=="diagnose"||cmd=="summary"){
+   if(cmd=="diagnose"||cmd=="summary")historyIndex=integer(field(input,"eventIndex","0"),0,9);
+   diagnostics(out,cmd=="reload");hasDiagnosis=true;return out;
+  }
+  if(cmd=="cancel"){
+   editRule(cmd,input,out,previous);
+   return out;
+  }
   data.open();
-  if(cmd=="reload"||cmd=="diagnose"){
-   diagnostics(out,cmd=="reload");
+  if(cmd=="loadLimits"||cmd=="saveLimits"||cmd=="loadSlot"||cmd=="saveSlot"){
+   editSettings(cmd,input,out);
   }else if(cmd=="loadNode"||cmd=="setNode"||cmd=="insert"||cmd=="remove"||cmd=="inherit"){
    editCurve(cmd,input,out,previous);
   }else{
    if(!dir)throw runtime_error(L("请先载入存档。","Load a game first.","Загрузите игру."));
-   if(cmd=="search"||cmd=="next"||cmd=="prev")search(input,cmd,out);
+   static const map<string,Search> modesByAction={{"fact",NewFact},{"race",NewRace},{"pair",ChooseFact},{"members",Members},{"external",Legacy},{"saved",Saved},{"animals",Animals},{"suggest",Suggestions}};
+   if(auto it=modesByAction.find(cmd);it!=modesByAction.end()){
+    if(!editor.empty()||finding)throw runtime_error(L("请先返回","Go back first","Сначала вернитесь"));
+    clearSelection(out);beginFind(it->second,out);
+    if(browse==Saved||browse==Suggestions||browse==Legacy){
+     Fields initial=input;initial["source"]="0";initial["query"]="";initial["record"]="0";
+     search(initial,"search",out);
+    }
+   }
+   else if(cmd=="search"||cmd=="next"||cmd=="prev")search(input,cmd,out);
    else if(cmd.starts_with("pick"))pick(integer(cmd.substr(4),0,9),input,out);
    else editRule(cmd,input,out,previous);
+   if(out.contains("selected"))hasPreview=false;
+   if(!out.contains("notice"))out["notice"]="—";
+   if(!transfer.empty()&&targetKey.empty()){out["target"]="—";out["notice"]=transferPrompt();}
+   if(cmd=="preview"){
+    auto view=*this;
+    for(int i=0;i<3;++i){
+     view.lang=i;
+     view.preview(input,previews[i]);
+    }
+    hasPreview=true;
+    out["notice"]=L("仅为估算。点返回继续编辑，未写入。","Estimate only. Back to edit. Not saved.","Расчёт без записи. Назад к правке.");
+   }
   }
   return out;
  }

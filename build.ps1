@@ -34,7 +34,7 @@ try {
     Copy-Item '_v14_test/MCM' $stage -Recurse -Force
     Copy-Item 'README.txt' $docs
     if (!$Package) { return }
-    $archive = Join-Path $PSScriptRoot 'Packages/NoSharedAwareness-15.2-CommonLibF4-1.10.163.zip'
+    $archive = Join-Path $PSScriptRoot 'Packages/NoSharedAwareness-15.6-CommonLibF4-1.10.163.zip'
     Compress-Archive -Path "$stage/*" -DestinationPath $archive -Force
     Get-FileHash $archive
 } finally { Pop-Location }

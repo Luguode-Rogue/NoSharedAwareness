@@ -75,21 +75,30 @@ static void readConfig(){
  Files files;
  {lock_guard lock(filesGate);files=sources();}
  auto incoming=parse(files);
- bool rebuild=!indexed||incoming.custom!=cfg.custom||incoming.library!=cfg.library||
+ bool rebuild=!indexed||incoming.wildlife!=cfg.wildlife||incoming.unknownMode!=cfg.unknownMode||incoming.officialMode!=cfg.officialMode||
+              incoming.custom!=cfg.custom||incoming.library!=cfg.library||
               !equal(begin(cfg.group),end(cfg.group),begin(incoming.group));
  Config previous=cfg;
  previous.bodyTrace=incoming.bodyTrace;previous.verbose=incoming.verbose;previous.sound=incoming.sound;
- if(previous!=incoming)cancelReports();
+ previous.traceCombat=incoming.traceCombat;previous.tracePerf=incoming.tracePerf;previous.tracePosition=incoming.tracePosition;
+ if(previous!=incoming){
+  cancelReports();
+  if(changedHistory){lock_guard lock(feed.gate);feed.history=decisions;changedHistory=false;}
+ }
  if(!incoming.on||!cfg.on)clearTransient();
+ if(!incoming.traceCombat)erase_if(observations,[](const FollowUp& f){return f.body==0;});
  if(incoming.bodyMode!=cfg.bodyMode||incoming.bodyTrace!=cfg.bodyTrace||incoming.bodyScan!=cfg.bodyScan)
   changeDiagnostics(incoming.bodyMode);
+ if(cfg.isolated!=incoming.isolated)watched.clear();
+ if(cfg.scanSeconds!=incoming.scanSeconds)nextBody=0;
+ tracePositions=incoming.tracePosition;
  activeBands.clear();cfg=std::move(incoming);
  if(rebuild){indexed=false;indexData();indexed=true;}
  note("DIAG world=%u bodyMode=%d trace=%d",epoch,cfg.bodyMode,cfg.bodyTrace);
  note("CONFIG rev=%u enabled=%d isolated=%d mode=%s thresholds=%d/%d electronic=%d sync=%d radius=%.2f",
       ++revision,cfg.on,cfg.isolated,cfg.dynamic?"dynamic":"fixed",cfg.mid,cfg.high,
       cfg.electronic,cfg.sync,cfg.bodyRadius);
- {lock_guard lock(feed.gate);feed.error.clear();}
+ {lock_guard lock(feed.gate);feed.error.clear();feed.applied=make_shared<Config>(cfg);feed.revision=revision;feed.suspended=false;}
  configured=true;enabled=cfg.on&&playing.load();
 }
 #include "IAMenu.h"
@@ -107,15 +116,15 @@ struct Job final:F4SE::ITaskDelegate {
     auto start=PerfClock::now();
     tick(pc,procs);
     perf.finish(start,stats);
-    if(stats)note("GATE suppressed_xyz=%llu",frozen.exchange(0));
+    if(stats&&cfg.tracePerf)note("GATE suppressed_xyz=%llu",frozen.exchange(0));
    }else{
     static UInt64 lastWait=0;
-    if(t-lastWait>10000){
+    if(cfg.tracePerf&&t-lastWait>10000){
      note("WAIT playing=%d enabled=%d pc=%d lists=%d ui=%d pause=%u",int(playing.load()),int(enabled.load()),!!pc,!!procs,!!ui,ui?at<Id>(ui,0x1e0):0);
      lastWait=t;
     }
    }
-  }catch(const exception& e){enabled=false;configured=false;note("ERROR processing suspended: %s",e.what());lock_guard lock(feed.gate);feed.error=e.what();}
+  }catch(const exception& e){enabled=false;configured=false;note("ERROR processing suspended: %s",e.what());lock_guard lock(feed.gate);feed.error=e.what();feed.suspended=true;}
   tickStart=0;queued=false;
  }
 };
@@ -186,23 +195,32 @@ bool StartPlugin(){
  logFile=_fsopen("IsolatedAwareness-v14.log","a",_SH_DENYWR);
  if(!logFile){perror("IsolatedAwareness-v14.log");OutputDebugStringA("IsolatedAwareness: cannot open log");return false;}
  base=REX::FModule::GetExecutingModule().GetBaseAddress();
- note("=== IsolatedAwareness v15.2 build=22 pid=%lu runtime=%08X log=shared-read ===",GetCurrentProcessId(),F4SE::GetRuntimeVersion().pack());flush();
+ note("=== IsolatedAwareness v15.6 build=26 pid=%lu runtime=%08X log=shared-read ===",GetCurrentProcessId(),F4SE::GetRuntimeVersion().pack());flush();
  try{
   const auto m=F4SE::GetMessagingInterface();
   tasks=F4SE::GetTaskInterface();
   const auto s=F4SE::GetSerializationInterface();
   if(!m||!tasks||!s)throw runtime_error("F4SE interfaces unavailable");
   registerMCM();
+  if(!install()){
+   lock_guard lock(feed.gate);feed.suspended=true;feed.error="Hook installation failed. See log.";
+   flush();return true;
+  }
   engine.seed((Id)GetTickCount64());
-  if(!install()){flush();return false;}
- if(!m->RegisterListener(message)){
+  if(!m->RegisterListener(message)){
+   lock_guard lock(feed.gate);feed.suspended=true;feed.error="Message listener failed";
    note("ERROR cannot register listener; hooks inactive");flush();return true;
   }
   s->SetUniqueID(0x34314149);s->SetSaveCallback(save);s->SetLoadCallback(load);
   s->SetRevertCallback([](const Ser*){enabled=false;playing=false;clearWorld();});
   HANDLE worker=CreateThread(nullptr,0,loop,nullptr,0,nullptr);
-  if(worker){CloseHandle(worker);note("LOADED build=22 listeners=ready worker=started");}
-  else note("ERROR worker failed %lu",GetLastError());
+  if(worker){CloseHandle(worker);note("LOADED build=26 listeners=ready worker=started");}
+  else {
+   // The three installed hooks must remain resident even if task scheduling fails.
+   lock_guard lock(feed.gate);feed.suspended=true;
+   feed.error=format("Worker failed, Win32={}",GetLastError());
+   note("ERROR %s",feed.error.c_str());
+  }
   flush();return true;
  }catch(const exception& e){note("ERROR plugin load %s",e.what());flush();return false;}
 }

@@ -14,7 +14,8 @@ struct Seen {
  Clue personal{};
  deque<NetworkSample> samples;
  bool visible=false;UInt64 since=0,absent=0;Clue clue{};
- Vec lastSight{}; UInt64 sightTime=0;
+ Vec lastSight{}; UInt64 sightTime=0,lastSample=0,sightEvent=0;
+ map<Id,pair<int,int>> syncRolls;
  vector<Sample> history; unsigned cursor=0;
 };
 struct Report {
@@ -23,7 +24,23 @@ struct Report {
  bool corpse,relay;
  Id bodyId;
 };
+static UInt64 clockMs=0;
 static vector<Report> pending,work;
+// Main thread owns the rolling history. Publish one snapshot per changed tick.
+static deque<Decision> decisions;
+static bool changedHistory=false;
+static void remember(Decision d){
+ d.time=clockMs;
+ auto pos=find_if(decisions.begin(),decisions.end(),[&](const Decision& prev){
+  return d.event==prev.event&&d.channel==prev.channel&&d.sender==prev.sender&&(d.channel!="SYNC"||d.receiver==prev.receiver);
+ });
+ if(pos!=decisions.end()){
+  decisions.erase(pos);
+ }
+ decisions.push_front(std::move(d));
+ if(decisions.size()>10)decisions.pop_back();
+ changedHistory=true;
+}
 static unordered_map<Id,Clue> staging;
 static unordered_map<Id,Seen> seen;
 static set<pair<Id,Id>> discovered;
@@ -31,7 +48,7 @@ static set<pair<Id,Id>> watched;
 static vector<Id> recentHandles;
 static unordered_map<Id,Id> activeBands;
 static unordered_map<Id,int> priorState;
-static UInt64 clockMs=0,serial=0,nextBody=0,nextStats=0;
+static UInt64 serial=0,nextBody=0,nextStats=0;
 static mt19937 engine;
 // Worker reads only these atomic breadcrumbs if the game task stops advancing.
 static atomic<UInt64> tickStart{};
@@ -53,7 +70,8 @@ struct TickMetrics {
  void finish(PerfClock::time_point start,bool emit){
   double elapsed=us(start);total+=elapsed;peak=max(peak,elapsed);++ticks;
   if(!emit)return;
-  note("PERF ticks=%u avg_us=%.1f peak_us=%.1f scans=%u body_total_us=%.1f pairs=%llu rays=%llu",
+  {lock_guard lock(feed.gate);feed.avgUs=total/ticks;feed.peakUs=peak;feed.pairs=pairs;feed.rays=rays;}
+  if(cfg.tracePerf)note("PERF ticks=%u avg_us=%.1f peak_us=%.1f scans=%u body_total_us=%.1f pairs=%llu rays=%llu",
        ticks,total/ticks,peak,scans,body,pairs,rays);
   *this={};
  }
@@ -80,9 +98,10 @@ void clearTransient(){
 }
 static void cancelReports(){
  size_t n=pending.size();
+ for(auto& d:decisions)if(d.result=="QUEUED"){d.result="RESET";changedHistory=true;}
  pending.clear();work.clear();
  for(auto& [id,s]:seen){
-  n+=s.samples.size();s.samples.clear();
+  n+=s.samples.size();s.samples.clear();s.syncRolls.clear();s.lastSample=0;
   if(s.clue.shared)s.clue=s.personal;
  }
  {
@@ -95,7 +114,7 @@ static void cancelReports(){
  note("RULE CHANGE cancelled=%zu",n);
 }
 void clearWorld(){
- {lock_guard lock(feed.gate);feed.level=0;feed.recent={};feed.cancelled=0;}
+ {lock_guard lock(feed.gate);feed.level=0;feed.recent={};feed.cancelled=0;feed.history.clear();decisions.clear();nextBody=0;}
  clearTransient();discovered.clear();++epoch;note("WORLD reset=%u bodyMode=%d trace=%d",epoch,cfg.bodyMode,cfg.bodyTrace);}
 bool ray(P a,P b,bool body=false){
  UInt8 valid=0;
@@ -114,7 +133,7 @@ static void track(const FollowUp& o,const Sample& x){
  x.clue.event,x.clue.grade,x.clue.live,x.clue.spot.x,x.clue.spot.y,x.clue.spot.z);
 }
 static void observe(const Person& a,UInt64 event,Vec point,Id body=0){
- if(!cfg.bodyTrace&&body)return;
+ if(body?!cfg.bodyTrace:!cfg.traceCombat)return;
  observations.push_back({a.who,event,clockMs,point,dist(pos(a.ref),point),0,body,clockMs+500});
  if(!body||!cfg.bodyTrace)return;
  auto& s=seen.at(a.who);
@@ -181,10 +200,19 @@ void cue(Person& a,UInt64 e){
 void schedule(Person& a,int grade,Vec where,Id body,UInt64 e,shared_ptr<set<Id>> chain={}){
  bool relay=bool(chain);
  grade=gradeFor(cfg,a.rule,a.kind,grade,body!=0,relay);
+ auto route=channelRule(cfg,a.rule,a.kind,body!=0,relay);
+ Decision attempt{e,a.who,0,keyOf(a.faction),keyOf(a.race),grade?"QUEUED":"BLOCK",a.band,0,grade,-1,-1,0,route.radius,route.delay};
+ attempt.channel=body?"BODY":relay?"RELAY":a.electronic()?"RADIO":"REPORT";
+ if(!grade){
+  attempt.result=cfg.isolated?"ISOLATED":!a.rule.send?"NOSEND":a.rule.mode==Quiet?"SILENT":
+    a.electronic()&&(!cfg.electronic||!(a.kind==Machine?cfg.machineReports:cfg.synthReports))?"NORADIO":
+    relay&&(!cfg.relay||!a.rule.relay)?"NORELAY":"NOWARN";
+ }
+ remember(attempt);
  if(!grade){note("BLOCK e=%llu sender=%08X isolated=%d mode=%d",e,a.who,cfg.isolated,a.rule.mode);return;}
  if(!chain){chain=make_shared<set<Id>>();chain->insert(a.who);}
- pending.push_back({e,a.who,grade,where,clockMs+UInt64(a.rule.delay*1000),chain,body!=0,relay,body});
- note("QUEUE e=%llu from=%08X grade=%d corpse=%d delay=%.2f radius=%.2f",e,a.who,grade,body!=0,a.rule.delay,a.rule.radius);
+ pending.push_back({e,a.who,grade,where,clockMs+UInt64(route.delay*1000),chain,body!=0,relay,body});
+ note("QUEUE e=%llu from=%08X grade=%d corpse=%d delay=%.2f radius=%.2f",e,a.who,grade,body!=0,route.delay,route.radius);
 }
 struct Refs {
  vector<P> refs;
@@ -210,16 +238,32 @@ static void syncMachines(const vector<Person*>& machines,Decision& recent){
    if(b.seen||!b.rule.receive||a.faction!=b.faction||!sameSpace(a.ref,b.ref))continue;
    float meters=dist(pos(a.ref),pos(b.ref));
    if(meters>radius||!friends(a,b))continue;
-   auto& dst=seen.at(b.who).clue;
-   if(dst.live)continue;
+   auto& targetState=seen.at(b.who);
+   auto& dst=targetState.clue;
+   if(dst.live||sample.captured<max(targetState.sightTime,targetState.lastSample))continue;
+   if(sample.captured==targetState.lastSample&&dst.event>sample.event)continue;
+   int chance=-1,roll=-1;
+   if(cfg.syncTrust){
+    auto [it,first]=s.syncRolls.try_emplace(b.who);
+    if(first)it->second={acceptance(cfg,a.band,b.band),uniform_int_distribution<int>(1,100)(engine)};
+    tie(chance,roll)=it->second;
+    if(roll>chance){
+     if(first)remember({sample.event,a.who,b.who,keyOf(a.faction),keyOf(a.race),"IGNORE",a.band,b.band,2,chance,roll,meters,radius,cfg.syncDelay,false,"SYNC",0,0,1});
+     continue;
+    }
+   }
+   targetState.lastSample=sample.captured;
    bool live=cfg.syncDelay==0;
-   if(dst.event!=sample.event||!dst.shared){
+   bool firstDelivery=dst.event!=sample.event||!dst.shared;
+   if(firstDelivery){
     alert(b,sample.event,"network");
     note("SYNC e=%llu from=%08X to=%08X delay=%.3f",sample.event,a.who,b.who,cfg.syncDelay);
    }
    dst={sample.point,live?3:2,sample.event,live,true};
+   if(!firstDelivery)continue;
    recent={sample.event,a.who,b.who,keyOf(a.faction),keyOf(a.race),"SYNC",
-           a.band,b.band,dst.grade,-1,-1,meters,radius,cfg.syncDelay,false};
+           a.band,b.band,dst.grade,chance,roll,meters,radius,cfg.syncDelay,false,"SYNC"};
+   recent.accepted=1;remember(recent);
   }
  }
 }
@@ -235,7 +279,7 @@ void tick(P pc,P processes){
  handles.erase(unique(handles.begin(),handles.end()),handles.end());
  refs.refs.reserve(handles.size());
  size_t kept=0;
- bool scan=cfg.bodyScan&&clockMs>=nextBody;if(scan)nextBody=clockMs+900;
+ bool scan=cfg.bodyScan&&clockMs>=nextBody;if(scan)nextBody=clockMs+UInt64(lround(cfg.scanSeconds*1000));
  for(Id h:handles){
   stage("resolve-handle",0,h);
   P p=refs.get(h);
@@ -274,7 +318,7 @@ void tick(P pc,P processes){
   int st=combat(a.ref);
   if(priorState[k]!=st){
    note("STATE actor=%08X old=%d now=%d alert=%d",k,priorState[k],st,awake(a.ref));
-   if(st==0&&!seen[k].visible){seen[k].clue={};seen[k].personal={};}
+   if(st==0&&!seen[k].visible){seen[k].clue={};seen[k].personal={};seen[k].lastSample=0;}
    priorState[k]=st;
   }
   int detect=call<int>(0xdaa580,a.ref,pc,3);
@@ -284,12 +328,13 @@ void tick(P pc,P processes){
   if(a.seen){
    ++visible;
    if(!s.visible){
-    if(!s.since||clockMs-s.absent>=2000){
-     UInt64 e=++serial;s.clue.event=e;
+    if(!s.since||clockMs-s.absent>=UInt64(lround(cfg.repeatSeconds*1000))){
+     UInt64 e=++serial;s.clue.event=e;s.syncRolls.clear();s.sightEvent=e;
      schedule(a,2,pos(pc),false,e);
     }
     note("SIGHT e=%llu actor=%08X detection=%d",s.clue.event,k,detect);
    }
+   s.clue.event=s.sightEvent;
    s.since=clockMs+1;
    s.clue.spot=pos(pc);s.clue.grade=2;s.clue.live=true;s.clue.shared=false;s.personal=s.clue;
    s.lastSight=s.clue.spot;s.sightTime=clockMs;
@@ -327,7 +372,8 @@ void tick(P pc,P processes){
    const float meters=dist(u,v);
    auto response=bodyResponse(cfg,meters);
    if(response==BodyResponse::Ignore)continue;
-   if((v.x-u.x)*f.x+(v.y-u.y)*f.y<0)continue;
+   float dx=v.x-u.x,dy=v.y-u.y;
+   if(cfg.bodyAngle<360&&dx*f.x+dy*f.y<(cfg.bodyAngle==180?0.f:hypotf(dx,dy)*cosf(cfg.bodyAngle*0.00872664626f)))continue;
    if(discovered.count({k,idDead})||watched.count({k,idDead}))continue;
    stage("body-relation",k,idDead);
    if(!sameSpace(a.ref,b.ref))continue;
@@ -362,17 +408,23 @@ void tick(P pc,P processes){
  for(auto& r:work){
   auto src=people.find(r.from);
   if(src==people.end()||!src->second.enemy||src->second.dead){
+   remember({r.serial,r.from,0,"","","CANCEL",0,0,r.grade,-1,-1,0,0,0,false,r.corpse?"BODY":r.relay?"RELAY":"REPORT"});
    note("CANCEL e=%llu from=%08X absent/dead/nonhostile",r.serial,r.from);continue;
   }
   auto& a=src->second;
   r.grade=gradeFor(cfg,a.rule,a.kind,r.grade,r.corpse,r.relay);
   if(!r.grade)continue;
   if(r.corpse&&(a.seen||combat(a.ref)!=0)){
+   remember({r.serial,r.from,0,"","","BUSY",0,0,1,-1,-1,0,0,0,false,"BODY"});
    note("CANCEL e=%llu from=%08X corpse-source-engaged",r.serial,a.who);
    continue;
   }
   if(r.grade==2&&a.seen)r.point=pos(pc);
   if(clockMs<r.due){pending.push_back(std::move(r));continue;}
+  auto route=channelRule(cfg,a.rule,a.kind,r.corpse,r.relay);
+  string channel=r.corpse?"BODY":r.relay?"RELAY":a.electronic()?"RADIO":"REPORT";
+  Decision summary{r.serial,a.who,0,keyOf(a.faction),keyOf(a.race),"NONE",a.band,0,r.grade,-1,-1,0,route.radius,route.delay,false,channel};
+  unsigned accepted=0,refused=0;
   Vec origin=pos(a.ref);
   if(r.grade==1&&!r.corpse)r.point=origin;
   note("SEND e=%llu from=%08X grade=%d location=%.0f,%.0f,%.0f",r.serial,a.who,r.grade,r.point.x,r.point.y,r.point.z);
@@ -384,22 +436,24 @@ void tick(P pc,P processes){
    if(r.corpse&&(b.seen||priorState.at(j)!=0))continue;
    float d=dist(origin,pos(b.ref));
    auto explain=[&](const char* result,float limit,bool wall=false,int chance=-1,int roll=-1){
-    recent={r.serial,a.who,j,keyOf(a.faction),keyOf(a.race),result,a.band,b.band,
-            r.grade,chance,roll,d,limit,a.rule.delay,wall};
+    if(string_view(result)=="ACCEPT")++accepted;else ++refused;
+    if(accepted&&string_view(result)!="ACCEPT")return;
+    summary={r.serial,a.who,j,summary.fact,summary.race,result,a.band,b.band,
+            r.grade,chance,roll,d,limit,route.delay,wall,channel};
    };
-   if(!b.rule.receive){explain("DISABLED",a.rule.radius);continue;}
-   if(d>a.rule.radius){
-    explain("RANGE",a.rule.radius);
-    if(cfg.verbose&&d<=a.rule.radius+10)note("RANGE e=%llu from=%08X to=%08X d=%.2f max=%.2f",r.serial,a.who,j,d,a.rule.radius);
+   if(!b.rule.receive){explain("DISABLED",route.radius);continue;}
+   if(d>route.radius){
+    explain("RANGE",route.radius);
+    if(cfg.verbose&&d<=route.radius+10)note("RANGE e=%llu from=%08X to=%08X d=%.2f max=%.2f",r.serial,a.who,j,d,route.radius);
     continue;
    }
-   if(!friends(a,b)){explain("OTHER",a.rule.radius);if(cfg.verbose)note("OTHER e=%llu to=%08X",r.serial,j);continue;}
+   if(!friends(a,b)){explain("OTHER",route.radius);if(cfg.verbose)note("OTHER e=%llu to=%08X",r.serial,j);continue;}
    bool wall=!a.electronic()&&!ray(a.ref,b.ref);
-   float reach=reachFor(cfg,a.rule.radius,wall);
+   float reach=reachFor(cfg,route.radius,wall);
    if((wall&&!cfg.wall)||d>reach){explain("WALL",reach,wall);note("WALL e=%llu to=%08X d=%.2f max=%.2f",r.serial,j,d,reach);continue;}
    r.reached->insert(j);
    auto& clue=seen[j].clue;
-   if(b.seen||clue.live){note("DIRECT e=%llu to=%08X",r.serial,j);continue;}
+   if(b.seen||clue.live){explain("DIRECT",reach,wall);note("DIRECT e=%llu to=%08X",r.serial,j);continue;}
    int chance=acceptance(cfg,a.band,b.band);
    int roll=uniform_int_distribution<int>(1,100)(engine);
    note("%s e=%llu from=%08X to=%08X grade=%d d=%.2f max=%.2f wall=%d chance=%d roll=%d",
@@ -413,6 +467,8 @@ void tick(P pc,P processes){
    }else if(r.corpse&&clue.grade<2)clue={r.point,1,r.serial,false,true};
    if(r.grade==2)schedule(b,1,origin,false,r.serial,r.reached);
   }
+  summary.accepted=accepted;summary.refused=refused;
+  remember(summary);
  }
  work.clear();
  stage("follow-up");followUp(people);
@@ -427,9 +483,9 @@ void tick(P pc,P processes){
  stage("publish");{lock_guard<mutex> l(snapshotLock);snapshots.swap(next);}
  if(clockMs>=nextStats){
   nextStats=clockMs+5000;
-  note("STATS player=%d high=%u tracked=%zu hostile=%d sight=%d bodies=%d pending=%zu entry=%llu consume=%llu corrected=%llu",
+  if(cfg.tracePerf)note("STATS player=%d high=%u tracked=%zu hostile=%d sight=%d bodies=%d pending=%zu entry=%llu consume=%llu corrected=%llu",
    pl,high.count,people.size(),enemies,visible,dead,pending.size(),entries.exchange(0),consumes.exchange(0),redirects.exchange(0));
  }
- {lock_guard lock(feed.gate);feed.level=pl;if(recent.event)feed.recent=std::move(recent);}
+ {lock_guard lock(feed.gate);feed.level=pl;if(changedHistory){feed.history=decisions;feed.recent=decisions.empty()?Decision{}:decisions.front();changedHistory=false;}}
  stage("release-refs");
 }
